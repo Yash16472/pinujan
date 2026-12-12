@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PiNujan • National Mathematics Day</title>
+<style>
+  :root {
+    --primary: #4f46e5;
+    --secondary: #ec4899;
+    --accent: #f59e0b;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --success: #10b981;
+    --danger: #ef4444;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+  nav {
+    background: #131136;
+    color: #fff;
+    padding: 0.9rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  .brand {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+  }
+  .brand span {
+    color: var(--accent);
+  }
+  .nav-links {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .nav-links a {
+    color: #e2e8f0;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .nav-links a:hover {
+    color: var(--accent);
+  }
+  header {
+    position: relative;
+    background: linear-gradient(135deg, #1e1b4b, #4338ca, #be185d);
+    color: #fff;
+    text-align: center;
+    padding: 4.5rem 1.5rem 5.5rem;
+    overflow: hidden;
+  }
+  .floating span {
+    position: absolute;
+    color: rgba(255, 255, 255, 0.2);
+    font-size: 2.5rem;
+    font-weight: bold;
+    user-select: none;
+    animation: floatSym 8s infinite ease-in-out;
+  }
+  .floating span:nth-child(1) { top: 15%; left: 10%; font-size: 3.2rem; }
+  .floating span:nth-child(2) { top: 65%; left: 18%; animation-delay: 1.5s; }
+  .floating span:nth-child(3) { top: 20%; right: 14%; font-size: 3.5rem; animation-delay: 3s; }
+  .floating span:nth-child(4) { top: 70%; right: 12%; animation-delay: 4.5s; }
+  .floating span:nth-child(5) { top: 42%; left: 50%; animation-delay: 2s; }
+  @keyframes floatSym {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-22px) rotate(12deg); }
+  }
+  .hero {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-size: 2.8rem;
+    margin-bottom: 0.8rem;
+  }
+  header p {
+    font-size: 1.15rem;
+    color: #e2e8f0;
+    margin-bottom: 1.8rem;
+  }
+  .btn-hero {
+    display: inline-block;
+    background: var(--accent);
+    color: #1e1b4b;
+    padding: 0.85rem 1.8rem;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+  .sec {
+    margin-bottom: 4rem;
+    scroll-margin-top: 80px;
+  }
+  .sec-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #1e1b4b;
+    margin-bottom: 0.4rem;
+  }
+  .sec-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+  .bio-box {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    border-top: 6px solid var(--primary);
+    animation: fadeUp 1s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .bio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 1.2rem;
+  }
+  .bio-item {
+    background: #f1f5f9;
+    padding: 1.2rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--secondary);
+  }
+  .bio-item h3 {
+    color: var(--primary);
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+  }
+  .bio-item p {
+    font-size: 0.95rem;
+    color: #334155;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+  #searchBox {
+    flex: 1;
+    min-width: 240px;
+    padding: 0.75rem 1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 1rem;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .f-btn {
+    padding: 0.55rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #e2e8f0;
+    color: #334155;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .f-btn.active, .f-btn:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+  .f-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.2rem;
+  }
+  .f-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.2rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .f-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 24px rgba(79, 70, 229, 0.2);
+    border-color: var(--primary);
+  }
+  .f-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--secondary);
+    background: #fdf2f8;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    margin-bottom: 0.4rem;
+  }
+  .f-name {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+  }
+  .f-math {
+    background: #f8fafc;
+    padding: 0.55rem;
+    border-radius: 8px;
+    font-family: monospace;
+    font-weight: 700;
+    color: var(--primary);
+    border: 1px dashed #cbd5e1;
+  }
+  .quiz-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 750px;
+    margin: 0 auto;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    border-top: 6px solid var(--secondary);
+  }
+  .q-center {
+    text-align: center;
+    padding: 1rem 0;
+  }
+  .q-center h3 {
+    font-size: 1.5rem;
+    color: #1e1b4b;
+    margin-bottom: 0.8rem;
+  }
+  .q-center p {
+    color: #475569;
+    margin-bottom: 1.5rem;
+  }
+  .btn-main {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-main:hover {
+    background: #4338ca;
+  }
+  .q-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .p-bar {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .p-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: width 0.3s;
+  }
+  .q-text {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+  }
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .opt-btn {
+    text-align: left;
+    padding: 0.85rem 1.1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .opt-btn:hover:not(:disabled) {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+  .opt-btn.correct {
+    background: #d1fae5;
+    border-color: var(--success);
+    color: #065f46;
+  }
+  .opt-btn.wrong {
+    background: #fee2e2;
+    border-color: var(--danger);
+    color: #991b1b;
+  }
+  .q-foot {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1.5rem;
+  }
+  .hidden {
+    display: none;
+  }
+  #confetti {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+  footer {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    background: #131136;
+    color: #cbd5e1;
+  }
+  .credits-box {
+    max-width: 720px;
+    margin: 0 auto 1.2rem;
+    padding: 1.2rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+  }
+  .founders {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin: 0.8rem 0;
+  }
+  .founder-badge {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid var(--accent);
+    color: #fde68a;
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .founder-badge span {
+    color: var(--accent);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    margin-left: 0.35rem;
+  }
+  .thanks-text {
+    color: #e2e8f0;
+    font-size: 0.98rem;
+    margin-top: 0.6rem;
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<nav>
+  <a href="#" class="brand"><span>&pi;</span>PiNujan</a>
+  <div class="nav-links">
+    <a href="#bio">Biography</a>
+    <a href="#formulas">50 Formulas</a>
+    <a href="#quiz">35-Question Quiz</a>
+    <a href="#credits">Credits</a>
+  </div>
+</nav>
+<header>
+  <div class="floating"><span>&pi;</span><span>&Sigma;</span><span>&infin;</span><span>&triangle;</span><span>1729</span></div>
+  <div class="hero">
+    <div class="badge">DECEMBER 22 &bull; NATIONAL MATHEMATICS DAY</div>
+    <h1>Welcome to PiNujan</h1>
+    <p>Celebrating Srinivasa Ramanujan! Math isn't just numbers&mdash;it's magic waiting to be explored. <strong>Why not give it a try?</strong></p>
+    <a href="#quiz" class="btn-hero">Jump to the 35-Question Challenge</a>
+  </div>
+</header>
+<div class="wrap">
+  <div id="bio" class="sec">
+    <h2 class="sec-title">The Life of Srinivasa Ramanujan</h2>
+    <p class="sec-sub">Read his inspiring journey carefully&mdash;the first 5 quiz questions come straight from here!</p>
+    <div class="bio-box">
+      <div class="bio-grid">
+        <div class="bio-item">
+          <h3>1. Early Spark (1887&ndash;1903)</h3>
+          <p>Born on <strong>December 22, 1887</strong>, in <strong>Erode, Tamil Nadu</strong>, and raised in Kumbakonam, Ramanujan showed extraordinary math talent early. At age 15, he mastered G.S. Carr's book and filled notebooks with thousands of theorems.</p>
+        </div>
+        <div class="bio-item">
+          <h3>2. Port Trust (1904&ndash;1912)</h3>
+          <p>Focusing solely on math, he lost his college scholarship and faced poverty. After marrying <strong>Janakiammal</strong> in 1909, he worked as a clerk at the <strong>Madras Port Trust</strong>, where mentors encouraged him to write to professors in England.</p>
+        </div>
+        <div class="bio-item">
+          <h3>3. Cambridge &amp; 1729 (1913&ndash;1918)</h3>
+          <p>In <strong>1913</strong>, British mathematician <strong>G.H. Hardy</strong> invited him to <strong>Cambridge University</strong>. There he discovered the <strong>Hardy&ndash;Ramanujan number 1729</strong> (10&sup3; + 9&sup3; = 12&sup3; + 1&sup3;), and in <strong>1918</strong> became a <strong>Fellow of the Royal Society (FRS)</strong>.</p>
+        </div>
+        <div class="bio-item">
+          <h3>4. Legacy (1919&ndash;1920)</h3>
+          <p>Illness forced him back to India in 1919, where he discovered "mock theta functions" until passing away on <strong>April 26, 1920</strong>, at age 32. India celebrates December 22 every year as <strong>National Mathematics Day</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="formulas" class="sec">
+    <h2 class="sec-title">50 Essential Class 7 Math Formulas</h2>
+    <p class="sec-sub">Hover over any card for a 3D lift, or filter by topic below</p>
+    <div class="controls">
+      <input type="text" id="searchBox" placeholder="Search formulas (e.g. Circle, Profit, 1729, Exponent)...">
+      <div class="filters">
+        <button class="f-btn active" data-cat="All">All (50)</button>
+        <button class="f-btn" data-cat="Geometry">Geometry</button>
+        <button class="f-btn" data-cat="Algebra">Algebra</button>
+        <button class="f-btn" data-cat="Arithmetic">Arithmetic</button>
+        <button class="f-btn" data-cat="Ramanujan">Ramanujan</button>
+      </div>
+    </div>
+    <div class="f-grid" id="fGrid"></div>
+  </div>
+  <div id="quiz" class="sec">
+    <h2 class="sec-title">PiNujan 35-Question Challenge</h2>
+    <p class="sec-sub">5 Biography Questions + 30 Class 7 Ramanujan Math Puzzles</p>
+    <div class="quiz-card">
+      <div id="qIntro" class="q-center">
+        <h3>Ready to Test Your Brainpower?</h3>
+        <p>Read Ramanujan's life story above, put on your Class 7 math cap, and <strong>why not give it a try!</strong></p>
+        <button id="startBtn" class="btn-main">Start 35-Question Quiz</button>
+      </div>
+      <div id="qActive" class="hidden">
+        <div class="q-top"><span id="qCount">Question 1 of 35</span><span id="qScore">Score: 0</span></div>
+        <div class="p-bar"><div class="p-fill" id="pFill"></div></div>
+        <div class="q-text" id="qText"></div>
+        <div class="opts" id="optsBox"></div>
+        <div class="q-foot"><button id="nextBtn" class="btn-main hidden">Next Question &rarr;</button></div>
+      </div>
+      <div id="qEnd" class="q-center hidden">
+        <h3 id="endTitle">Quiz Completed!</h3>
+        <p id="endText"></p>
+        <button id="againBtn" class="btn-main">Play Again</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer id="credits">
+  <div class="credits-box">
+    <p style="font-size: 1.2rem; color: #ffffff; margin-bottom: 0.4rem;"><strong>&pi;PiNujan</strong> &bull; National Mathematics Day Project</p>
+    <div class="founders">
+      <div class="founder-badge">Yash <span>&bull; Founder</span></div>
+      <div class="founder-badge">Laven <span>&bull; Co-Founder</span></div>
+    </div>
+    <p class="thanks-text"><strong>Special Thanks to:</strong> Naushad, Dibakar, Yuvraj, and Govinda</p>
+  </div>
+  <p style="font-size: 0.85rem; color: #94a3b8;">Class 7 &bull; Celebrating the Genius of Srinivasa Ramanujan (1887&ndash;1920)</p>
+</footer>
+<script>
+const formulas = [
+  {cat:"Geometry",t:"Perimeter of Square",m:"P = 4 × side"},
+  {cat:"Geometry",t:"Area of Square",m:"A = side²"},
+  {cat:"Geometry",t:"Perimeter of Rectangle",m:"P = 2(l + b)"},
+  {cat:"Geometry",t:"Area of Rectangle",m:"A = l × b"},
+  {cat:"Geometry",t:"Perimeter of Triangle",m:"P = a + b + c"},
+  {cat:"Geometry",t:"Area of Triangle",m:"A = ½ × base × height"},
+  {cat:"Geometry",t:"Equilateral Triangle Area",m:"A = (√3 / 4) × side²"},
+  {cat:"Geometry",t:"Area of Parallelogram",m:"A = base × height"},
+  {cat:"Geometry",t:"Perimeter of Parallelogram",m:"P = 2(a + b)"},
+  {cat:"Geometry",t:"Area of Rhombus",m:"A = ½ × d₁ × d₂"},
+  {cat:"Geometry",t:"Circle Circumference (r)",m:"C = 2πr"},
+  {cat:"Geometry",t:"Circle Circumference (d)",m:"C = πd"},
+  {cat:"Geometry",t:"Area of Circle",m:"A = πr²"},
+  {cat:"Geometry",t:"Area of Semicircle",m:"A = ½ × πr²"},
+  {cat:"Geometry",t:"Area of Circular Ring",m:"A = π(R² − r²)"},
+  {cat:"Geometry",t:"Triangle Angle Sum",m:"∠A + ∠B + ∠C = 180°"},
+  {cat:"Geometry",t:"Exterior Angle Property",m:"Ext. ∠ = Sum of 2 int. opp. ∠s"},
+  {cat:"Geometry",t:"Pythagoras Property",m:"Hypotenuse² = Base² + Height²"},
+  {cat:"Geometry",t:"Complementary Angles",m:"∠x + ∠y = 90°"},
+  {cat:"Geometry",t:"Supplementary Angles",m:"∠x + ∠y = 180°"},
+  {cat:"Algebra",t:"Product of Powers",m:"aᵐ × aⁿ = aᵐ⁺ⁿ"},
+  {cat:"Algebra",t:"Quotient of Powers",m:"aᵐ ÷ aⁿ = aᵐ⁻ⁿ"},
+  {cat:"Algebra",t:"Power of a Power",m:"(aᵐ)ⁿ = aᵐⁿ"},
+  {cat:"Algebra",t:"Power of a Product",m:"(ab)ᵐ = aᵐbᵐ"},
+  {cat:"Algebra",t:"Power of a Quotient",m:"(a/b)ᵐ = aᵐ/bᵐ"},
+  {cat:"Algebra",t:"Zero Exponent",m:"a⁰ = 1 (a ≠ 0)"},
+  {cat:"Algebra",t:"Even Power of −1",m:"(−1)ᵉᵛᵉⁿ = +1"},
+  {cat:"Algebra",t:"Odd Power of −1",m:"(−1)ᵒᵈᵈ = −1"},
+  {cat:"Algebra",t:"Square of Sum",m:"(a + b)² = a² + 2ab + b²"},
+  {cat:"Algebra",t:"Square of Difference",m:"(a − b)² = a² − 2ab + b²"},
+  {cat:"Algebra",t:"Difference of Squares",m:"a² − b² = (a + b)(a − b)"},
+  {cat:"Algebra",t:"Distributive Law",m:"a(b + c) = ab + ac"},
+  {cat:"Algebra",t:"Linear Equation",m:"ax + b = c ⇒ x = (c − b)/a"},
+  {cat:"Arithmetic",t:"Additive Identity",m:"a + 0 = a"},
+  {cat:"Arithmetic",t:"Multiplicative Identity",m:"a × 1 = a"},
+  {cat:"Arithmetic",t:"Negative Multiplication",m:"(−a) × (−b) = +ab"},
+  {cat:"Arithmetic",t:"Percentage",m:"% = (Part / Whole) × 100"},
+  {cat:"Arithmetic",t:"Profit",m:"Profit = SP − CP"},
+  {cat:"Arithmetic",t:"Loss",m:"Loss = CP − SP"},
+  {cat:"Arithmetic",t:"Profit %",m:"Profit % = (Profit / CP) × 100"},
+  {cat:"Arithmetic",t:"Loss %",m:"Loss % = (Loss / CP) × 100"},
+  {cat:"Arithmetic",t:"Simple Interest",m:"SI = (P × R × T) / 100"},
+  {cat:"Arithmetic",t:"Total Amount",m:"Amount = Principal + SI"},
+  {cat:"Arithmetic",t:"Arithmetic Mean",m:"Mean = Sum / Total Count"},
+  {cat:"Arithmetic",t:"Range",m:"Range = Highest − Lowest"},
+  {cat:"Ramanujan",t:"Hardy–Ramanujan Number",m:"1729 = 10³ + 9³ = 12³ + 1³"},
+  {cat:"Ramanujan",t:"Prime Factors of 1729",m:"1729 = 7 × 13 × 19"},
+  {cat:"Ramanujan",t:"Birthday Magic Square",m:"22 + 12 + 18 + 87 = 139"},
+  {cat:"Ramanujan",t:"Nested Radical",m:"√(1 + 2√(1 + 3√(1 + ...))) = 3"},
+  {cat:"Ramanujan",t:"Ellipse Perimeter",m:"P ≈ π[3(a+b) − √((3a+b)(a+3b))]"}
+];
+
+const fGrid = document.getElementById("fGrid");
+const searchBox = document.getElementById("searchBox");
+const fBtns = document.querySelectorAll(".f-btn");
+let curCat = "All";
+
+function showFormulas() {
+  const q = searchBox.value.toLowerCase();
+  fGrid.innerHTML = "";
+  formulas.filter(f => (curCat === "All" || f.cat === curCat) && (f.t.toLowerCase().includes(q) || f.m.toLowerCase().includes(q)))
+    .forEach(f => {
+      const d = document.createElement("div");
+      d.className = "f-card";
+      d.innerHTML = `<span class="f-tag">${f.cat}</span><div class="f-name">${f.t}</div><div class="f-math">${f.m}</div>`;
+      fGrid.appendChild(d);
+    });
+}
+searchBox.addEventListener("input", showFormulas);
+fBtns.forEach(b => b.addEventListener("click", () => {
+  fBtns.forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  curCat = b.dataset.cat;
+  showFormulas();
+}));
+showFormulas();
+
+const questions = [
+  {q:"1. Where and when was Srinivasa Ramanujan born?",o:["December 22, 1887 in Erode","November 14, 1889 in Chennai","October 2, 1869 in Madurai","January 26, 1890 in Salem"],a:0},
+  {q:"2. Where did Ramanujan work as a clerk while continuing his math discoveries in India?",o:["Reserve Bank of India","Madras Port Trust","Indian Railways","Calcutta University"],a:1},
+  {q:"3. Which British mathematician invited Ramanujan to Cambridge University in 1913?",o:["Isaac Newton","Alan Turing","G.H. Hardy","Bertrand Russell"],a:2},
+  {q:"4. Which prestigious honor did Ramanujan receive in 1918?",o:["Nobel Prize","Fields Medal","Bharat Ratna","Fellow of the Royal Society (FRS)"],a:3},
+  {q:"5. Which date is celebrated every year as National Mathematics Day in India?",o:["April 26","December 22","August 15","September 5"],a:1},
+  {q:"6. What is the value of 10³ + 9³ (the first pair of cubes for 1729)?",o:["1009","1729","1900","1728"],a:1},
+  {q:"7. If 12³ + x³ = 1729, what is the value of x?",o:["1","2","3","9"],a:0},
+  {q:"8. What is the prime factorization of 1729?",o:["3 × 17 × 31","7 × 13 × 19","11 × 13 × 17","5 × 19 × 23"],a:1},
+  {q:"9. Which of these numbers is NOT a factor of 1729?",o:["7","11","13","19"],a:1},
+  {q:"10. What is the sum of the digits of 1729?",o:["17","18","19","20"],a:2},
+  {q:"11. 1729 is divisible by 19. What is 1729 ÷ 19?",o:["81","91","101","79"],a:1},
+  {q:"12. In Ramanujan's Birthday Magic Square (22, 12, 18, 87), what is the magic sum?",o:["129","139","149","159"],a:1},
+  {q:"13. In a magic square with sum 139, if three numbers in a row are 88, 17, and 9, what is the 4th?",o:["25","24","26","23"],a:0},
+  {q:"14. What is 139 − (10 + 24 + 89)?",o:["14","15","16","18"],a:2},
+  {q:"15. How many partitions does 3 have? (3, 2+1, 1+1+1)",o:["2","3","4","5"],a:1},
+  {q:"16. How many partitions does 4 have? (4, 3+1, 2+2, 2+1+1, 1+1+1+1)",o:["4","5","6","7"],a:1},
+  {q:"17. Ramanujan showed p(5n + 4) is divisible by 5. For n = 1, what is 5n + 4?",o:["8","9","10","11"],a:1},
+  {q:"18. The number of partitions of 9 is 30. Is 30 divisible by 5?",o:["Yes, 30 ÷ 5 = 6","No, remainder 2","Only when n is even","Cannot tell"],a:0},
+  {q:"19. In Ramanujan's Strand Puzzle (houses 1 to 8), which house has equal sums on left and right?",o:["House 5","House 6","House 7","House 4"],a:1},
+  {q:"20. In the Strand Puzzle (houses 1 to 8), what is the sum of house numbers right of House 6 (7 + 8)?",o:["13","14","15","16"],a:2},
+  {q:"21. How many factors does the Highly Composite Number 12 have?",o:["4","5","6","8"],a:2},
+  {q:"22. Which of the following is a Highly Composite Number?",o:["10","11","12","13"],a:2},
+  {q:"23. How many factors does the Highly Composite Number 24 have?",o:["6","7","8","10"],a:2},
+  {q:"24. Simplify the nested square root: √(6 + √(6 + 3))",o:["2","3","6","9"],a:1},
+  {q:"25. Simplify: √(1 + 2√(1 + 3 × 5))",o:["2","3","4","5"],a:1},
+  {q:"26. What is the value of √(2 + √(2 + √4))?",o:["1","2","4","8"],a:1},
+  {q:"27. What is the sum of the first 6 terms of 1 − 1 + 1 − 1 + 1 − 1?",o:["0","1","-1","6"],a:0},
+  {q:"28. What is the sum of the first 7 terms of 1 − 1 + 1 − 1 + 1 − 1 + 1?",o:["0","1","-1","7"],a:1},
+  {q:"29. What is the sum of the first five prime numbers (2 + 3 + 5 + 7 + 11)?",o:["26","27","28","29"],a:2},
+  {q:"30. Using π ≈ 22/7, find the circumference of a circle with radius 14 cm.",o:["44 cm","88 cm","154 cm","616 cm"],a:1},
+  {q:"31. Using π ≈ 22/7, find the area of a circle with radius 7 cm.",o:["44 cm²","88 cm²","154 cm²","49 cm²"],a:2},
+  {q:"32. If τ(1) = 1 and τ(2) = −24, what is τ(1) + τ(2)?",o:["25","−25","−23","23"],a:2},
+  {q:"33. Solve for x: 2x³ = 1458 (Hint: 1458 ÷ 2 = 729)",o:["7","8","9","10"],a:2},
+  {q:"34. What is the value of (−1)¹⁷²⁹ + (−1)¹⁸⁸⁷?",o:["0","2","−2","1"],a:2},
+  {q:"35. If 10³ − 9³ = x, what is x?",o:["1","171","271","371"],a:2}
+];
+
+let idx = 0, score = 0;
+const qIntro = document.getElementById("qIntro");
+const qActive = document.getElementById("qActive");
+const qEnd = document.getElementById("qEnd");
+const qCount = document.getElementById("qCount");
+const qScore = document.getElementById("qScore");
+const pFill = document.getElementById("pFill");
+const qText = document.getElementById("qText");
+const optsBox = document.getElementById("optsBox");
+const nextBtn = document.getElementById("nextBtn");
+
+document.getElementById("startBtn").onclick = () => {
+  qIntro.classList.add("hidden");
+  qActive.classList.remove("hidden");
+  idx = 0;
+  score = 0;
+  loadQ();
+};
+
+document.getElementById("againBtn").onclick = () => {
+  qEnd.classList.add("hidden");
+  qActive.classList.remove("hidden");
+  idx = 0;
+  score = 0;
+  loadQ();
+};
+
+function loadQ() {
+  nextBtn.classList.add("hidden");
+  const c = questions[idx];
+  qCount.textContent = `Question ${idx + 1} of ${questions.length}`;
+  qScore.textContent = `Score: ${score}`;
+  pFill.style.width = `${(idx / questions.length) * 100}%`;
+  qText.textContent = c.q;
+  optsBox.innerHTML = "";
+  c.o.forEach((op, i) => {
+    const b = document.createElement("button");
+    b.className = "opt-btn";
+    b.textContent = op;
+    b.onclick = () => pick(b, i);
+    optsBox.appendChild(b);
+  });
+}
+
+function pick(btn, i) {
+  const c = questions[idx];
+  const all = optsBox.querySelectorAll(".opt-btn");
+  all.forEach(b => b.disabled = true);
+  if (i === c.a) {
+    btn.classList.add("correct");
+    score++;
+    qScore.textContent = `Score: ${score}`;
+  } else {
+    btn.classList.add("wrong");
+    all[c.a].classList.add("correct");
+  }
+  pFill.style.width = `${((idx + 1) / questions.length) * 100}%`;
+  nextBtn.textContent = idx === questions.length - 1 ? "See Final Score 🎉" : "Next Question →";
+  nextBtn.classList.remove("hidden");
+}
+
+nextBtn.onclick = () => {
+  idx++;
+  if (idx < questions.length) {
+    loadQ();
+  } else {
+    finish();
+  }
+};
+
+function finish() {
+  qActive.classList.add("hidden");
+  qEnd.classList.remove("hidden");
+  const pct = Math.round((score / questions.length) * 100);
+  document.getElementById("endTitle").textContent = pct >= 80 ? "Math Genius! 🏆" : pct >= 50 ? "Great Effort! 🌟" : "Keep Exploring Math! 📚";
+  document.getElementById("endText").textContent = `You scored ${score} out of ${questions.length} (${pct}%)!`;
+  confetti();
+}
+
+function confetti() {
+  const cv = document.getElementById("confetti");
+  const cx = cv.getContext("2d");
+  cv.width = innerWidth;
+  cv.height = innerHeight;
+  const p = [];
+  const cols = ["#4f46e5", "#ec4899", "#f59e0b", "#10b981", "#3b82f6"];
+  for (let i = 0; i < 110; i++) {
+    p.push({
+      x: Math.random() * cv.width,
+      y: Math.random() * cv.height - cv.height,
+      s: Math.random() * 8 + 4,
+      c: cols[i % 5],
+      v: Math.random() * 4 + 2,
+      a: Math.random() * 360
+    });
+  }
+  let f = 0;
+  (function anim() {
+    cx.clearRect(0, 0, cv.width, cv.height);
+    p.forEach(k => {
+      k.y += k.v;
+      k.a += 4;
+      cx.fillStyle = k.c;
+      cx.save();
+      cx.translate(k.x, k.y);
+      cx.rotate(k.a * Math.PI / 180);
+      cx.fillRect(-k.s / 2, -k.s / 2, k.s, k.s);
+      cx.restore();
+    });
+    if (++f < 170) requestAnimationFrame(anim);
+    else cx.clearRect(0, 0, cv.width, cv.height);
+  })();
+}
+</script>
+</body>
+</html>
