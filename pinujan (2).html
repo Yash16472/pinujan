@@ -794,3 +794,193 @@ const mathPool = [
 
   { diff: "Easy", q: "What is the sum of interior angles of a pentagon (5-sided polygon)?", opts: ["540°", "360°", "720°", "180°"], ans: 0 },
   { diff: "Easy", q: "Find the value of 15² - 14² using a² - b² = (a+b)(a-b).", opts: ["29", "1", "31", "27"], ans: 0 },
+  { diff: "Easy", q: "What is the probability of getting an even number when rolling a standard 6-sided die?", opts: ["1/2", "1/3", "1/6", "2/3"], ans: 0 },
+  { diff: "Easy", q: "Convert 3/8 into a percentage.", opts: ["37.5%", "38%", "35%", "42.5%"], ans: 0 },
+  { diff: "Easy", q: "What is the additive inverse of -1729?", opts: ["1729", "0", "-1729", "1/1729"], ans: 0 },
+  { diff: "Easy", q: "Find the perimeter of a rectangle with length 14 cm and breadth 9 cm.", opts: ["46 cm", "126 cm", "23 cm", "52 cm"], ans: 0 },
+  { diff: "Easy", q: "Solve for y: 5y - 9 = 26", opts: ["7", "5", "6", "8"], ans: 0 },
+  { diff: "Easy", q: "Which angle is supplementary to 112°?", opts: ["68°", "78°", "180°", "22°"], ans: 0 },
+  { diff: "Medium", q: "Find the area of a circle whose diameter is 14 cm (use π = 22/7).", opts: ["154 cm²", "44 cm²", "616 cm²", "308 cm²"], ans: 0 },
+  { diff: "Medium", q: "What is the sum of the first 20 natural numbers?", opts: ["210", "200", "190", "220"], ans: 0 },
+  { diff: "Medium", q: "A bag has 4 red and 6 blue balls. What is the probability of picking a red ball?", opts: ["2/5", "3/5", "4/6", "1/4"], ans: 0 },
+  { diff: "Medium", q: "If the HCF of two numbers is 6 and their LCM is 72, and one number is 18, find the other.", opts: ["24", "12", "36", "48"], ans: 0 },
+  { diff: "Medium", q: "What is the volume of a cube of edge 5 cm?", opts: ["125 cm³", "25 cm³", "150 cm³", "75 cm³"], ans: 0 },
+  { diff: "Medium", q: "Find the mean of: 14, 18, 22, 26, 30.", opts: ["22", "20", "24", "25"], ans: 0 },
+  { diff: "Medium", q: "A shirt marked at ₹800 is sold at a 15% discount. What is the selling price?", opts: ["₹680", "₹720", "₹650", "₹785"], ans: 0 },
+  { diff: "Medium", q: "Simplify: (3⁴ × 3⁵) ÷ 3⁷", opts: ["9", "27", "3", "81"], ans: 0 },
+  { diff: "Medium", q: "In a right-angled triangle, if the two legs are 5 cm and 12 cm, find the hypotenuse.", opts: ["13 cm", "17 cm", "15 cm", "14 cm"], ans: 0 },
+  { diff: "Medium", q: "Find the area of a trapezium with parallel sides 8 cm and 12 cm, and height 5 cm.", opts: ["50 cm²", "100 cm²", "40 cm²", "60 cm²"], ans: 0 },
+  { diff: "Medium", q: "Divide ₹450 between A and B in the ratio 4 : 5. How much does B get?", opts: ["₹250", "₹200", "₹225", "₹300"], ans: 0 },
+  { diff: "Medium", q: "Expand: (2a + 3)²", opts: ["4a² + 12a + 9", "4a² + 9", "2a² + 6a + 9", "4a² + 6a + 9"], ans: 0 },
+  { diff: "Hard", q: "1729 is divisible by which prime number?", opts: ["19", "11", "17", "23"], ans: 0 },
+  { diff: "Hard", q: "What is the sum of the first 15 odd numbers?", opts: ["225", "196", "256", "210"], ans: 0 },
+  { diff: "Hard", q: "If 3x - 2y = 10 and x = 4, find the value of y.", opts: ["1", "2", "-1", "3"], ans: 0 },
+  { diff: "Hard", q: "A car covers 240 km at 60 km/h and returns the same distance at 40 km/h. What is the average speed?", opts: ["48 km/h", "50 km/h", "45 km/h", "52 km/h"], ans: 0 },
+  { diff: "Hard", q: "If a - b = 5 and ab = 14, find the value of a² + b².", opts: ["53", "25", "39", "45"], ans: 0 },
+  { diff: "Hard", q: "What is the units digit of 7⁴ × 3²?", opts: ["9", "1", "3", "7"], ans: 0 },
+  { diff: "Hard", q: "A cylinder has radius 7 cm and height 10 cm. Find its volume (π = 22/7).", opts: ["1540 cm³", "440 cm³", "770 cm³", "1400 cm³"], ans: 0 },
+  { diff: "Hard", q: "If 40% of a number is 96, what is 75% of that same number?", opts: ["180", "240", "160", "192"], ans: 0 },
+  { diff: "Hard", q: "Find the value of: 1³ + 2³ + 3³ + 4³ + 5³", opts: ["225", "150", "200", "250"], ans: 0 },
+  { diff: "Hard", q: "In Ramanujan's work on partitions p(n), how many ways can the number 4 be partitioned?", opts: ["5", "4", "6", "3"], ans: 0 }
+];
+
+let attemptNumber = 0;
+const activeQuestions = new Array();
+let currentIdx = 0;
+let score = 0;
+
+const quizStart = document.getElementById("quizStart");
+const quizPlay = document.getElementById("quizPlay");
+const quizEnd = document.getElementById("quizEnd");
+const startBtn = document.getElementById("startBtn");
+const nextBtn = document.getElementById("nextBtn");
+const restartBtn = document.getElementById("restartBtn");
+
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const temp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = temp;
+  }
+  return copy;
+}
+
+function buildQuestionSet(attempt) {
+  let selectedBio, selectedMath;
+  if (attempt === 1) {
+    selectedBio = bioPool.slice(0, 5);
+    selectedMath = mathPool.slice(0, 30);
+  } else if (attempt === 2) {
+    selectedBio = bioPool.slice(5, 10);
+    selectedMath = mathPool.slice(30, 60);
+  } else {
+    selectedBio = shuffle(bioPool).slice(0, 5);
+    selectedMath = shuffle(mathPool).slice(0, 30);
+  }
+  activeQuestions.length = 0;
+  selectedBio.forEach(item => activeQuestions.push(item));
+  selectedMath.forEach(item => activeQuestions.push(item));
+}
+
+function updateDifficultyBar(diff) {
+  const easyEl = document.getElementById("diffEasy");
+  const medEl = document.getElementById("diffMedium");
+  const hardEl = document.getElementById("diffHard");
+
+  easyEl.className = "diff-pill";
+  medEl.className = "diff-pill";
+  hardEl.className = "diff-pill";
+
+  if (diff === "Easy") easyEl.classList.add("active-easy");
+  else if (diff === "Medium") medEl.classList.add("active-medium");
+  else if (diff === "Hard") hardEl.classList.add("active-hard");
+}
+
+function startQuiz() {
+  attemptNumber++;
+  buildQuestionSet(attemptNumber);
+  currentIdx = 0;
+  score = 0;
+
+  document.getElementById("activeSetBadge").textContent = attemptNumber;
+  document.getElementById("scoreVal").textContent = "0";
+  quizStart.classList.add("hidden");
+  quizEnd.classList.add("hidden");
+  quizPlay.classList.remove("hidden");
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const qObj = activeQuestions[currentIdx];
+  document.getElementById("qNum").textContent = currentIdx + 1;
+  document.getElementById("pFill").style.width = `${(currentIdx / activeQuestions.length) * 100}%`;
+  document.getElementById("qText").textContent = `${currentIdx + 1}. ${qObj.q}`;
+  updateDifficultyBar(qObj.diff);
+
+  const optsBox = document.getElementById("optsBox");
+  optsBox.innerHTML = "";
+  nextBtn.classList.add("hidden");
+
+  const indexedOpts = qObj.opts.map((text, idx) => ({ text, isCorrect: idx === qObj.ans }));
+  const shuffledOpts = shuffle(indexedOpts);
+
+  shuffledOpts.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = opt.text;
+    btn.addEventListener("click", () => selectAnswer(btn, opt.isCorrect, shuffledOpts));
+    optsBox.appendChild(btn);
+  });
+}
+
+function selectAnswer(selectedBtn, isCorrect, shuffledOpts) {
+  const buttons = document.querySelectorAll(".opt-btn");
+  buttons.forEach((b, idx) => {
+    b.disabled = true;
+    if (shuffledOpts[idx].isCorrect) {
+      b.classList.add("correct");
+    }
+  });
+
+  if (isCorrect) {
+    score++;
+    document.getElementById("scoreVal").textContent = score;
+  } else {
+    selectedBtn.classList.add("wrong");
+  }
+
+  nextBtn.classList.remove("hidden");
+}
+
+nextBtn.addEventListener("click", () => {
+  currentIdx++;
+  if (currentIdx < activeQuestions.length) {
+    loadQuestion();
+  } else {
+    finishQuiz();
+  }
+});
+
+function finishQuiz() {
+  quizPlay.classList.add("hidden");
+  quizEnd.classList.remove("hidden");
+  document.getElementById("pFill").style.width = "100%";
+  const pct = Math.round((score / activeQuestions.length) * 100);
+  document.getElementById("finalMsg").textContent = `You scored ${score} out of 35 (${pct}%) on Set #${attemptNumber}!`;
+  launchConfetti();
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = Array.from({ length: 90 }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    r: 5 + Math.random() * 6,
+    c: ["#4f46e5", "#ec4899", "#f59e0b", "#10b981"][Math.floor(Math.random() * 4)],
+    vy: 2 + Math.random() * 4
+  }));
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += p.vy;
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.r, p.r);
+    });
+    frames++;
+    if (frames < 140) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+startBtn.addEventListener("click", startQuiz);
+restartBtn.addEventListener("click", startQuiz);
+</script>
+</body>
+</html>
