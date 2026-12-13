@@ -596,12 +596,17 @@
     <h2 class="sec-title">PiNujan 35-Question Challenge</h2>
     <p class="sec-sub">5 Biography Questions + 30 Ramanujan &amp; Student Math Puzzles &bull; Fresh 35-Question Sets Every Attempt!</p>
     <div class="quiz-card">
-      <div id="quizStart" class="q-center">
+            <div id="quizStart" class="q-center">
         <span class="badge" style="background:#eef2ff; color:#4f46e5;">FOR STUDENTS &bull; SET <span id="setNumDisplay">1</span></span>
         <h3>Ready to Test Your Brainpower?</h3>
-        <p>Read Ramanujan's life story above, put on your math cap, and <strong>why not give it a try!</strong> Every time you replay, you'll get a brand-new set of 35 questions.</p>
+        <p>Enter your name to appear on the Student Leaderboard, then <strong>why not give it a try!</strong></p>
+        <div class="student-input-wrap">
+          <input type="text" id="studentNameInput" class="student-input" placeholder="Enter Student Name" maxlength="35">
+          <div id="nameError" class="name-err hidden">Please enter your name before starting!</div>
+        </div>
         <button class="btn-main" id="startBtn">Start 35-Question Quiz</button>
       </div>
+
 
       <div id="quizPlay" class="hidden">
         <div class="q-top">
