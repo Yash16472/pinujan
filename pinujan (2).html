@@ -997,12 +997,28 @@ function updateDifficultyBar(diff) {
   else if (diff === "Hard") hardEl.classList.add("active-hard");
 }
 
+let studentName = "Student";
+
 function startQuiz() {
+  const nameInput = document.getElementById("studentNameInput");
+  const nameError = document.getElementById("nameError");
+
+  if (attemptNumber === 0) {
+    if (!nameInput.value.trim()) {
+      nameError.classList.remove("hidden");
+      nameInput.focus();
+      return;
+    }
+    nameError.classList.add("hidden");
+    studentName = nameInput.value.trim();
+  }
+
   attemptNumber++;
   buildQuestionSet(attemptNumber);
   currentIdx = 0;
   score = 0;
 
+  document.querySelector(".q-top span").innerHTML = `${studentName} &bull; Q <span id="qNum">1</span> of 35`;
   document.getElementById("activeSetBadge").textContent = attemptNumber;
   document.getElementById("scoreVal").textContent = "0";
   quizStart.classList.add("hidden");
@@ -1010,6 +1026,7 @@ function startQuiz() {
   quizPlay.classList.remove("hidden");
   loadQuestion();
 }
+
 
 function loadQuestion() {
   const qObj = activeQuestions[currentIdx];
