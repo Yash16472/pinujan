@@ -814,6 +814,59 @@ const formulaVault = [
   { cat: "Arithmetic", name: "Ratio to Percentage", math: "a : b → [a / (a + b)] × 100%" },
   { cat: "Arithmetic", name: "HCF × LCM Property", math: "HCF(a,b) × LCM(a,b) = a × b" },
 
+  { cat: "Ramanujan", name: "Hardy–Ramanujan Taxicab Number", math: "1729 = 10³ + 9³ = 12³ + 1³" },
+  { cat: "Ramanujan", name: "Sum of First n Natural Numbers", math: "1 + 2 + ... + n = n(n + 1) / 2" },
+  { cat: "Ramanujan", name: "Sum of First n Odd Numbers", math: "1 + 3 + 5 + ... + (2n - 1) = n²" },
+  { cat: "Ramanujan", name: "Sum of First n Even Numbers", math: "2 + 4 + 6 + ... + 2n = n(n + 1)" },
+  { cat: "Ramanujan", name: "Sum of Squares Identity", math: "1² + 2² + ... + n² = n(n+1)(2n+1)/6" },
+  { cat: "Ramanujan", name: "Sum of Cubes Identity", math: "1³ + 2³ + ... + n³ = [n(n + 1)/2]²" },
+  { cat: "Ramanujan", name: "Ramanujan Nested Radical", math: "√(1 + 2√(1 + 3√(1 + 4...))) = 3" },
+  { cat: "Ramanujan", name: "Infinite Series Summation", math: "1 + 2 + 3 + 4 + ... (ζ(-1)) = -1/12" },
+  { cat: "Ramanujan", name: "Ramanujan's Pi Approximation", math: "π ≈ (9² + 19² / 22)^(1/4) ≈ 3.14159265" },
+  { cat: "Ramanujan", name: "3×3 Magic Square Sum", math: "Magic Constant = 3 × Center Cell" },
+  { cat: "Ramanujan", name: "Partition Function p(4)", math: "p(4) = 5 (4, 3+1, 2+2, 2+1+1, 1+1+1+1)" },
+  { cat: "Ramanujan", name: "Partition Congruence (mod 5)", math: "p(5k + 4) ≡ 0 (mod 5)" },
+  { cat: "Ramanujan", name: "Golden Ratio Continued Fraction", math: "1 + 1/(1 + 1/(1 + ...)) = (1 + √5)/2" },
+  { cat: "Ramanujan", name: "Euler–Ramanujan Identity", math: "e^(iπ) + 1 = 0" },
+  { cat: "Ramanujan", name: "Triangular Number Formula", math: "Tₙ = n(n + 1) / 2" },
+  { cat: "Ramanujan", name: "Handshakes Among n People", math: "Handshakes = n(n - 1) / 2" },
+  { cat: "Ramanujan", name: "Diagonals in an n-Sided Polygon", math: "Diagonals = n(n - 3) / 2" },
+  { cat: "Ramanujan", name: "Number of Subsets of n Elements", math: "Subsets = 2ⁿ" },
+  { cat: "Ramanujan", name: "Sum of Geometric Series", math: "S = a / (1 - r) for |r| < 1" },
+  { cat: "Ramanujan", name: "Basel Problem (Sum of 1/n²)", math: "1 + 1/4 + 1/9 + 1/16 + ... = π² / 6" }
+];
+
+function shuffle(arr) {
+  const copy = arr.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const temp = copy[i]; copy[i] = copy[j]; copy[j] = temp;
+  }
+  return copy;
+}
+
+function getFreshFormulas() {
+  let seen = JSON.parse(localStorage.getItem("pinujanSeenFormulas") || "null") || new Array();
+  let unseen = formulaVault.filter(f => !seen.includes(f.name));
+  if (unseen.length < 50) { seen = new Array(); unseen = formulaVault.slice(); }
+  const picked = shuffle(unseen).slice(0, 50);
+  localStorage.setItem("pinujanSeenFormulas", JSON.stringify(seen.concat(picked.map(f => f.name))));
+  return picked;
+}
+
+const formulas = getFreshFormulas();
+
+function renderLeaderboard() {
+  const box = document.getElementById("leaderboardList");
+  const saved = JSON.parse(localStorage.getItem("pinujanLeaderboard") || "null") || new Array();
+  if (saved.length === 0) {
+    box.innerHTML = `<p style="text-align:center; color:#64748b; padding:1rem;">No attempts yet! Enter your name in the quiz below to claim #1 on the Student Leaderboard.</p>`;
+    return;
+  }
+  saved.sort((a, b) => b.score - a.score);
+  box.innerHTML = saved.slice(0, 10).map((entry, idx) => `<div class="lb-row"><div><span class="lb-rank">${idx + 1}</span> ${entry.name} <span style="color:#64748b; font-size:0.82rem;">(Set #${entry.set})</span></div><div class="lb-score">${entry.score} / 35</div></div>`).join("");
+}
+renderLeaderboard();
 
 let currentCat = "All";
 let showAllFormulas = false;
