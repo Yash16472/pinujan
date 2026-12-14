@@ -675,7 +675,7 @@ function renderFormulas() {
     <p class="sec-sub">Top scores from students attempting the 35-question PiNujan challenge</p>
     <div class="lb-card" id="leaderboardList"></div>
   </section>
-
+s
   <section id="formulas" class="sec">
     <h2 class="sec-title">50 Essential Student Math Formulas</h2>
     <p class="sec-sub">Hover over any card for a 3D lift, search, or filter by topic below</p>
@@ -692,6 +692,18 @@ function renderFormulas() {
     <div class="f-grid" id="formulaGrid"></div>
     <div class="see-more-wrap" id="seeMoreWrap">
       <button class="btn-toggle" id="toggleFormulasBtn">See More (Show All 50) &#9660;</button>
+    </div>
+  </section>
+  <section id="magic" class="sec">
+    <h2 class="sec-title">Ramanujan's Birthday Magic Square</h2>
+    <p class="sec-sub">Top row is his birthday: <strong>22 - 12 - 18 - 87</strong>. Fill the 4 missing boxes so every row, column &amp; diagonal equals <strong>139</strong>!</p>
+    <div class="magic-card">
+      <div class="magic-grid" id="magicGrid"></div>
+      <p id="magicMsg" style="font-weight:700; color:#1e1b4b; min-height:1.5rem; margin-bottom:0.8rem;"></p>
+      <div style="display:flex; gap:0.7rem; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-main" id="checkMagicBtn">Check Magic Square</button>
+        <button class="btn-toggle" id="newMagicBtn">New Puzzle</button>
+      </div>
     </div>
   </section>
 
