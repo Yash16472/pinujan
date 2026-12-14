@@ -1060,6 +1060,67 @@ function getFormulaExplanation(f) {
   };
 }
 
+let currentVisibleFormulas = new Array();
+
+function openFormulaModal(f) {
+  if (!f) return;
+  const info = getFormulaExplanation(f);
+  document.getElementById("mCat").textContent = f.cat;
+  document.getElementById("mTitle").textContent = f.name;
+  document.getElementById("mMath").textContent = f.math;
+  document.getElementById("mDesc").textContent = info.desc;
+  document.getElementById("mExample").innerHTML = `<strong>How it works:</strong> ${info.ex}`;
+  document.getElementById("formulaModal").classList.remove("hidden");
+  if (typeof playSound === "function") playSound("click");
+}
+
+document.getElementById("closeModalBtn").addEventListener("click", () => {
+  document.getElementById("formulaModal").classList.add("hidden");
+});
+document.getElementById("formulaModal").addEventListener("click", (e) => {
+  if (e.target.id === "formulaModal") e.target.classList.add("hidden");
+});
+
+formulaGrid.addEventListener("click", (e) => {
+  const card = e.target.closest(".f-card");
+  if (!card) return;
+  const idx = parseInt(card.getAttribute("data-fidx"), 10);
+  if (!isNaN(idx) && currentVisibleFormulas[idx]) {
+    openFormulaModal(currentVisibleFormulas[idx]);
+  }
+});
+
+function renderFormulas() {
+  const q = searchBox.value.toLowerCase().trim();
+  const filtered = formulas.filter(f => {
+    const matchCat = currentCat === "All" || f.cat === currentCat;
+    const matchText = f.name.toLowerCase().includes(q) || f.math.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q);
+    return matchCat && matchText;
+  });
+
+  const isSearching = q.length > 0;
+  currentVisibleFormulas = (showAllFormulas || isSearching) ? filtered : filtered.slice(0, INITIAL_VISIBLE);
+
+  formulaGrid.innerHTML = currentVisibleFormulas.map((f, idx) => `
+    <div class="f-card" data-fidx="${idx}">
+      <span class="f-tag">${f.cat}</span>
+      <div class="f-name">${f.name}</div>
+      <div class="f-math">${f.math}</div>
+      <div class="f-hint">Tap to explain &rarr;</div>
+    </div>
+  `).join("");
+
+  if (filtered.length <= INITIAL_VISIBLE || isSearching) {
+    seeMoreWrap.classList.add("hidden");
+  } else {
+    seeMoreWrap.classList.remove("hidden");
+    toggleBtn.textContent = showAllFormulas
+      ? "See Less ▲"
+      : `See More (Show All ${filtered.length}) ▼`;
+  }
+}
+
+toggleBtn.addEventListener("click", () => {
 
   showAllFormulas = !showAllFormulas;
   renderFormulas();
