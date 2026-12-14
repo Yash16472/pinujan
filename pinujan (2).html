@@ -1243,7 +1243,7 @@ restartBtn.addEventListener("click", startQuiz);
     window.speechSynthesis.speak(msg);
     spoken = true;
   }
-
+  
   if ('speechSynthesis' in window) {
     window.speechSynthesis.onvoiceschanged = () => {
       if (!spoken) speakWelcome();
