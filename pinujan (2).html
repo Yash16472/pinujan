@@ -1208,24 +1208,57 @@ function launchConfetti() {
 
 startBtn.addEventListener("click", startQuiz);
 restartBtn.addEventListener("click", startQuiz);
-  (function welcomeVoice() {
+(function welcomeVoice() {
   let spoken = false;
+
+  function pickSweetVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = [
+      "Google UK English Female",
+      "Google US English",
+      "Microsoft Neerja Online (Natural)",
+      "Microsoft Aria Online (Natural)",
+      "Microsoft Jenny Online (Natural)",
+      "Microsoft Zira",
+      "Samantha"
+    ];
+    for (const name of preferred) {
+      const match = voices.find(v => v.name.includes(name));
+      if (match) return match;
+    }
+    return voices.find(v => v.lang.startsWith("en") && /female|woman|zira|aria|jenny|neerja|google/i.test(v.name))
+        || voices.find(v => v.lang.startsWith("en"))
+        || null;
+  }
+
   function speakWelcome() {
     if (spoken || !('speechSynthesis' in window)) return;
     const msg = new SpeechSynthesisUtterance("Welcome to Pi Nujan!");
-    msg.rate = 0.95;
-    msg.pitch = 1.05;
+    const sweetVoice = pickSweetVoice();
+    if (sweetVoice) msg.voice = sweetVoice;
+    msg.rate = 0.96;
+    msg.pitch = 1.12;
     msg.volume = 1;
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(msg);
     spoken = true;
   }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => {
+      if (!spoken) speakWelcome();
+    };
+  }
+
   window.addEventListener('load', () => {
-    speakWelcome();
     setTimeout(() => {
-      if (!window.speechSynthesis.speaking) spoken = false;
-    }, 400);
+      speakWelcome();
+      setTimeout(() => {
+        if (!window.speechSynthesis.speaking) spoken = false;
+      }, 450);
+    }, 250);
   });
+
   window.addEventListener('pointerdown', speakWelcome, { once: true });
 })();
 
