@@ -1074,7 +1074,7 @@ function updateDifficultyBar(diff) {
 }
 
 let studentName = "Student";
-
+let currentEntryId=null;
 function startQuiz() {
   const nameInput = document.getElementById("studentNameInput");
   const nameError = document.getElementById("nameError");
@@ -1101,6 +1101,20 @@ function startQuiz() {
   quizEnd.classList.add("hidden");
   quizPlay.classList.remove("hidden");
   loadQuestion();
+    currentEntryId = null; syncLiveLeaderboard();
+}
+
+function syncLiveLeaderboard() {
+  const saved = JSON.parse(localStorage.getItem("pinujanLeaderboard") || "null") || new Array();
+  if (!currentEntryId) {
+    currentEntryId = Date.now();
+    saved.push({ id: currentEntryId, name: studentName, score: score, set: attemptNumber });
+  } else {
+    const item = saved.find(x => x.id === currentEntryId);
+    if (item) item.score = score;
+  }
+  localStorage.setItem("pinujanLeaderboard", JSON.stringify(saved));
+  renderLeaderboard();
 }
 
 
@@ -1139,6 +1153,8 @@ function selectAnswer(selectedBtn, isCorrect, shuffledOpts) {
   if (isCorrect) {
     score++;
     document.getElementById("scoreVal").textContent = score;
+    syncLiveLeaderboard();
+
   } else {
     selectedBtn.classList.add("wrong");
   }
