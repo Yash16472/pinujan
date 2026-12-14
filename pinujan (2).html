@@ -1208,6 +1208,27 @@ function launchConfetti() {
 
 startBtn.addEventListener("click", startQuiz);
 restartBtn.addEventListener("click", startQuiz);
+  (function welcomeVoice() {
+  let spoken = false;
+  function speakWelcome() {
+    if (spoken || !('speechSynthesis' in window)) return;
+    const msg = new SpeechSynthesisUtterance("Welcome to Pi Nujan!");
+    msg.rate = 0.95;
+    msg.pitch = 1.05;
+    msg.volume = 1;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(msg);
+    spoken = true;
+  }
+  window.addEventListener('load', () => {
+    speakWelcome();
+    setTimeout(() => {
+      if (!window.speechSynthesis.speaking) spoken = false;
+    }, 400);
+  });
+  window.addEventListener('pointerdown', speakWelcome, { once: true });
+})();
+
 </script>
 </body>
 </html>
