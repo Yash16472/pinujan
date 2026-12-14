@@ -1442,6 +1442,64 @@ restartBtn.addEventListener("click", startQuiz);
 
   window.addEventListener('pointerdown', speakWelcome, { once: true });
 })();
+(function initMagicSquare() {
+  const solution = new Array(
+    22, 12, 18, 87,
+    88, 17,  9, 25,
+    10, 24, 89, 16,
+    19, 86, 23, 11
+  );
+  const gridEl = document.getElementById("magicGrid");
+  const msgEl = document.getElementById("magicMsg");
+  let hiddenIndices = new Array();
+
+  function buildMagic() {
+    msgEl.textContent = "";
+    const candidates = new Array(4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15);
+    hiddenIndices = shuffle(candidates).slice(0, 4);
+    gridEl.innerHTML = solution.map((val, idx) => {
+      if (hiddenIndices.includes(idx)) {
+        return `<input type="number" class="m-input" data-ans="${val}" placeholder="?">`;
+      }
+      const isBday = idx < 4 ? "bday" : "";
+      return `<div class="m-cell ${isBday}">${val}</div>`;
+    }).join("");
+  }
+
+  document.getElementById("checkMagicBtn").addEventListener("click", () => {
+    const inputs = gridEl.querySelectorAll(".m-input");
+    let allRight = true;
+    inputs.forEach(inp => {
+      const userVal = parseInt(inp.value, 10);
+      const ans = parseInt(inp.dataset.ans, 10);
+      if (userVal === ans) {
+        inp.classList.remove("bad");
+        inp.classList.add("ok");
+      } else {
+        inp.classList.remove("ok");
+        inp.classList.add("bad");
+        allRight = false;
+      }
+    });
+    if (allRight) {
+      msgEl.style.color = "#065f46";
+      msgEl.textContent = "Brilliant! Every row, column & diagonal adds up to 139!";
+      if (typeof playSound === "function") playSound("win");
+      if (typeof launchConfetti === "function") launchConfetti();
+    } else {
+      msgEl.style.color = "#991b1b";
+      msgEl.textContent = "Not quite—remember every row and column must add up to 139!";
+      if (typeof playSound === "function") playSound("wrong");
+    }
+  });
+
+  document.getElementById("newMagicBtn").addEventListener("click", () => {
+    if (typeof playSound === "function") playSound("click");
+    buildMagic();
+  });
+
+  buildMagic();
+})();
 
 </script>
 </body>
