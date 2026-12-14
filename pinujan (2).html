@@ -451,6 +451,101 @@
     background: #d1fae5; color: #065f46; padding: 0.25rem 0.75rem;
     border-radius: 999px; font-weight: 800; font-size: 0.9rem;
   }
+function getFormulaExplanation(f) {
+  const catTips = {
+    Geometry: "Used to measure shapes, lengths, areas, or 3D volumes in space. Plug in the given side lengths, radius, or height in the same units.",
+    Algebra: "A symbolic identity that holds true for all numbers. Substitute known numbers for letters (variables) to simplify or solve equations quickly.",
+    Arithmetic: "Used in everyday calculations involving money, percentages, speed, averages, and probability.",
+    Ramanujan: "A classic number-theory pattern or infinite series identity explored by Srinivasa Ramanujan."
+  };
+  const custom = {
+    "Hardy–Ramanujan Taxicab Number": {
+      desc: "1729 is the smallest positive integer that can be written as the sum of two positive cubes in two completely different ways.",
+      ex: "Example: 10³ + 9³ = 1000 + 729 = 1729, and 12³ + 1³ = 1728 + 1 = 1729."
+    },
+    "Pythagoras Theorem": {
+      desc: "In any right-angled triangle, the square of the longest side (hypotenuse c) equals the sum of the squares of the other two sides (a and b).",
+      ex: "Example: If a = 3 cm and b = 4 cm, then c² = 3² + 4² = 9 + 16 = 25 → c = 5 cm."
+    },
+    "Area of a Circle": {
+      desc: "Measures the total space inside a circle using its radius r (half the diameter) and π ≈ 22/7 or 3.14.",
+      ex: "Example: If radius r = 7 cm, Area = (22/7) × 7 × 7 = 154 cm²."
+    },
+    "Simple Interest (SI)": {
+      desc: "Calculates extra money earned or paid on a Principal (P) at Rate (R% per year) over Time (T years).",
+      ex: "Example: P = ₹1,000, R = 5%, T = 2 yrs → SI = (1000 × 5 × 2) / 100 = ₹100."
+    },
+    "Quadratic Formula": {
+      desc: "Finds the exact roots (solutions) of any quadratic equation written in the form ax² + bx + c = 0.",
+      ex: "Example: For x² - 5x + 6 = 0 (a=1, b=-5, c=6), x = [5 ± √(25 - 24)] / 2 → x = 3 or 2."
+    },
+    "Sum of First n Natural Numbers": {
+      desc: "Adds all whole numbers from 1 up to n without adding them one by one.",
+      ex: "Example: Sum from 1 to 100 = 100 × 101 / 2 = 5,050."
+    },
+    "Ramanujan Nested Radical": {
+      desc: "An infinitely nested square-root expression discovered by Ramanujan that simplifies to the exact whole number 3.",
+      ex: "Proof idea: 3 = √9 = √(1 + 2×4) = √(1 + 2√16) = √(1 + 2√(1 + 3×5))..."
+    }
+  };
+  if (custom[f.name]) return custom[f.name];
+  return {
+    desc: `${f.name}: ${catTips[f.cat] || "A foundational mathematical relation."}`,
+    ex: `Formula Rule: ${f.math} — substitute your given values into the right-hand side to compute the answer.`
+  };
+}
+
+function openFormulaModal(f) {
+  const info = getFormulaExplanation(f);
+  document.getElementById("mCat").textContent = f.cat;
+  document.getElementById("mTitle").textContent = f.name;
+  document.getElementById("mMath").textContent = f.math;
+  document.getElementById("mDesc").textContent = info.desc;
+  document.getElementById("mExample").innerHTML = `<strong>How it works:</strong> ${info.ex}`;
+  document.getElementById("formulaModal").classList.remove("hidden");
+  if (typeof playSound === "function") playSound("click");
+}
+
+document.getElementById("closeModalBtn").addEventListener("click", () => {
+  document.getElementById("formulaModal").classList.add("hidden");
+});
+document.getElementById("formulaModal").addEventListener("click", (e) => {
+  if (e.target.id === "formulaModal") e.target.classList.add("hidden");
+});
+
+function renderFormulas() {
+  const q = searchBox.value.toLowerCase().trim();
+  const filtered = formulas.filter(f => {
+    const matchCat = currentCat === "All" || f.cat === currentCat;
+    const matchText = f.name.toLowerCase().includes(q) || f.math.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q);
+    return matchCat && matchText;
+  });
+
+  const isSearching = q.length > 0;
+  const visibleList = (showAllFormulas || isSearching) ? filtered : filtered.slice(0, INITIAL_VISIBLE);
+
+  formulaGrid.innerHTML = visibleList.map((f, idx) => `
+    <div class="f-card" data-fidx="${idx}">
+      <span class="f-tag">${f.cat}</span>
+      <div class="f-name">${f.name}</div>
+      <div class="f-math">${f.math}</div>
+      <div class="f-hint">Tap to explain &rarr;</div>
+    </div>
+  `).join("");
+
+  formulaGrid.querySelectorAll(".f-card").forEach((card, i) => {
+    card.addEventListener("click", () => openFormulaModal(visibleList[i]));
+  });
+
+  if (filtered.length <= INITIAL_VISIBLE || isSearching) {
+    seeMoreWrap.classList.add("hidden");
+  } else {
+    seeMoreWrap.classList.remove("hidden");
+    toggleBtn.textContent = showAllFormulas
+      ? "See Less ▲"
+      : `See More (Show All ${filtered.length}) ▼`;
+  }
+}
 
   .q-foot {
     display: flex;
