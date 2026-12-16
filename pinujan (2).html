@@ -449,3 +449,183 @@
     margin-left: 0.4rem;
     animation: popIn 0.25s ease;
   }
+<body>
+
+<canvas id="mathParticles"></canvas>
+<canvas id="confetti"></canvas>
+<div id="pinujanToast" class="hidden"></div>
+
+<nav>
+  <a href="#" class="brand"><span>&pi;</span> PiNujan</a>
+  <div class="nav-links">
+    <a href="#bio">Biography</a>
+    <a href="#magic">Magic Square</a>
+    <a href="#formulas">50 Formulas</a>
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#quiz">Quiz Challenge</a>
+    <a href="#credits">Credits</a>
+  </div>
+</nav>
+
+<header>
+  <div class="floating" id="heroSymbols">
+    <span data-fact="π (Pi): Ramanujan discovered rapidly converging infinite series to compute millions of digits of Pi!">&pi;</span>
+    <span data-fact="Σ (Sigma): Represents summation—Ramanujan filled notebooks with thousands of infinite sums.">&Sigma;</span>
+    <span data-fact="∞ (Infinity): Ramanujan had an unmatched intuition for infinite series and continued fractions.">&infin;</span>
+    <span data-fact="Δ (Delta): Used in Ramanujan's famous Tau function (Δ), a pillar of modern number theory.">&Delta;</span>
+    <span data-fact="1729: The Hardy–Ramanujan taxicab number! 10³ + 9³ = 1729 and 12³ + 1³ = 1729.">1729</span>
+  </div>
+  <div class="hero">
+    <div class="badge">DECEMBER 22 &bull; NATIONAL MATHEMATICS DAY</div>
+    <h1>Welcome to PiNujan</h1>
+    <p>Celebrating Srinivasa Ramanujan! Math isn't just numbers—it's magic waiting to be explored. <strong>Give it a try!</strong></p>
+    <a href="#quiz" class="btn-hero">Jump to the Quiz Challenge</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <section id="bio" class="sec">
+    <h2 class="sec-title">The Life of Srinivasa Ramanujan</h2>
+    <p class="sec-sub">Read his inspiring journey carefully—the first 5 of the 35-question quiz and 2 of the quick quiz come straight from here!</p>
+    <div class="bio-box">
+      <div class="bio-timeline">
+        <div class="bio-item">
+          <h3>1. Early Spark (1887–1903)</h3>
+          <p>Born on <strong>December 22, 1887</strong>, in <strong>Erode, Tamil Nadu</strong>, and raised in Kumbakonam, Ramanujan showed extraordinary math talent early. At age 15, he mastered G.S. Carr's book and filled notebooks with thousands of theorems.</p>
+        </div>
+        <div class="bio-item">
+          <h3>2. Port Trust (1904–1912)</h3>
+          <p>Focusing solely on math, he lost his college scholarship and faced poverty. After marrying <strong>Janakiammal</strong> in 1909, he worked as a clerk at the <strong>Madras Port Trust</strong>, where mentors encouraged him to write to professors in England.</p>
+        </div>
+        <div class="bio-item">
+          <h3>3. Cambridge &amp; 1729 (1913–1918)</h3>
+          <p>In <strong>1913</strong>, British mathematician <strong>G.H. Hardy</strong> invited him to <strong>Cambridge University</strong>. There he famously explained why G.H. Hardy's taxi number, <strong>1729</strong>, is special (10&sup3; + 9&sup3; = 12&sup3; + 1&sup3;), and in <strong>1918</strong> became a <strong>Fellow of the Royal Society (FRS)</strong>.</p>
+        </div>
+        <div class="bio-item">
+          <h3>4. Legacy (1919–1920)</h3>
+          <p>Illness forced him back to India in 1919, where he discovered "mock theta functions" until passing away on <strong>April 26, 1920</strong>, at age 32. India celebrates December 22 every year as <strong>National Mathematics Day</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="leaderboard" class="sec">
+    <h2 class="sec-title">Student Leaderboard</h2>
+    <p class="sec-sub">Top scores from students attempting the PiNujan challenge</p>
+    <div class="lb-card" id="leaderboardList"></div>
+  </section>
+
+  <section id="formulas" class="sec">
+    <h2 class="sec-title">50 Essential Student Math Formulas</h2>
+    <p class="sec-sub">Master these 50 core equations to breeze through the Ramanujan puzzles below—tap any card to explain or copy</p>
+    <div class="controls">
+      <input type="text" id="searchBox" placeholder="Search formulas (e.g., area, circle, 1729, profit)...">
+      <div class="filters">
+        <button class="f-btn active" data-cat="All">All (50)</button>
+        <button class="f-btn" data-cat="Geometry">Geometry</button>
+        <button class="f-btn" data-cat="Algebra">Algebra</button>
+        <button class="f-btn" data-cat="Arithmetic">Arithmetic</button>
+        <button class="f-btn" data-cat="Ramanujan">Ramanujan</button>
+      </div>
+    </div>
+    <div class="f-grid" id="formulaGrid"></div>
+    <div class="see-more-wrap" id="seeMoreWrap">
+      <button class="btn-toggle" id="toggleFormulasBtn">See More (Show All 50) ▼</button>
+    </div>
+  </section>
+
+  <section id="magic" class="sec">
+    <h2 class="sec-title">Ramanujan's Birthday Magic Square</h2>
+    <p class="sec-sub">Top row is his birthday: <strong>22 - 12 - 18 - 87</strong>. Fill the 4 missing boxes so every row, column &amp; diagonal equals <strong>139</strong>!</p>
+    <div class="magic-card">
+      <div class="magic-grid" id="magicGrid"></div>
+      <p id="magicMsg" style="font-weight:700; color:#1e1b4b; min-height:1.5rem; margin-bottom:0.8rem;"></p>
+      <div style="display:flex; gap:0.7rem; justify-content:center; flex-wrap:wrap;">
+        <button class="btn-main" id="checkMagicBtn">Check Magic Square</button>
+        <button class="btn-toggle" id="newMagicBtn">New Puzzle</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="quiz" class="sec">
+    <h2 class="sec-title">PiNujan Math &amp; Ramanujan Challenge</h2>
+    <p class="sec-sub">Choose the full <strong>35-Question Challenge</strong> or a fast <strong>10-Question Quick Quiz</strong> &bull; Fresh sets every attempt!</p>
+    <div class="quiz-card">
+      <div id="quizStart" class="q-center">
+        <span class="badge" style="background:#eef2ff; color:#4f46e5;">FOR STUDENTS &bull; SET <span id="setNumDisplay">1</span></span>
+        <h3>Ready to Test Your Brainpower?</h3>
+        <p>Enter your name to appear on the Student Leaderboard, then <strong>give it a try!</strong></p>
+        <div class="student-input-wrap">
+          <input type="text" id="studentNameInput" class="student-input" placeholder="Enter Student Name" maxlength="35">
+          <div id="nameError" class="name-err hidden">Please enter your name before starting!</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn-main" id="startFullBtn">Start 35-Question Challenge</button>
+          <button class="btn-quick" id="startQuickBtn">⚡ 10-Question Quick Quiz</button>
+        </div>
+      </div>
+
+      <div id="quizPlay" class="hidden">
+        <div class="q-top">
+          <span id="qPlayerLabel">Students &bull; Q <span id="qNum">1</span> of <span id="qTotal">35</span></span>
+          <span>
+            <span id="streakBadge" class="streak-badge hidden">🔥 2 Streak!</span>
+            &nbsp;Set #<span id="activeSetBadge">1</span> &bull; Score: <span id="scoreVal">0</span>
+          </span>
+        </div>
+
+        <div class="diff-bar">
+          <div class="diff-pill" id="diffEasy">Easy</div>
+          <div class="diff-pill" id="diffMedium">Medium</div>
+          <div class="diff-pill" id="diffHard">Hard</div>
+        </div>
+
+        <div class="p-bar"><div class="p-fill" id="pFill"></div></div>
+        <div class="q-text" id="qText"></div>
+        <div class="opts" id="optsBox"></div>
+        <div class="q-foot">
+          <button class="btn-main hidden" id="nextBtn">Next Question &rarr;</button>
+        </div>
+      </div>
+
+      <div id="quizEnd" class="q-center hidden">
+        <h3>Quiz Completed!</h3>
+        <p id="finalMsg" style="font-size:1.15rem; font-weight:700; color:#1e1b4b;"></p>
+        <p style="font-size:0.95rem;">Share your scorecard with classmates or play a <strong>fresh set of questions</strong>!</p>
+        <div class="btn-group">
+          <button class="btn-share" id="shareScoreBtn">📤 Share Scorecard</button>
+          <button class="btn-main" id="restartFullBtn">Play Next 35-Question Set</button>
+          <button class="btn-quick" id="restartQuickBtn">⚡ Play 10-Question Quick Quiz</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer id="credits">
+  <div class="credits-box">
+    <div style="font-size:1.25rem; font-weight:800; color:#fff;">
+      <span style="color:var(--accent);">&pi;</span> PiNujan &bull; National Mathematics Day Project
+    </div>
+    <div class="founders">
+      <div class="founder-badge">Yash &bull; Founder</div>
+      <div class="founder-badge">Laven &bull; Co-Founder</div>
+    </div>
+    <p class="thanks-text"><strong>Special Thanks to:</strong> Naushad, Dibakar, Yuvraj, and Govinda</p>
+  </div>
+  <div class="footer-bottom">
+    For Students &bull; Celebrating the Genius of Srinivasa Ramanujan (1887–1920)
+  </div>
+</footer>
+
+<div id="formulaModal" class="modal-bg hidden">
+  <div class="modal-box">
+    <button class="modal-close" id="closeModalBtn">&times;</button>
+    <span class="f-tag" id="mCat">Category</span>
+    <h3 id="mTitle" style="color:#1e1b4b; font-size:1.3rem; margin:0.2rem 0 0.6rem;">Formula Name</h3>
+    <div class="f-math" id="mMath" style="font-size:1.05rem; margin-bottom:0.8rem;">Formula</div>
+    <button class="copy-btn" id="modalCopyBtn" style="margin-bottom:0.8rem;">📋 Copy Formula</button>
+    <p id="mDesc" style="color:#334155; font-size:0.96rem; line-height:1.55;"></p>
+    <div class="ex-box" id="mExample"></div>
+  </div>
+</div>
