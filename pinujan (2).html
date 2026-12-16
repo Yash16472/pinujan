@@ -629,3 +629,167 @@
     <div class="ex-box" id="mExample"></div>
   </div>
 </div>
+<script>
+// Optional: Paste your free Firebase Realtime Database URL inside the quotes below
+// to sync the Student Leaderboard across everyone's devices!
+const FIREBASE_DB_URL = "";
+
+function showToast(msg) {
+  const el = document.getElementById("pinujanToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => el.classList.add("hidden"), 4000);
+}
+
+// Interactive Hero Symbols (π Σ ∞ Δ 1729)
+document.querySelectorAll("#heroSymbols span").forEach(sym => {
+  sym.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (typeof playSound === "function") playSound("sparkle");
+    showToast(sym.dataset.fact);
+  });
+});
+
+(function init3DParticles() {
+  const canvas = document.getElementById('mathParticles');
+  const ctx = canvas.getContext('2d');
+  let w, h;
+  const ambient = new Array();
+  const bursts = new Array();
+  const symbols = new Array('π', 'Σ', '∞', 'Δ', '√', '1729', '÷', '×', 'θ', '≈', 'φ', '∫');
+  const colors = new Array('#4f46e5', '#ec4899', '#f59e0b', '#10b981', '#6366f1');
+
+  function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const count = Math.min(30, Math.floor(window.innerWidth / 40));
+  for (let i = 0; i < count; i++) {
+    ambient.push({
+      x: Math.random() * w, y: Math.random() * h, z: 0.4 + Math.random() * 1.1,
+      vx: (Math.random() - 0.5) * 0.5, vy: -0.25 - Math.random() * 0.45,
+      rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 0.02, sym: symbols[i % symbols.length]
+    });
+  }
+  
+  window.addEventListener('pointerdown', (e) => {
+    for (let i = 0; i < 24; i++) {
+      const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.3;
+      const speed = 2.5 + Math.random() * 6.5;
+      bursts.push({
+        x: e.clientX, y: e.clientY, z: 0.5 + Math.random() * 1.2, vz: 0.02,
+        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+        rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 0.14,
+        life: 1.0, sym: symbols[Math.floor(Math.random() * symbols.length)],
+        color: colors[Math.floor(Math.random() * colors.length)]
+      });
+    }
+  });
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+    ambient.forEach(p => {
+      p.x += p.vx * p.z; p.y += p.vy * p.z; p.rot += p.vrot;
+      if (p.y < -35) { p.y = h + 25; p.x = Math.random() * w; }
+      if (p.x < -35) p.x = w + 25; if (p.x > w + 35) p.x = -25;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(p.z, p.z);
+      ctx.font = "bold 18px 'Segoe UI', sans-serif";
+      ctx.fillStyle = `rgba(79, 70, 229, ${0.1 * p.z})`;
+      ctx.fillText(p.sym, 0, 0); ctx.restore();
+    });
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.x += b.vx; b.y += b.vy; b.vx *= 0.96; b.vy *= 0.96;
+      b.z += b.vz; b.rot += b.vrot; b.life -= 0.022;
+      if (b.life <= 0) { bursts.splice(i, 1); continue; }
+      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot); ctx.scale(b.z, b.z);
+      ctx.globalAlpha = Math.max(0, b.life);
+      ctx.font = "bold 20px 'Segoe UI', sans-serif"; ctx.fillStyle = b.color;
+      ctx.fillText(b.sym, -10, 8); ctx.restore();
+    }
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+const formulaVault = new Array(
+  { cat: "Geometry", name: "Perimeter of a Square", math: "P = 4 × side" },
+  { cat: "Geometry", name: "Area of a Square", math: "A = side²" },
+  { cat: "Geometry", name: "Perimeter of a Rectangle", math: "P = 2 × (l + b)" },
+  { cat: "Geometry", name: "Area of a Rectangle", math: "A = l × b" },
+  { cat: "Geometry", name: "Area of a Triangle", math: "A = ½ × base × height" },
+  { cat: "Geometry", name: "Area of Equilateral Triangle", math: "A = (√3 / 4) × side²" },
+  { cat: "Geometry", name: "Area of a Parallelogram", math: "A = base × height" },
+  { cat: "Geometry", name: "Area of a Rhombus", math: "A = ½ × d₁ × d₂" },
+  { cat: "Geometry", name: "Area of a Trapezium", math: "A = ½ × (a + b) × h" },
+  { cat: "Geometry", name: "Circumference of a Circle", math: "C = 2πr = πd" },
+  { cat: "Geometry", name: "Area of a Circle", math: "A = πr²" },
+  { cat: "Geometry", name: "Pythagoras Theorem", math: "a² + b² = c²" },
+  { cat: "Geometry", name: "Volume of a Cube", math: "V = side³" },
+  { cat: "Geometry", name: "Volume of a Cuboid", math: "V = l × b × h" },
+  { cat: "Geometry", name: "Sum of Interior Angles (n-gon)", math: "Sum = (n - 2) × 180°" },
+  { cat: "Geometry", name: "Surface Area of a Cube", math: "TSA = 6 × side²" },
+  { cat: "Geometry", name: "Surface Area of a Cuboid", math: "TSA = 2(lb + bh + hl)" },
+  { cat: "Geometry", name: "Curved Surface Area of Cylinder", math: "CSA = 2πrh" },
+  { cat: "Geometry", name: "Total Surface Area of Cylinder", math: "TSA = 2πr(r + h)" },
+  { cat: "Geometry", name: "Volume of a Cylinder", math: "V = πr²h" },
+  { cat: "Geometry", name: "Curved Surface Area of Cone", math: "CSA = πrl" },
+  { cat: "Geometry", name: "Total Surface Area of Cone", math: "TSA = πr(r + l)" },
+  { cat: "Geometry", name: "Volume of a Cone", math: "V = ⅓πr²h" },
+  { cat: "Geometry", name: "Surface Area of a Sphere", math: "SA = 4πr²" },
+  { cat: "Geometry", name: "Volume of a Sphere", math: "V = (4/3)πr³" },
+  { cat: "Geometry", name: "Volume of a Hemisphere", math: "V = (2/3)πr³" },
+  { cat: "Geometry", name: "Diagonal of a Square", math: "d = side × √2" },
+  { cat: "Geometry", name: "Diagonal of a Rectangle", math: "d = √(l² + b²)" },
+  { cat: "Geometry", name: "Diagonal of a Cube", math: "d = side × √3" },
+  { cat: "Geometry", name: "Area of a Semicircle", math: "A = ½πr²" },
+  { cat: "Geometry", name: "Area of a Circular Ring", math: "A = π(R² - r²)" },
+  { cat: "Geometry", name: "Area of a Sector", math: "A = (θ / 360°) × πr²" },
+  { cat: "Geometry", name: "Euler's Polyhedron Formula", math: "F + V - E = 2" },
+  { cat: "Algebra", name: "Square of a Sum", math: "(a + b)² = a² + 2ab + b²" },
+  { cat: "Algebra", name: "Square of a Difference", math: "(a - b)² = a² - 2ab + b²" },
+  { cat: "Algebra", name: "Difference of Two Squares", math: "a² - b² = (a + b)(a - b)" },
+  { cat: "Algebra", name: "Product of Two Binomials", math: "(x + a)(x + b) = x² + (a+b)x + ab" },
+  { cat: "Algebra", name: "Cube of a Sum", math: "(a + b)³ = a³ + 3a²b + 3ab² + b³" },
+  { cat: "Algebra", name: "Cube of a Difference", math: "(a - b)³ = a³ - 3a²b + 3ab² - b³" },
+  { cat: "Algebra", name: "Sum of Cubes", math: "a³ + b³ = (a + b)(a² - ab + b²)" },
+  { cat: "Algebra", name: "Difference of Cubes", math: "a³ - b³ = (a - b)(a² + ab + b²)" },
+  { cat: "Algebra", name: "Exponent Product Law", math: "aᵐ × aⁿ = aᵐ⁺ⁿ" },
+  { cat: "Algebra", name: "Exponent Quotient Law", math: "aᵐ ÷ aⁿ = aᵐ⁻ⁿ" },
+  { cat: "Algebra", name: "Power of a Power Law", math: "(aᵐ)ⁿ = aᵐⁿ" },
+  { cat: "Algebra", name: "Zero Exponent Rule", math: "a⁰ = 1 (where a ≠ 0)" },
+  { cat: "Algebra", name: "Negative Exponent Rule", math: "a⁻ⁿ = 1 / aⁿ" },
+  { cat: "Algebra", name: "Square of a Trinomial", math: "(a+b+c)² = a²+b²+c²+2(ab+bc+ca)" },
+  { cat: "Algebra", name: "Sum of Squares (from a+b)", math: "a² + b² = (a + b)² - 2ab" },
+  { cat: "Algebra", name: "Conditional Cube Identity", math: "If a+b+c = 0, then a³+b³+c³ = 3abc" },
+  { cat: "Algebra", name: "Quadratic Formula", math: "x = (-b ± √(b² - 4ac)) / 2a" },
+  { cat: "Algebra", name: "Discriminant of Quadratic", math: "D = b² - 4ac" },
+  { cat: "Algebra", name: "Sum of Roots (ax²+bx+c=0)", math: "α + β = -b / a" },
+  { cat: "Algebra", name: "Product of Roots (ax²+bx+c=0)", math: "α × β = c / a" },
+  { cat: "Algebra", name: "Slope of a Line", math: "m = (y₂ - y₁) / (x₂ - x₁)" },
+  { cat: "Algebra", name: "Midpoint Formula", math: "M = ((x₁+x₂)/2, (y₁+y₂)/2)" },
+  { cat: "Algebra", name: "Distance Between Two Points", math: "d = √((x₂-x₁)² + (y₂-y₁)²)" },
+  { cat: "Algebra", name: "nth Term of Arithmetic Progression", math: "aₙ = a + (n - 1)d" },
+  { cat: "Algebra", name: "Sum of n Terms of AP", math: "Sₙ = (n/2) × (2a + (n - 1)d)" },
+  { cat: "Algebra", name: "nth Term of Geometric Progression", math: "aₙ = a × rⁿ⁻¹" },
+  { cat: "Algebra", name: "Logarithm Product Rule", math: "log(xy) = log(x) + log(y)" },
+  { cat: "Algebra", name: "Logarithm Quotient Rule", math: "log(x/y) = log(x) - log(y)" },
+  { cat: "Algebra", name: "Logarithm Power Rule", math: "log(xⁿ) = n × log(x)" },
+  { cat: "Arithmetic", name: "Simple Interest (SI)", math: "SI = (P × R × T) / 100" },
+  { cat: "Arithmetic", name: "Total Amount (SI)", math: "Amount = Principal + SI" },
+  { cat: "Arithmetic", name: "Compound Interest Amount", math: "A = P(1 + R/100)ⁿ" },
+  { cat: "Arithmetic", name: "Profit Formula", math: "Profit = SP - CP" },
+  { cat: "Arithmetic", name: "Loss Formula", math: "Loss = CP - SP" },
+  { cat: "Arithmetic", name: "Profit Percentage", math: "Profit % = (Profit / CP) × 100" },
+  { cat: "Arithmetic", name: "Loss Percentage", math: "Loss % = (Loss / CP) × 100" },
+  { cat: "Arithmetic", name: "Selling Price at Profit %", math: "SP = CP × (100 + Profit%) / 100" },
+  { cat: "Arithmetic", name: "Selling Price at Loss %", math: "SP = CP × (100 - Loss%) / 100" },
+  { cat: "Arithmetic", name: "Discount Formula", math: "Discount = Marked Price - SP" },
+  { cat: "Arithmetic", name: "Discount Percentage", math: "Discount % = (Discount / MP) × 100" },
+  { cat: "Arithmetic", name: "Percentage Change", math: "% Change = (Change / Original) × 100" },
+  { cat: "Arithmetic", name: "Successive % Change", math: "Net % = a + b + (ab / 100)" },
+  { cat: "Arithmetic", name: "Speed Formula", math: "Speed = Distance ÷ Time" },
+  { cat: "Arithmetic", name: "Distance Formula", math: "Distance = Speed × Time" },
+  { cat: "Arithmetic", name: "Average Speed (Equal Distances)", math: "Avg Speed = 2xy / (x + y)" },
