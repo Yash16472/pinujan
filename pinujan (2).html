@@ -499,3 +499,504 @@
  .modal-close:hover { background: #e2e8f0; }
  .ex-box {
  background: #f8fafc; border-left: 4px solid var(--success);
+
+padding: 0.85rem 1rem; border-radius: 8px; margin-top: 0.9rem; font-size: 0.94rem;
+ }
+
+
+ .q-foot {
+ display: flex;
+ justify-content: flex-end;
+ margin-top: 1.4rem;
+ }
+ .hidden {
+ display: none !important;
+ }
+ #confetti {
+ position: fixed;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ pointer-events: none;
+ z-index: 999;
+ }
+ footer {
+ position: relative;
+ z-index: 2;
+ width: 100%;
+ text-align: center;
+ padding: 2.5rem 1rem;
+ background: #131136;
+ color: #cbd5e1;
+ overflow: hidden;
+ }
+ .credits-box {
+ max-width: 720px;
+ width: 100%;
+ margin: 0 auto 1.2rem;
+ padding: 1.2rem 1rem;
+ background: rgba(255, 255, 255, 0.06);
+ border: 1px solid rgba(255, 255, 255, 0.14);
+ border-radius: 14px;
+ word-wrap: break-word;
+ }
+ .founders {
+ display: flex;
+ justify-content: center;
+ flex-wrap: wrap;
+ gap: 0.8rem;
+ margin: 0.9rem 0;
+ }
+ .founder-badge {
+ background: rgba(245, 158, 11, 0.15);
+ border: 1px solid rgba(245, 158, 11, 0.45);
+ color: #fde68a;
+ padding: 0.45rem 1rem;
+ border-radius: 999px;
+ font-size: 0.92rem;
+ font-weight: 700;
+ }
+ }
+ @media (max-width: 640px) {
+ nav { padding: 0.8rem 1rem; justify-content: center; }
+ .nav-links { justify-content: center; gap: 0.85rem; }
+ .wrap { padding: 1.5rem 1rem; }
+ .bio-box, .quiz-card { padding: 1.2rem; }
+ .f-grid { grid-template-columns: 1fr; }
+ }
+</style>
+</head>
+
+<body>
+
+<canvas id="mathParticles"></canvas>
+<canvas id="confetti"></canvas>
+
+<nav>
+ 
+ 
+ <a href="#" class="brand"><span>&pi;</span> PiNujan</a>
+ <div class="nav-links">
+ <a href="#bio">Biography</a>
+ <a href="#magic">Magic Square</a>
+ <a href="#formulas">50 Formulas</a>
+ <a href="#leaderboard">Leaderboard</a>
+ <a href="#quiz">35-Question Quiz</a>
+ <a href="#credits">Credits</a>
+ </div>
+</nav>
+
+<header>
+ <div class="floating">
+ <span>&pi;</span>
+ <span>&Sigma;</span>
+ <span>&infin;</span>
+ <span>&Delta;</span>
+ <span>1729</span>
+ </div>
+ <div class="hero">
+ <div class="badge">DECEMBER 22 &bull; NATIONAL MATHEMATICS DAY</div>
+ <h1>Welcome to PiNujan</h1>
+ <p>Celebrating Srinivasa Ramanujan! Math isn't just numbers—it's magic waiting to be explored. <strong>Why not give it a try?</strong></p>
+ <a href="#quiz" class="btn-hero">Jump to the 35-Question Challenge</a>
+ </div>
+</header>
+
+<div class="wrap">
+ <section id="bio" class="sec">
+ <h2 class="sec-title">The Life of Srinivasa Ramanujan</h2>
+ <p class="sec-sub">Read his inspiring journey carefully—the first 5 quiz questions come straight from here!</p>
+ <div class="bio-box">
+ <div class="bio-grid">
+ <div class="bio-item">
+ <h3>1. Early Spark (1887–1903)</h3>
+ <p>Born on <strong>December 22, 1887</strong>, in <strong>Erode, Tamil Nadu</strong>, and raised in Kumbakonam, Ramanujan showed extraordinary math talent early. At age 15, he mastered G.S. Carr's book and filled notebooks with thousands of theorems.</p>
+ </div>
+ <div class="bio-item">
+ <h3>2. Port Trust (1904–1912)</h3>
+ <p>Focusing solely on math, he lost his college scholarship and faced poverty. After marrying <strong>Janakiammal</strong> in 1909, he worked as a clerk at the <strong>Madras Port Trust</strong>, where mentors encouraged him to write to professors in England.</p>
+ </div>
+ <div class="bio-item">
+ <h3>3. Cambridge &amp; 1729 (1913–1918)</h3>
+ <p>In <strong>1913</strong>, British mathematician <strong>G.H. Hardy</strong> invited him to <strong>Cambridge University</strong>. There he discovered the <strong>Hardy–Ramanujan number 1729</strong> (10&sup3; + 9&sup3; = 12&sup3; + 1&sup3;), and in <strong>1918</strong> became a <strong>Fellow of the Royal Society (FRS)</strong>.</p>
+ </div>
+ <div class="bio-item">
+ <h3>4. Legacy (1919–1920)</h3>
+ <p>Illness forced him back to India in 1919, where he discovered "mock theta functions" until passing away on <strong>April 26, 1920</strong>, at age 32. India celebrates December 22 every year as <strong>National Mathematics Day</strong>.</p>
+ </div>
+ </div>
+ </div>
+ </section>
+ <section id="leaderboard" class="sec">
+ <h2 class="sec-title">Student Leaderboard</h2>
+ <p class="sec-sub">Top scores from students attempting the 35-question PiNujan challenge</p>
+ <div class="lb-card" id="leaderboardList"></div>
+ </section>
+ <section id="formulas" class="sec">
+ <h2 class="sec-title">50 Essential Student Math Formulas</h2>
+ <p class="sec-sub">Hover over any card for a 3D lift, search, or filter by topic below</p>
+ <div class="controls">
+ <input type="text" id="searchBox" placeholder="Search formulas (e.g., area, circle, 1729, profit)...">
+ <div class="filters">
+ <button class="f-btn active" data-cat="All">All (50)</button>
+ <button class="f-btn" data-cat="Geometry">Geometry</button>
+ <button class="f-btn" data-cat="Algebra">Algebra</button>
+ <button class="f-btn" data-cat="Arithmetic">Arithmetic</button>
+ <button class="f-btn" data-cat="Ramanujan">Ramanujan</button>
+ </div>
+ </div>
+ <div class="f-grid" id="formulaGrid"></div>
+ <div class="see-more-wrap" id="seeMoreWrap">
+ <button class="btn-toggle" id="toggleFormulasBtn">See More (Show All 50) ▼</button>
+ </div>
+ </section>
+ <section id="magic" class="sec">
+ <h2 class="sec-title">Ramanujan's Birthday Magic Square</h2>
+ <p class="sec-sub">Top row is his birthday: <strong>22 - 12 - 18 - 87</strong>. Fill the 4 missing boxes so every row, column &amp; diagonal equals <strong>139</strong>!</p>
+ <div class="magic-card">
+ <div class="magic-grid" id="magicGrid"></div>
+ <p id="magicMsg" style="font-weight:700; color:#1e1b4b; min-height:1.5rem; margin-bottom:0.8rem;"></p>
+ <div style="display:flex; gap:0.7rem; justify-content:center; flex-wrap:wrap;">
+ <button class="btn-main" id="checkMagicBtn">Check Magic Square</button>
+ <button class="btn-toggle" id="newMagicBtn">New Puzzle</button>
+ </div>
+ </div>
+ </section>
+
+ <section id="quiz" class="sec">
+ <h2 class="sec-title">PiNujan 35-Question Challenge</h2>
+ <p class="sec-sub">5 Biography Questions + 30 Ramanujan &amp; Student Math Puzzles &bull; Fresh 35-Question Sets Every Attempt!</p>
+ <div class="quiz-card">
+ <div id="quizStart" class="q-center">
+ <span class="badge" style="background:#eef2ff; color:#4f46e5;">FOR STUDENTS &bull; SET <span id="setNumDisplay">1</span></span>
+ <h3>Ready to Test Your Brainpower?</h3>
+ <p>Enter your name to appear on the Student Leaderboard, then <strong>why not give it a try!</strong></p>
+ <div class="student-input-wrap">
+ <input type="text" id="studentNameInput" class="student-input" placeholder="Enter Student Name" maxlength="35">
+ <div id="nameError" class="name-err hidden">Please enter your name before starting!</div>
+ </div>
+ <button class="btn-main" id="startBtn">Start 35-Question Quiz</button>
+ </div>
+
+
+ <div id="quizPlay" class="hidden">
+ <div class="q-top">
+ <span>Students &bull; Q <span id="qNum">1</span> of 35</span>
+ <span>Set #<span id="activeSetBadge">1</span> &bull; Score: <span id="scoreVal">0</span></span>
+ </div>
+
+ <div class="diff-bar">
+ <div class="diff-pill" id="diffEasy">Easy</div>
+ <div class="diff-pill" id="diffMedium">Medium</div>
+ <div class="diff-pill" id="diffHard">Hard</div>
+ </div>
+
+ <div class="p-bar"><div class="p-fill" id="pFill"></div></div>
+ <div class="q-text" id="qText"></div>
+ <div class="opts" id="optsBox"></div>
+ <div class="q-foot">
+ <button class="btn-main hidden" id="nextBtn">Next Question &rarr;</button>
+ </div>
+ </div>
+
+ <div id="quizEnd" class="q-center hidden">
+ <h3>Quiz Completed!</h3>
+ <p id="finalMsg" style="font-size:1.15rem; font-weight:700; color:#1e1b4b;"></p>
+ <p style="font-size:0.95rem;">Want a fresh challenge? Click below to play a <strong>different set of 35 questions</strong>!</p>
+ <button class="btn-main" id="restartBtn">Play Next 35-Question Set</button>
+ </div>
+ </div>
+ </section>
+</div>
+
+<footer id="credits">
+ <div class="credits-box">
+ <div style="font-size:1.25rem; font-weight:800; color:#fff;">
+ <span style="color:var(--accent);">&pi;</span> PiNujan &bull; National Mathematics Day Project
+ </div>
+ <div class="founders">
+ <div class="founder-badge">Yash &bull; Founder</div>
+ <div class="founder-badge">Laven &bull; Co-Founder</div>
+ </div>
+ <p class="thanks-text"><strong>Special Thanks to:</strong> Naushad, Dibakar, Yuvraj, and Govinda</p>
+ </div>
+ <div class="footer-bottom">
+ For Students &bull; Celebrating the Genius of Srinivasa Ramanujan (1887–1920)
+ </div>
+</footer>
+<div id="formulaModal" class="modal-bg hidden">
+ <div class="modal-box">
+ <button class="modal-close" id="closeModalBtn">&times;</button>
+ <span class="f-tag" id="mCat">Category</span>
+ <h3 id="mTitle" style="color:#1e1b4b; font-size:1.3rem; margin:0.2rem 0 0.6rem;">Formula Name</h3>
+ <div class="f-math" id="mMath" style="font-size:1.05rem; margin-bottom:0.8rem;">Formula</div>
+ <p id="mDesc" style="color:#334155; font-size:0.96rem; line-height:1.55;"></p>
+ <div class="ex-box" id="mExample"></div>
+ </div>
+</div>
+
+<script>
+(function init3DParticles() {
+ const canvas = document.getElementById('mathParticles');
+ const ctx = canvas.getContext('2d');
+ let w, h;
+ const ambient = new Array();
+ const bursts = new Array();
+ const symbols = ['π', 'Σ', '∞', 'Δ', '√', '1729', '÷', '×', 'θ', '≈', 'φ', '∫'];
+ const colors = ['#4f46e5', '#ec4899', '#f59e0b', '#10b981', '#6366f1'];
+
+ function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+ window.addEventListener('resize', resize);
+ resize();
+
+ const count = Math.min(30, Math.floor(window.innerWidth / 40));
+ for (let i = 0; i < count; i++) {
+ ambient.push({
+ x: Math.random() * w, y: Math.random() * h, z: 0.4 + Math.random() * 1.1,
+ vx: (Math.random() - 0.5) * 0.5, vy: -0.25 - Math.random() * 0.45,
+ rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 0.02, sym: symbols[i % symbols.length]
+ });
+ }
+ 
+ window.addEventListener('pointerdown', (e) => {
+ for (let i = 0; i < 24; i++) {
+ const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.3;
+ const speed = 2.5 + Math.random() * 6.5;
+ bursts.push({
+ x: e.clientX, y: e.clientY, z: 0.5 + Math.random() * 1.2, vz: 0.02,
+ vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+ rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 0.14,
+ life: 1.0, sym: symbols[Math.floor(Math.random() * symbols.length)],
+ color: colors[Math.floor(Math.random() * colors.length)]
+ });
+ }
+ });
+
+ function animate() {
+ ctx.clearRect(0, 0, w, h);
+ ambient.forEach(p => {
+ p.x += p.vx * p.z; p.y += p.vy * p.z; p.rot += p.vrot;
+ if (p.y < -35) { p.y = h + 25; p.x = Math.random() * w; }
+ if (p.x < -35) p.x = w + 25; if (p.x > w + 35) p.x = -25;
+ ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(p.z, p.z);
+ ctx.font = "bold 18px 'Segoe UI', sans-serif";
+ ctx.fillStyle = `rgba(79, 70, 229, ${0.1 * p.z})`;
+ ctx.fillText(p.sym, 0, 0); ctx.restore();
+ });
+ for (let i = bursts.length - 1; i >= 0; i--) {
+ const b = bursts[i];
+ b.x += b.vx; b.y += b.vy; b.vx *= 0.96; b.vy *= 0.96;
+ b.z += b.vz; b.rot += b.vrot; b.life -= 0.022;
+ if (b.life <= 0) { bursts.splice(i, 1); continue; }
+ ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot); ctx.scale(b.z, b.z);
+ ctx.globalAlpha = Math.max(0, b.life);
+ ctx.font = "bold 20px 'Segoe UI', sans-serif"; ctx.fillStyle = b.color;
+ ctx.fillText(b.sym, -10, 8); ctx.restore();
+ }
+ requestAnimationFrame(animate);
+ }
+ animate();
+})();
+
+const formulaVault = [
+ { cat: "Geometry", name: "Perimeter of a Square", math: "P = 4 × side" },
+ { cat: "Geometry", name: "Area of a Square", math: "A = side²" },
+ { cat: "Geometry", name: "Perimeter of a Rectangle", math: "P = 2 × (l + b)" },
+ { cat: "Geometry", name: "Area of a Rectangle", math: "A = l × b" },
+ { cat: "Geometry", name: "Area of a Triangle", math: "A = ½ × base × height" },
+ { cat: "Geometry", name: "Area of Equilateral Triangle", math: "A = (√3 / 4) × side²" },
+ { cat: "Geometry", name: "Area of a Parallelogram", math: "A = base × height" },
+ { cat: "Geometry", name: "Area of a Rhombus", math: "A = ½ × d₁ × d₂" },
+ { cat: "Geometry", name: "Area of a Trapezium", math: "A = ½ × (a + b) × h" },
+ { cat: "Geometry", name: "Circumference of a Circle", math: "C = 2πr = πd" },
+ { cat: "Geometry", name: "Area of a Circle", math: "A = πr²" },
+ { cat: "Geometry", name: "Pythagoras Theorem", math: "a² + b² = c²" },
+ { cat: "Geometry", name: "Volume of a Cube", math: "V = side³" },
+ { cat: "Geometry", name: "Volume of a Cuboid", math: "V = l × b × h" },
+ { cat: "Geometry", name: "Sum of Interior Angles (n-gon)", math: "Sum = (n - 2) × 180°" },
+ { cat: "Geometry", name: "Surface Area of a Cube", math: "TSA = 6 × side²" },
+ { cat: "Geometry", name: "Surface Area of a Cuboid", math: "TSA = 2(lb + bh + hl)" },
+ { cat: "Geometry", name: "Curved Surface Area of Cylinder", math: "CSA = 2πrh" },
+ { cat: "Geometry", name: "Total Surface Area of Cylinder", math: "TSA = 2πr(r + h)" },
+ { cat: "Geometry", name: "Volume of a Cylinder", math: "V = πr²h" },
+ { cat: "Geometry", name: "Curved Surface Area of Cone", math: "CSA = πrl" },
+ { cat: "Geometry", name: "Total Surface Area of Cone", math: "TSA = πr(r + l)" },
+ { cat: "Geometry", name: "Volume of a Cone", math: "V = ⅓πr²h" },
+ { cat: "Geometry", name: "Surface Area of a Sphere", math: "SA = 4πr²" },
+ { cat: "Geometry", name: "Volume of a Sphere", math: "V = (4/3)πr³" },
+ { cat: "Geometry", name: "Volume of a Hemisphere", math: "V = (2/3)πr³" },
+ { cat: "Geometry", name: "Diagonal of a Square", math: "d = side × √2" },
+ { cat: "Geometry", name: "Diagonal of a Rectangle", math: "d = √(l² + b²)" },
+ { cat: "Geometry", name: "Diagonal of a Cube", math: "d = side × √3" },
+ { cat: "Geometry", name: "Area of a Semicircle", math: "A = ½πr²" },
+ { cat: "Geometry", name: "Area of a Circular Ring", math: "A = π(R² - r²)" },
+ { cat: "Geometry", name: "Area of a Sector", math: "A = (θ / 360°) × πr²" },
+ { cat: "Geometry", name: "Euler's Polyhedron Formula", math: "F + V - E = 2" },
+ { cat: "Algebra", name: "Square of a Sum", math: "(a + b)² = a² + 2ab + b²" },
+ { cat: "Algebra", name: "Square of a Difference", math: "(a - b)² = a² - 2ab + b²" },
+ { cat: "Algebra", name: "Difference of Two Squares", math: "a² - b² = (a + b)(a - b)" },
+ { cat: "Algebra", name: "Product of Two Binomials", math: "(x + a)(x + b) = x² + (a+b)x + ab" },
+ { cat: "Algebra", name: "Cube of a Sum", math: "(a + b)³ = a³ + 3a²b + 3ab² + b³" },
+ { cat: "Algebra", name: "Cube of a Difference", math: "(a - b)³ = a³ - 3a²b + 3ab² - b³" },
+ { cat: "Algebra", name: "Sum of Cubes", math: "a³ + b³ = (a + b)(a² - ab + b²)" },
+ { cat: "Algebra", name: "Difference of Cubes", math: "a³ - b³ = (a - b)(a² + ab + b²)" },
+ { cat: "Algebra", name: "Exponent Product Law", math: "aᵐ × aⁿ = aᵐ⁺ⁿ" },
+ { cat: "Algebra", name: "Exponent Quotient Law", math: "aᵐ ÷ aⁿ = aᵐ⁻ⁿ" },
+ { cat: "Algebra", name: "Power of a Power Law", math: "(aᵐ)ⁿ = aᵐⁿ" },
+ { cat: "Algebra", name: "Zero Exponent Rule", math: "a⁰ = 1 (where a ≠ 0)" },
+ { cat: "Algebra", name: "Negative Exponent Rule", math: "a⁻ⁿ = 1 / aⁿ" },
+ { cat: "Algebra", name: "Square of a Trinomial", math: "(a+b+c)² = a²+b²+c²+2(ab+bc+ca)" },
+ { cat: "Algebra", name: "Sum of Squares (from a+b)", math: "a² + b² = (a + b)² - 2ab" },
+ { cat: "Algebra", name: "Conditional Cube Identity", math: "If a+b+c = 0, then a³+b³+c³ = 3abc" },
+ { cat: "Algebra", name: "Quadratic Formula", math: "x = [-b ± √(b² - 4ac)] / 2a" },
+ { cat: "Algebra", name: "Discriminant of Quadratic", math: "D = b² - 4ac" },
+ { cat: "Algebra", name: "Sum of Roots (ax²+bx+c=0)", math: "α + β = -b / a" },
+ { cat: "Algebra", name: "Product of Roots (ax²+bx+c=0)", math: "α × β = c / a" },
+ { cat: "Algebra", name: "Slope of a Line", math: "m = (y₂ - y₁) / (x₂ - x₁)" },
+ { cat: "Algebra", name: "Midpoint Formula", math: "M = ((x₁+x₂)/2, (y₁+y₂)/2)" },
+ { cat: "Algebra", name: "Distance Between Two Points", math: "d = √[(x₂-x₁)² + (y₂-y₁)²]" },
+ { cat: "Algebra", name: "nth Term of Arithmetic Progression", math: "aₙ = a + (n - 1)d" },
+ { cat: "Algebra", name: "Sum of n Terms of AP", math: "Sₙ = (n/2) × [2a + (n - 1)d]" },
+ { cat: "Algebra", name: "nth Term of Geometric Progression", math: "aₙ = a × rⁿ⁻¹" },
+ { cat: "Algebra", name: "Logarithm Product Rule", math: "log(xy) = log(x) + log(y)" },
+ { cat: "Algebra", name: "Logarithm Quotient Rule", math: "log(x/y) = log(x) - log(y)" },
+ { cat: "Algebra", name: "Logarithm Power Rule", math: "log(xⁿ) = n × log(x)" },
+ { cat: "Arithmetic", name: "Simple Interest (SI)", math: "SI = (P × R × T) / 100" },
+ { cat: "Arithmetic", name: "Total Amount (SI)", math: "Amount = Principal + SI" },
+ { cat: "Arithmetic", name: "Compound Interest Amount", math: "A = P(1 + R/100)ⁿ" },
+ { cat: "Arithmetic", name: "Profit Formula", math: "Profit = SP - CP" },
+ { cat: "Arithmetic", name: "Loss Formula", math: "Loss = CP - SP" },
+ { cat: "Arithmetic", name: "Profit Percentage", math: "Profit % = (Profit / CP) × 100" },
+ { cat: "Arithmetic", name: "Loss Percentage", math: "Loss % = (Loss / CP) × 100" },
+ { cat: "Arithmetic", name: "Selling Price at Profit %", math: "SP = CP × (100 + Profit%) / 100" },
+ { cat: "Arithmetic", name: "Selling Price at Loss %", math: "SP = CP × (100 - Loss%) / 100" },
+ { cat: "Arithmetic", name: "Discount Formula", math: "Discount = Marked Price - SP" },
+ { cat: "Arithmetic", name: "Discount Percentage", math: "Discount % = (Discount / MP) × 100" },
+ { cat: "Arithmetic", name: "Percentage Change", math: "% Change = (Change / Original) × 100" },
+ { cat: "Arithmetic", name: "Successive % Change", math: "Net % = a + b + (ab / 100)" },
+ { cat: "Arithmetic", name: "Speed Formula", math: "Speed = Distance ÷ Time" },
+ { cat: "Arithmetic", name: "Distance Formula", math: "Distance = Speed × Time" },
+ { cat: "Arithmetic", name: "Average Speed (Equal Distances)", math: "Avg Speed = 2xy / (x + y)" },
+ { cat: "Arithmetic", name: "km/h to m/s Conversion", math: "Speed (m/s) = Speed (km/h) × (5/18)" },
+ { cat: "Arithmetic", name: "m/s to km/h Conversion", math: "Speed (km/h) = Speed (m/s) × (18/5)" },
+ { cat: "Arithmetic", name: "Mean (Average)", math: "Mean = Sum of Values ÷ Count" },
+ { cat: "Arithmetic", name: "Median (Odd Count n)", math: "Median = ((n + 1) / 2)th term" },
+ { cat: "Arithmetic", name: "Range of Data", math: "Range = Highest - Lowest" },
+ { cat: "Arithmetic", name: "Empirical Mode Formula", math: "Mode = 3(Median) - 2(Mean)" },
+ { cat: "Arithmetic", name: "Probability of an Event", math: "P(E) = Favorable ÷ Total Outcomes" },
+ { cat: "Arithmetic", name: "Ratio to Percentage", math: "a : b → [a / (a + b)] × 100%" },
+ { cat: "Arithmetic", name: "HCF × LCM Property", math: "HCF(a,b) × LCM(a,b) = a × b" },
+
+ { cat: "Ramanujan", name: "Hardy–Ramanujan Taxicab Number", math: "1729 = 10³ + 9³ = 12³ + 1³" },
+ { cat: "Ramanujan", name: "Sum of First n Natural Numbers", math: "1 + 2 + ... + n = n(n + 1) / 2" },
+ { cat: "Ramanujan", name: "Sum of First n Odd Numbers", math: "1 + 3 + 5 + ... + (2n - 1) = n²" },
+ { cat: "Ramanujan", name: "Sum of First n Even Numbers", math: "2 + 4 + 6 + ... + 2n = n(n + 1)" },
+ { cat: "Ramanujan", name: "Sum of Squares Identity", math: "1² + 2² + ... + n² = n(n+1)(2n+1)/6" },
+ { cat: "Ramanujan", name: "Sum of Cubes Identity", math: "1³ + 2³ + ... + n³ = [n(n + 1)/2]²" },
+ { cat: "Ramanujan", name: "Ramanujan Nested Radical", math: "√(1 + 2√(1 + 3√(1 + 4...))) = 3" },
+ { cat: "Ramanujan", name: "Infinite Series Summation", math: "1 + 2 + 3 + 4 + ... (ζ(-1)) = -1/12" },
+ { cat: "Ramanujan", name: "Ramanujan's Pi Approximation", math: "π ≈ (9² + 19² / 22)^(1/4) ≈ 3.14159265" },
+ { cat: "Ramanujan", name: "3×3 Magic Square Sum", math: "Magic Constant = 3 × Center Cell" },
+ { cat: "Ramanujan", name: "Partition Function p(4)", math: "p(4) = 5 (4, 3+1, 2+2, 2+1+1, 1+1+1+1)" },
+ { cat: "Ramanujan", name: "Partition Congruence (mod 5)", math: "p(5k + 4) ≡ 0 (mod 5)" },
+ { cat: "Ramanujan", name: "Golden Ratio Continued Fraction", math: "1 + 1/(1 + 1/(1 + ...)) = (1 + √5)/2" },
+ { cat: "Ramanujan", name: "Euler–Ramanujan Identity", math: "e^(iπ) + 1 = 0" },
+ { cat: "Ramanujan", name: "Triangular Number Formula", math: "Tₙ = n(n + 1) / 2" },
+ { cat: "Ramanujan", name: "Handshakes Among n People", math: "Handshakes = n(n - 1) / 2" },
+ { cat: "Ramanujan", name: "Diagonals in an n-Sided Polygon", math: "Diagonals = n(n - 3) / 2" },
+ { cat: "Ramanujan", name: "Number of Subsets of n Elements", math: "Subsets = 2ⁿ" },
+ { cat: "Ramanujan", name: "Sum of Geometric Series", math: "S = a / (1 - r) for |r| < 1" },
+ { cat: "Ramanujan", name: "Basel Problem (Sum of 1/n²)", math: "1 + 1/4 + 1/9 + 1/16 + ... = π² / 6" }
+];
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(freq, type, duration, delay = 0) {
+ if (audioCtx.state === 'suspended') audioCtx.resume();
+ const osc = audioCtx.createOscillator();
+ const gain = audioCtx.createGain();
+ osc.type = type;
+ osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+ gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
+ gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+ osc.connect(gain);
+ gain.connect(audioCtx.destination);
+ osc.start(audioCtx.currentTime + delay);
+ osc.stop(audioCtx.currentTime + delay + duration);
+}
+function playSound(kind) {
+ if (kind === 'click') playTone(520, 'sine', 0.08);
+ else if (kind === 'correct') { playTone(587.33, 'triangle', 0.14, 0); playTone(880, 'triangle', 0.22, 0.1); }
+ else if (kind === 'wrong') { playTone(220, 'sawtooth', 0.18, 0); playTone(165, 'sawtooth', 0.25, 0.12); }
+ else if (kind === 'win') { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'triangle', 0.25, i * 0.11)); }
+ else if (kind === 'sparkle') { const notes = new Array(528, 594, 660, 792); const f = notes[Math.floor(Math.random() * notes.length)]; playTone(f, 'sine', 0.55, 0); playTone(f * 1.5, 'sine', 0.65, 0.08); }
+
+}
+ 
+function shuffle(arr) {
+ const copy = arr.slice();
+ for (let i = copy.length - 1; i > 0; i--) {
+ const j = Math.floor(Math.random() * (i + 1));
+ const temp = copy[i]; copy[i] = copy[j]; copy[j] = temp;
+ }
+ return copy;
+}
+
+function getFreshFormulas() {
+ let seen = JSON.parse(localStorage.getItem("pinujanSeenFormulas") || "null") || new Array();
+ let unseen = formulaVault.filter(f => !seen.includes(f.name));
+ if (unseen.length < 50) { seen = new Array(); unseen = formulaVault.slice(); }
+ const picked = shuffle(unseen).slice(0, 50);
+ localStorage.setItem("pinujanSeenFormulas", JSON.stringify(seen.concat(picked.map(f => f.name))));
+ return picked;
+}
+
+const formulas = getFreshFormulas();
+
+function renderLeaderboard() {
+ const box = document.getElementById("leaderboardList");
+ const saved = JSON.parse(localStorage.getItem("pinujanLeaderboard") || "null") || new Array();
+ if (saved.length === 0) {
+ box.innerHTML = `<p style="text-align:center; color:#64748b; padding:1rem;">No attempts yet! Enter your name in the quiz below to claim #1 on the Student Leaderboard.</p>`;
+ return;
+ }
+ saved.sort((a, b) => b.score - a.score);
+ box.innerHTML = saved.slice(0, 10).map((entry, idx) => `<div class="lb-row"><div><span class="lb-rank">${idx + 1}</span> ${entry.name} <span style="color:#64748b; font-size:0.82rem;">(Set #${entry.set})</span></div><div class="lb-score">${entry.score} / 35</div></div>`).join("");
+}
+renderLeaderboard();
+
+let currentCat = "All";
+let showAllFormulas = false;
+const INITIAL_VISIBLE = 8;
+
+const formulaGrid = document.getElementById("formulaGrid");
+const searchBox = document.getElementById("searchBox");
+const toggleBtn = document.getElementById("toggleFormulasBtn");
+const seeMoreWrap = document.getElementById("seeMoreWrap");
+function getFormulaExplanation(f) {
+ const catTips = {
+ Geometry: "Used to measure shapes, lengths, areas, or 3D volumes. Plug in the given side lengths, radius, or height in the same units.",
+ Algebra: "A symbolic identity that holds true for all numbers. Substitute known numbers for letters (variables) to simplify or solve equations quickly.",
+ Arithmetic: "Used in everyday calculations involving money, percentages, speed, averages, and probability.",
+ Ramanujan: "A classic number-theory pattern or infinite series identity explored by Srinivasa Ramanujan."
+ };
+ const custom = {
+ "Hardy–Ramanujan Taxicab Number": {
+ desc: "1729 is the smallest positive integer expressible as the sum of two positive cubes in two different ways.",
+ ex: "Example: 10³ + 9³ = 1000 + 729 = 1729, and 12³ + 1³ = 1728 + 1 = 1729."
+ },
+ "Pythagoras Theorem": {
+ desc: "In any right-angled triangle, the square of the longest side (hypotenuse c) equals the sum of the squares of the other two sides (a and b).",
+ ex: "Example: If a = 3 cm and b = 4 cm, then c² = 3² + 4² = 25 → c = 5 cm."
+ },
+ "Area of a Circle": {
+ desc: "Measures the total space inside a circle using its radius r (half the diameter) and π ≈ 22/7 or 3.14.",
+ ex: "Example: If radius r = 7 cm, Area = (22/7) × 7 × 7 = 154 cm²."
+ },
+ "Simple Interest (SI)": {
+ desc: "Calculates extra money earned or paid on a Principal (P) at Rate (R% per year) over Time (T years).",
+ ex: "Example: P = ₹1,000, R = 5%, T = 2 yrs → SI = (1000 × 5 × 2) / 100 = ₹100."
+ },
+ "Quadratic Formula": {
+ desc: "Finds the exact roots (solutions) of any quadratic equation in the form ax² + bx + c = 0.",
+ ex: "Example: For x² - 5x + 6 = 0 (a=1, b=-5, c=6), x = [5 ± √(25 - 24)] / 2 → x = 3 or 2."
+ },
