@@ -1096,4 +1096,229 @@ const mathPool = new Array(
   { diff: "Easy", q: "Solve for y: 5y - 9 = 26", opts: new Array("7", "5", "6", "8"), ans: 0 },
   { diff: "Easy", q: "Which angle is supplementary to 112°?", opts: new Array("68°", "78°", "180°", "22°"), ans: 0 },
   { diff: "Medium", q: "Find the area of a circle whose diameter is 14 cm (use π = 22/7).", opts: new Array("154 cm²", "44 cm²", "616 cm²", "308 cm²"), ans: 0 },
+  { diff: "Medium", q: "What is the sum of the first 20 natural numbers?", opts: new Array("210", "200", "190", "220"), ans: 0 },
+  { diff: "Medium", q: "A bag has 4 red and 6 blue balls. What is the probability of picking a red ball?", opts: new Array("2/5", "3/5", "4/6", "1/4"), ans: 0 },
+  { diff: "Medium", q: "If the HCF of two numbers is 6 and their LCM is 72, and one number is 18, find the other.", opts: new Array("24", "12", "36", "48"), ans: 0 },
+  { diff: "Medium", q: "What is the volume of a cube of edge 5 cm?", opts: new Array("125 cm³", "25 cm³", "150 cm³", "75 cm³"), ans: 0 },
+  { diff: "Medium", q: "Find the mean of: 14, 18, 22, 26, 30.", opts: new Array("22", "20", "24", "25"), ans: 0 },
+  { diff: "Medium", q: "A shirt marked at ₹800 is sold at a 15% discount. What is the selling price?", opts: new Array("₹680", "₹720", "₹650", "₹785"), ans: 0 },
+  { diff: "Medium", q: "Simplify: (3⁴ × 3⁵) ÷ 3⁷", opts: new Array("9", "27", "3", "81"), ans: 0 },
+  { diff: "Medium", q: "In a right-angled triangle, if the two legs are 5 cm and 12 cm, find the hypotenuse.", opts: new Array("13 cm", "17 cm", "15 cm", "14 cm"), ans: 0 },
+  { diff: "Medium", q: "Find the area of a trapezium with parallel sides 8 cm and 12 cm, and height 5 cm.", opts: new Array("50 cm²", "100 cm²", "40 cm²", "60 cm²"), ans: 0 },
+  { diff: "Medium", q: "Divide ₹450 between A and B in the ratio 4 : 5. How much does B get?", opts: new Array("₹250", "₹200", "₹225", "₹300"), ans: 0 },
+  { diff: "Medium", q: "Expand: (2a + 3)²", opts: new Array("4a² + 12a + 9", "4a² + 9", "2a² + 6a + 9", "4a² + 6a + 9"), ans: 0 },
+  { diff: "Hard", q: "1729 is divisible by which prime number?", opts: new Array("19", "11", "17", "23"), ans: 0 },
+  { diff: "Hard", q: "What is the sum of the first 15 odd numbers?", opts: new Array("225", "196", "256", "210"), ans: 0 },
+  { diff: "Hard", q: "If 3x - 2y = 10 and x = 4, find the value of y.", opts: new Array("1", "2", "-1", "3"), ans: 0 },
+  { diff: "Hard", q: "A car covers 240 km at 60 km/h and returns the same distance at 40 km/h. What is the average speed?", opts: new Array("48 km/h", "50 km/h", "45 km/h", "52 km/h"), ans: 0 },
+  { diff: "Hard", q: "If a - b = 5 and ab = 14, find the value of a² + b².", opts: new Array("53", "25", "39", "45"), ans: 0 },
+  { diff: "Hard", q: "What is the units digit of 7⁴ × 3²?", opts: new Array("9", "1", "3", "7"), ans: 0 },
+  { diff: "Hard", q: "A cylinder has radius 7 cm and height 10 cm. Find its volume (π = 22/7).", opts: new Array("1540 cm³", "440 cm³", "770 cm³", "1400 cm³"), ans: 0 },
+  { diff: "Hard", q: "If 40% of a number is 96, what is 75% of that same number?", opts: new Array("180", "240", "160", "192"), ans: 0 },
+  { diff: "Hard", q: "Find the value of: 1³ + 2³ + 3³ + 4³ + 5³", opts: new Array("225", "150", "200", "250"), ans: 0 },
+  { diff: "Hard", q: "In Ramanujan's work on partitions p(n), how many ways can the number 4 be partitioned?", opts: new Array("5", "4", "6", "3"), ans: 0 }
+);
+
+let attemptNumber = 0;
+let quizMode = "full";
+const activeQuestions = new Array();
+let currentIdx = 0;
+let score = 0;
+let streak = 0;
+let bestStreak = 0;
+
+const quizStart = document.getElementById("quizStart");
+const quizPlay = document.getElementById("quizPlay");
+const quizEnd = document.getElementById("quizEnd");
+const nextBtn = document.getElementById("nextBtn");
+
+function buildQuestionSet(attempt, mode) {
+  let selectedBio, selectedMath;
+  if (mode === "quick") {
+    selectedBio = shuffle(bioPool).slice(0, 2);
+    selectedMath = shuffle(mathPool).slice(0, 8);
+  } else if (attempt === 1) {
+    selectedBio = bioPool.slice(0, 5);
+    selectedMath = mathPool.slice(0, 30);
+  } else if (attempt === 2) {
+    selectedBio = bioPool.slice(5, 10);
+    selectedMath = mathPool.slice(30, 60);
+  } else {
+    selectedBio = shuffle(bioPool).slice(0, 5);
+    selectedMath = shuffle(mathPool).slice(0, 30);
+  }
+  activeQuestions.length = 0;
+  selectedBio.forEach(item => activeQuestions.push(item));
+  selectedMath.forEach(item => activeQuestions.push(item));
+}
+
+function updateDifficultyBar(diff) {
+  const easyEl = document.getElementById("diffEasy");
+  const medEl = document.getElementById("diffMedium");
+  const hardEl = document.getElementById("diffHard");
+  easyEl.className = "diff-pill";
+  medEl.className = "diff-pill";
+  hardEl.className = "diff-pill";
+  if (diff === "Easy") easyEl.classList.add("active-easy");
+  else if (diff === "Medium") medEl.classList.add("active-medium");
+  else if (diff === "Hard") hardEl.classList.add("active-hard");
+}
+
+function updateStreakUI() {
+  const badge = document.getElementById("streakBadge");
+  if (streak >= 2) {
+    badge.textContent = `🔥 ${streak} Streak!`;
+    badge.classList.remove("hidden");
+  } else {
+    badge.classList.add("hidden");
+  }
+}
+
+let studentName = "Student";
+let currentEntryId = null;
+
+function startQuiz(mode) {
+  const nameInput = document.getElementById("studentNameInput");
+  const nameError = document.getElementById("nameError");
+
+  if (attemptNumber === 0) {
+    if (!nameInput.value.trim()) {
+      nameError.classList.remove("hidden");
+      nameInput.focus();
+      return;
+    }
+    nameError.classList.add("hidden");
+    studentName = nameInput.value.trim();
+  }
+
+  quizMode = mode;
+  attemptNumber++;
+  buildQuestionSet(attemptNumber, quizMode);
+  currentIdx = 0;
+  score = 0;
+  streak = 0;
+  bestStreak = 0;
+  updateStreakUI();
+
+  document.getElementById("qPlayerLabel").innerHTML = `${studentName} &bull; Q <span id="qNum">1</span> of <span id="qTotal">${activeQuestions.length}</span>`;
+  document.getElementById("activeSetBadge").textContent = attemptNumber;
+  document.getElementById("scoreVal").textContent = "0";
+  quizStart.classList.add("hidden");
+  quizEnd.classList.add("hidden");
+  quizPlay.classList.remove("hidden");
+  loadQuestion();
+  currentEntryId = null;
+  syncLiveLeaderboard();
+}
+
+async function syncLiveLeaderboard() {
+  const saved = JSON.parse(localStorage.getItem("pinujanLeaderboard") || "null") || new Array();
+  let record;
+  if (!currentEntryId) {
+    currentEntryId = "entry_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    record = { id: currentEntryId, name: studentName, score: score, total: activeQuestions.length, set: attemptNumber };
+    saved.push(record);
+  } else {
+    record = saved.find(x => x.id === currentEntryId);
+    if (record) record.score = score;
+  }
+  localStorage.setItem("pinujanLeaderboard", JSON.stringify(saved));
+
+  if (FIREBASE_DB_URL && record) {
+    try {
+      await fetch(`${FIREBASE_DB_URL.replace(/\/$/, "")}/leaderboard/${currentEntryId}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(record)
+      });
+    } catch (e) { console.warn("Firebase sync skipped:", e); }
+  }
+  renderLeaderboard();
+}
+
+function loadQuestion() {
+  const qObj = activeQuestions[currentIdx];
+  document.getElementById("qNum").textContent = currentIdx + 1;
+  document.getElementById("qTotal").textContent = activeQuestions.length;
+  document.getElementById("pFill").style.width = `${((currentIdx + 1) / activeQuestions.length) * 100}%`;
+  document.getElementById("qText").textContent = `${currentIdx + 1}. ${qObj.q}`;
+  updateDifficultyBar(qObj.diff);
+
+  const optsBox = document.getElementById("optsBox");
+  optsBox.innerHTML = "";
+  nextBtn.classList.add("hidden");
+
+  const indexedOpts = qObj.opts.map((text, idx) => ({ text, isCorrect: idx === qObj.ans }));
+  const shuffledOpts = shuffle(indexedOpts);
+
+  shuffledOpts.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = opt.text;
+    btn.addEventListener("click", () => selectAnswer(btn, opt.isCorrect, shuffledOpts));
+    optsBox.appendChild(btn);
+  });
+}
+
+function selectAnswer(selectedBtn, isCorrect, shuffledOpts) {
+  const buttons = document.querySelectorAll(".opt-btn");
+  buttons.forEach((b, idx) => {
+    b.disabled = true;
+    if (shuffledOpts[idx].isCorrect) {
+      b.classList.add("correct");
+    }
+  });
+
+  if (isCorrect) {
+    score++;
+    streak++;
+    if (streak > bestStreak) bestStreak = streak;
+    document.getElementById("scoreVal").textContent = score;
+    playSound("correct");
+    syncLiveLeaderboard();
+  } else {
+    streak = 0;
+    selectedBtn.classList.add("wrong");
+    playSound("wrong");
+  }
+  updateStreakUI();
+  nextBtn.classList.remove("hidden");
+}
+
+nextBtn.addEventListener("click", () => {
+  currentIdx++;
+  if (currentIdx < activeQuestions.length) {
+    loadQuestion();
+  } else {
+    finishQuiz();
+  }
+});
+
+function finishQuiz() {
+  quizPlay.classList.add("hidden");
+  quizEnd.classList.remove("hidden");
+  document.getElementById("pFill").style.width = "100%";
+  const total = activeQuestions.length;
+  const pct = Math.round((score / total) * 100);
+  const modeLabel = quizMode === "quick" ? "10-Question Quick Quiz" : `Set #${attemptNumber}`;
+  document.getElementById("finalMsg").textContent = `${studentName} scored ${score} out of ${total} (${pct}%) on ${modeLabel}!${bestStreak >= 2 ? ` Best Streak: 🔥 ${bestStreak}` : ""}`;
+  playSound("win");
+  launchConfetti();
+}
+
+document.getElementById("shareScoreBtn").addEventListener("click", () => {
+  const total = activeQuestions.length;
+  const pct = Math.round((score / total) * 100);
+  const shareText = `🧮 ${studentName} scored ${score}/${total} (${pct}%) on the PiNujan National Mathematics Day Challenge! Can you beat my score?`;
+  navigator.clipboard.writeText(shareText);
+  showToast("📋 Scorecard copied! Paste it on WhatsApp or chat to challenge your friends.");
+});
+
+function launchConfetti() {
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = Array.from({ length: 90 }, () => ({
+    x: Math.random() * canvas.width,
 
