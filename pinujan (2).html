@@ -88,11 +88,17 @@
   }
   .floating span {
     position: absolute;
-    color: rgba(255, 255, 255, 0.2);
+    color: rgba(255, 255, 255, 0.28);
     font-size: 2.2rem;
     font-weight: bold;
-    user-select: none;
+    cursor: pointer;
+    z-index: 3;
+    transition: transform 0.2s, color 0.2s;
     animation: floatSym 8s infinite ease-in-out;
+  }
+  .floating span:hover {
+    color: var(--accent);
+    transform: scale(1.25);
   }
   .floating span:nth-child(1) { top: 15%; left: 8%; font-size: 2.8rem; }
   .floating span:nth-child(2) { top: 65%; left: 14%; animation-delay: 1.5s; }
@@ -108,6 +114,10 @@
     z-index: 2;
     max-width: 800px;
     margin: 0 auto;
+    pointer-events: none;
+  }
+  .hero a, .hero button {
+    pointer-events: auto;
   }
   .badge {
     display: inline-block;
@@ -167,7 +177,7 @@
   .bio-box {
     background: var(--card);
     border-radius: 16px;
-    padding: 1.5rem;
+    padding: 1.8rem 1.5rem;
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
     border-top: 6px solid var(--primary);
     animation: fadeUp 1s ease;
@@ -176,20 +186,44 @@
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .bio-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1.2rem;
+  /* Connected Journey Timeline Styling */
+  .bio-timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin-left: 0.5rem;
+    border-left: 3px solid #c7d2fe;
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
   }
   .bio-item {
-    background: #f1f5f9;
-    padding: 1.2rem;
+    position: relative;
+    background: #f8fafc;
+    padding: 1.2rem 1.3rem;
     border-radius: 12px;
+    border: 1px solid #e2e8f0;
     border-left: 4px solid var(--secondary);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .bio-item:hover {
+    transform: translateX(4px);
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.1);
+  }
+  .bio-item::before {
+    content: '';
+    position: absolute;
+    left: -2.62rem;
+    top: 1.35rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 3px var(--primary);
   }
   .bio-item h3 {
     color: var(--primary);
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     margin-bottom: 0.4rem;
   }
   .bio-item p {
@@ -244,6 +278,8 @@
     border: 1px solid #e2e8f0;
     transition: transform 0.25s, box-shadow 0.25s;
     word-break: break-word;
+    cursor: pointer;
+    position: relative;
   }
   .f-card:hover {
     transform: translateY(-6px);
@@ -274,6 +310,32 @@
     color: var(--primary);
     border: 1px dashed #cbd5e1;
     font-size: 0.92rem;
+  }
+  .f-card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.6rem;
+  }
+  .f-hint {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .copy-btn {
+    background: #eef2ff;
+    color: var(--primary);
+    border: 1px solid #c7d2fe;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover {
+    background: var(--primary);
+    color: #fff;
   }
   .see-more-wrap {
     text-align: center;
@@ -317,18 +379,54 @@
     color: #475569;
     margin-bottom: 1.5rem;
   }
+  .btn-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
   .btn-main {
     background: var(--primary);
     color: #fff;
     border: none;
-    padding: 0.85rem 1.8rem;
+    padding: 0.85rem 1.6rem;
     border-radius: 10px;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 700;
     cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
   }
   .btn-main:hover {
     background: #4338ca;
+    transform: translateY(-2px);
+  }
+  .btn-quick {
+    background: var(--secondary);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 1.6rem;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .btn-quick:hover {
+    background: #db2777;
+    transform: translateY(-2px);
+  }
+  .btn-share {
+    background: var(--success);
+    color: #fff;
+    border: none;
+    padding: 0.85rem 1.6rem;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-share:hover {
+    background: #059669;
   }
   .q-top {
     display: flex;
@@ -340,1196 +438,11 @@
     margin-bottom: 0.7rem;
     font-size: 0.95rem;
   }
-  .diff-bar {
-    display: flex;
-    gap: 0.4rem;
-    margin-bottom: 0.9rem;
-    background: #f1f5f9;
-    padding: 0.35rem;
-    border-radius: 10px;
-  }
-  .diff-pill {
-    flex: 1;
-    text-align: center;
-    padding: 0.3rem 0.5rem;
-    border-radius: 7px;
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: #94a3b8;
-    transition: all 0.25s;
-  }
-  .diff-pill.active-easy {
-    background: #10b981;
-    color: #fff;
-    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
-  }
-  .diff-pill.active-medium {
-    background: #f59e0b;
-    color: #1e1b4b;
-    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
-  }
-  .diff-pill.active-hard {
-    background: #ef4444;
-    color: #fff;
-    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
-  }
-  .p-bar {
-    width: 100%;
-    height: 10px;
-    background: #e2e8f0;
+  .streak-badge {
+    display: inline-block;
+    background: #fef3c7;
+    color: #b45309;
+    border: 1px solid #f59e0b;
+    padding: 0.15rem 0.6rem;
     border-radius: 999px;
-    overflow: hidden;
-    margin-bottom: 1.4rem;
-  }
-  .p-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, var(--primary), var(--secondary));
-    transition: width 0.3s;
-  }
-  .q-text {
-    font-size: 1.12rem;
-    font-weight: 700;
-    margin-bottom: 1.2rem;
-  }
-  .opts {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-  }
-  .opt-btn {
-    text-align: left;
-    padding: 0.85rem 1rem;
-    border: 2px solid #cbd5e1;
-    border-radius: 10px;
-    background: #fff;
-    font-size: 0.98rem;
-    font-weight: 600;
-    cursor: pointer;
-    word-break: break-word;
-  }
-  .opt-btn:hover:not(:disabled) {
-    border-color: var(--primary);
-    background: #eef2ff;
-  }
-  .opt-btn.correct {
-    background: #d1fae5;
-    border-color: var(--success);
-    color: #065f46;
-  }
-  .opt-btn.wrong {
-    background: #fee2e2;
-    border-color: var(--danger);
-    color: #991b1b;
-  }
-    .student-input-wrap { max-width: 360px; margin: 0 auto 1.2rem; }
-  .student-input {
-    width: 100%; padding: 0.85rem 1rem; border: 2px solid #cbd5e1;
-    border-radius: 10px; font-size: 1rem; text-align: center; font-weight: 600;
-  }
-  .student-input:focus { outline: none; border-color: var(--primary); }
-  .name-err { color: var(--danger); font-size: 0.85rem; font-weight: 700; margin-top: 0.4rem; }
-  .lb-card {
-    background: var(--card); border-radius: 16px; padding: 1.6rem;
-    max-width: 750px; width: 100%; margin: 0 auto;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); border-top: 6px solid var(--accent);
-  }
-  .lb-row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 0.75rem 1rem; border-bottom: 1px solid #e2e8f0; font-weight: 600;
-  }
-  .lb-row:last-child { border-bottom: none; }
-  .lb-rank {
-    display: inline-block; width: 28px; height: 28px; line-height: 28px;
-    text-align: center; border-radius: 50%; background: #eef2ff;
-    color: var(--primary); font-weight: 800; margin-right: 0.6rem; font-size: 0.85rem;
-  }
-  .lb-row:first-child .lb-rank { background: var(--accent); color: #1e1b4b; }
-  .lb-score {
-    background: #d1fae5; color: #065f46; padding: 0.25rem 0.75rem;
-    border-radius: 999px; font-weight: 800; font-size: 0.9rem;
-  }
-  /* Ramanujan Birthday Magic Square */
-  .magic-card {
-    background: var(--card); border-radius: 16px; padding: 1.6rem;
-    max-width: 560px; width: 100%; margin: 0 auto; text-align: center;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08); border-top: 6px solid var(--primary);
-  }
-  .magic-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem;
-    max-width: 340px; margin: 1.2rem auto;
-  }
-  .m-cell {
-    aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
-    font-size: 1.25rem; font-weight: 800; border-radius: 10px;
-    background: #eef2ff; color: #1e1b4b; border: 2px solid #c7d2fe;
-  }
-  .m-cell.bday { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
-  .m-input {
-    width: 100%; height: 100%; text-align: center; font-size: 1.2rem;
-    font-weight: 800; border: 2px dashed var(--secondary); border-radius: 10px;
-    background: #fff; color: var(--primary);
-  }
-  .m-input:focus { outline: none; border-style: solid; background: #fdf2f8; }
-  .m-input.ok { background: #d1fae5; border-color: #10b981; color: #065f46; border-style: solid; }
-  .m-input.bad { background: #fee2e2; border-color: #ef4444; color: #991b1b; border-style: solid; }
-
-  /* Click-to-Explain Formula Modal */
-  .f-card { cursor: pointer; position: relative; }
-  .f-hint { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; font-weight: 600; }
-  .modal-bg {
-    position: fixed; inset: 0; background: rgba(19, 17, 54, 0.72);
-    display: flex; align-items: center; justify-content: center;
-    padding: 1rem; z-index: 500;
-  }
-  .modal-bg.hidden { display: none !important; }
-  .modal-box {
-    background: #fff; border-radius: 16px; max-width: 500px; width: 100%;
-    padding: 1.6rem; box-shadow: 0 20px 40px rgba(0,0,0,0.25);
-    border-top: 6px solid var(--accent); position: relative; animation: fadeUp 0.25s ease;
-  }
-  .modal-close {
-    position: absolute; top: 0.9rem; right: 1rem; background: #f1f5f9;
-    border: none; width: 32px; height: 32px; border-radius: 50%;
-    font-size: 1.1rem; font-weight: 800; cursor: pointer; color: #334155;
-  }
-  .modal-close:hover { background: #e2e8f0; }
-  .ex-box {
-    background: #f8fafc; border-left: 4px solid var(--success);
-    padding: 0.85rem 1rem; border-radius: 8px; margin-top: 0.9rem; font-size: 0.94rem;
-  }
-
-
-  .q-foot {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 1.4rem;
-  }
-  .hidden {
-    display: none !important;
-  }
-  #confetti {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 999;
-  }
-  footer {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    text-align: center;
-    padding: 2.5rem 1rem;
-    background: #131136;
-    color: #cbd5e1;
-    overflow: hidden;
-  }
-    .credits-box {
-    max-width: 720px;
-    width: 100%;
-    margin: 0 auto 1.2rem;
-    padding: 1.2rem 1rem;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 14px;
-    word-wrap: break-word;
-  }
-  .founders {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-    margin: 0.9rem 0;
-  }
-    .founder-badge {
-    background: rgba(245, 158, 11, 0.15);
-    border: 1px solid rgba(245, 158, 11, 0.45);
-    color: #fde68a;
-    padding: 0.45rem 1rem;
-    border-radius: 999px;
-    font-size: 0.92rem;
-    font-weight: 700;
-  }
-  }
-  @media (max-width: 640px) {
-    nav { padding: 0.8rem 1rem; justify-content: center; }
-    .nav-links { justify-content: center; gap: 0.85rem; }
-    .wrap { padding: 1.5rem 1rem; }
-    .bio-box, .quiz-card { padding: 1.2rem; }
-    .f-grid { grid-template-columns: 1fr; }
-  }
-</style>
-</head>
-
-<body>
-
-<canvas id="mathParticles"></canvas>
-<canvas id="confetti"></canvas>
-
-<nav>
-    
- 
-  <a href="#" class="brand"><span>&pi;</span> PiNujan</a>
-  <div class="nav-links">
-      <a href="#bio">Biography</a>
-    <a href="#magic">Magic Square</a>
-    <a href="#formulas">50 Formulas</a>
-   <a href="#leaderboard">Leaderboard</a>
-    <a href="#quiz">35-Question Quiz</a>
-    <a href="#credits">Credits</a>
-  </div>
-</nav>
-
-<header>
-  <div class="floating">
-    <span>&pi;</span>
-    <span>&Sigma;</span>
-    <span>&infin;</span>
-    <span>&Delta;</span>
-    <span>1729</span>
-  </div>
-  <div class="hero">
-    <div class="badge">DECEMBER 22 &bull; NATIONAL MATHEMATICS DAY</div>
-    <h1>Welcome to PiNujan</h1>
-    <p>Celebrating Srinivasa Ramanujan! Math isn't just numbers—it's magic waiting to be explored. <strong>Why not give it a try?</strong></p>
-    <a href="#quiz" class="btn-hero">Jump to the 35-Question Challenge</a>
-  </div>
-</header>
-
-<div class="wrap">
-  <section id="bio" class="sec">
-    <h2 class="sec-title">The Life of Srinivasa Ramanujan</h2>
-    <p class="sec-sub">Read his inspiring journey carefully—the first 5 quiz questions come straight from here!</p>
-    <div class="bio-box">
-      <div class="bio-grid">
-        <div class="bio-item">
-          <h3>1. Early Spark (1887–1903)</h3>
-          <p>Born on <strong>December 22, 1887</strong>, in <strong>Erode, Tamil Nadu</strong>, and raised in Kumbakonam, Ramanujan showed extraordinary math talent early. At age 15, he mastered G.S. Carr's book and filled notebooks with thousands of theorems.</p>
-        </div>
-        <div class="bio-item">
-          <h3>2. Port Trust (1904–1912)</h3>
-          <p>Focusing solely on math, he lost his college scholarship and faced poverty. After marrying <strong>Janakiammal</strong> in 1909, he worked as a clerk at the <strong>Madras Port Trust</strong>, where mentors encouraged him to write to professors in England.</p>
-        </div>
-        <div class="bio-item">
-          <h3>3. Cambridge &amp; 1729 (1913–1918)</h3>
-          <p>In <strong>1913</strong>, British mathematician <strong>G.H. Hardy</strong> invited him to <strong>Cambridge University</strong>. There he discovered the <strong>Hardy–Ramanujan number 1729</strong> (10&sup3; + 9&sup3; = 12&sup3; + 1&sup3;), and in <strong>1918</strong> became a <strong>Fellow of the Royal Society (FRS)</strong>.</p>
-        </div>
-        <div class="bio-item">
-          <h3>4. Legacy (1919–1920)</h3>
-          <p>Illness forced him back to India in 1919, where he discovered "mock theta functions" until passing away on <strong>April 26, 1920</strong>, at age 32. India celebrates December 22 every year as <strong>National Mathematics Day</strong>.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section id="leaderboard" class="sec">
-    <h2 class="sec-title">Student Leaderboard</h2>
-    <p class="sec-sub">Top scores from students attempting the 35-question PiNujan challenge</p>
-    <div class="lb-card" id="leaderboardList"></div>
-  </section>
-  <section id="formulas" class="sec">
-    <h2 class="sec-title">50 Essential Student Math Formulas</h2>
-    <p class="sec-sub">Hover over any card for a 3D lift, search, or filter by topic below</p>
-    <div class="controls">
-      <input type="text" id="searchBox" placeholder="Search formulas (e.g., area, circle, 1729, profit)...">
-      <div class="filters">
-        <button class="f-btn active" data-cat="All">All (50)</button>
-        <button class="f-btn" data-cat="Geometry">Geometry</button>
-        <button class="f-btn" data-cat="Algebra">Algebra</button>
-        <button class="f-btn" data-cat="Arithmetic">Arithmetic</button>
-        <button class="f-btn" data-cat="Ramanujan">Ramanujan</button>
-      </div>
-    </div>
-    <div class="f-grid" id="formulaGrid"></div>
-    <div class="see-more-wrap" id="seeMoreWrap">
-      <button class="btn-toggle" id="toggleFormulasBtn">See More (Show All 50) &#9660;</button>
-    </div>
-  </section>
-  <section id="magic" class="sec">
-    <h2 class="sec-title">Ramanujan's Birthday Magic Square</h2>
-    <p class="sec-sub">Top row is his birthday: <strong>22 - 12 - 18 - 87</strong>. Fill the 4 missing boxes so every row, column &amp; diagonal equals <strong>139</strong>!</p>
-    <div class="magic-card">
-      <div class="magic-grid" id="magicGrid"></div>
-      <p id="magicMsg" style="font-weight:700; color:#1e1b4b; min-height:1.5rem; margin-bottom:0.8rem;"></p>
-      <div style="display:flex; gap:0.7rem; justify-content:center; flex-wrap:wrap;">
-        <button class="btn-main" id="checkMagicBtn">Check Magic Square</button>
-        <button class="btn-toggle" id="newMagicBtn">New Puzzle</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="quiz" class="sec">
-    <h2 class="sec-title">PiNujan 35-Question Challenge</h2>
-    <p class="sec-sub">5 Biography Questions + 30 Ramanujan &amp; Student Math Puzzles &bull; Fresh 35-Question Sets Every Attempt!</p>
-    <div class="quiz-card">
-            <div id="quizStart" class="q-center">
-        <span class="badge" style="background:#eef2ff; color:#4f46e5;">FOR STUDENTS &bull; SET <span id="setNumDisplay">1</span></span>
-        <h3>Ready to Test Your Brainpower?</h3>
-        <p>Enter your name to appear on the Student Leaderboard, then <strong>why not give it a try!</strong></p>
-        <div class="student-input-wrap">
-          <input type="text" id="studentNameInput" class="student-input" placeholder="Enter Student Name" maxlength="35">
-          <div id="nameError" class="name-err hidden">Please enter your name before starting!</div>
-        </div>
-        <button class="btn-main" id="startBtn">Start 35-Question Quiz</button>
-      </div>
-
-
-      <div id="quizPlay" class="hidden">
-        <div class="q-top">
-          <span>Students &bull; Q <span id="qNum">1</span> of 35</span>
-          <span>Set #<span id="activeSetBadge">1</span> &bull; Score: <span id="scoreVal">0</span></span>
-        </div>
-
-        <div class="diff-bar">
-          <div class="diff-pill" id="diffEasy">Easy</div>
-          <div class="diff-pill" id="diffMedium">Medium</div>
-          <div class="diff-pill" id="diffHard">Hard</div>
-        </div>
-
-        <div class="p-bar"><div class="p-fill" id="pFill"></div></div>
-        <div class="q-text" id="qText"></div>
-        <div class="opts" id="optsBox"></div>
-        <div class="q-foot">
-          <button class="btn-main hidden" id="nextBtn">Next Question &rarr;</button>
-        </div>
-      </div>
-
-      <div id="quizEnd" class="q-center hidden">
-        <h3>Quiz Completed!</h3>
-        <p id="finalMsg" style="font-size:1.15rem; font-weight:700; color:#1e1b4b;"></p>
-        <p style="font-size:0.95rem;">Want a fresh challenge? Click below to play a <strong>different set of 35 questions</strong>!</p>
-        <button class="btn-main" id="restartBtn">Play Next 35-Question Set</button>
-      </div>
-    </div>
-  </section>
-</div>
-
-<footer id="credits">
-  <div class="credits-box">
-    <div style="font-size:1.25rem; font-weight:800; color:#fff;">
-      <span style="color:var(--accent);">&pi;</span> PiNujan &bull; National Mathematics Day Project
-    </div>
-    <div class="founders">
-      <div class="founder-badge">Yash &bull; Founder</div>
-      <div class="founder-badge">Laven &bull; Co-Founder</div>
-    </div>
-    <p class="thanks-text"><strong>Special Thanks to:</strong> Naushad, Dibakar, Yuvraj, and Govinda</p>
-  </div>
-  <div class="footer-bottom">
-    For Students &bull; Celebrating the Genius of Srinivasa Ramanujan (1887–1920)
-  </div>
-</footer>
-<div id="formulaModal" class="modal-bg hidden">
-  <div class="modal-box">
-    <button class="modal-close" id="closeModalBtn">&times;</button>
-    <span class="f-tag" id="mCat">Category</span>
-    <h3 id="mTitle" style="color:#1e1b4b; font-size:1.3rem; margin:0.2rem 0 0.6rem;">Formula Name</h3>
-    <div class="f-math" id="mMath" style="font-size:1.05rem; margin-bottom:0.8rem;">Formula</div>
-    <p id="mDesc" style="color:#334155; font-size:0.96rem; line-height:1.55;"></p>
-    <div class="ex-box" id="mExample"></div>
-  </div>
-</div>
-
-<script>
-(function init3DParticles() {
-  const canvas = document.getElementById('mathParticles');
-  const ctx = canvas.getContext('2d');
-  let w, h;
-  const ambient = new Array();
-  const bursts = new Array();
-  const symbols = ['π', 'Σ', '∞', 'Δ', '√', '1729', '÷', '×', 'θ', '≈', 'φ', '∫'];
-  const colors = ['#4f46e5', '#ec4899', '#f59e0b', '#10b981', '#6366f1'];
-
-  function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-  window.addEventListener('resize', resize);
-  resize();
-
-  const count = Math.min(30, Math.floor(window.innerWidth / 40));
-  for (let i = 0; i < count; i++) {
-    ambient.push({
-      x: Math.random() * w, y: Math.random() * h, z: 0.4 + Math.random() * 1.1,
-      vx: (Math.random() - 0.5) * 0.5, vy: -0.25 - Math.random() * 0.45,
-      rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 0.02, sym: symbols[i % symbols.length]
-    });
-  }
-  
-  window.addEventListener('pointerdown', (e) => {
-    for (let i = 0; i < 24; i++) {
-      const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.3;
-      const speed = 2.5 + Math.random() * 6.5;
-      bursts.push({
-        x: e.clientX, y: e.clientY, z: 0.5 + Math.random() * 1.2, vz: 0.02,
-        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-        rot: Math.random() * 6.28, vrot: (Math.random() - 0.5) * 0.14,
-        life: 1.0, sym: symbols[Math.floor(Math.random() * symbols.length)],
-        color: colors[Math.floor(Math.random() * colors.length)]
-      });
-    }
-  });
-
-  function animate() {
-    ctx.clearRect(0, 0, w, h);
-    ambient.forEach(p => {
-      p.x += p.vx * p.z; p.y += p.vy * p.z; p.rot += p.vrot;
-      if (p.y < -35) { p.y = h + 25; p.x = Math.random() * w; }
-      if (p.x < -35) p.x = w + 25; if (p.x > w + 35) p.x = -25;
-      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.scale(p.z, p.z);
-      ctx.font = "bold 18px 'Segoe UI', sans-serif";
-      ctx.fillStyle = `rgba(79, 70, 229, ${0.1 * p.z})`;
-      ctx.fillText(p.sym, 0, 0); ctx.restore();
-    });
-    for (let i = bursts.length - 1; i >= 0; i--) {
-      const b = bursts[i];
-      b.x += b.vx; b.y += b.vy; b.vx *= 0.96; b.vy *= 0.96;
-      b.z += b.vz; b.rot += b.vrot; b.life -= 0.022;
-      if (b.life <= 0) { bursts.splice(i, 1); continue; }
-      ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot); ctx.scale(b.z, b.z);
-      ctx.globalAlpha = Math.max(0, b.life);
-      ctx.font = "bold 20px 'Segoe UI', sans-serif"; ctx.fillStyle = b.color;
-      ctx.fillText(b.sym, -10, 8); ctx.restore();
-    }
-    requestAnimationFrame(animate);
-  }
-  animate();
-})();
-
-const formulaVault = [
-  { cat: "Geometry", name: "Perimeter of a Square", math: "P = 4 × side" },
-  { cat: "Geometry", name: "Area of a Square", math: "A = side²" },
-  { cat: "Geometry", name: "Perimeter of a Rectangle", math: "P = 2 × (l + b)" },
-  { cat: "Geometry", name: "Area of a Rectangle", math: "A = l × b" },
-  { cat: "Geometry", name: "Area of a Triangle", math: "A = ½ × base × height" },
-  { cat: "Geometry", name: "Area of Equilateral Triangle", math: "A = (√3 / 4) × side²" },
-  { cat: "Geometry", name: "Area of a Parallelogram", math: "A = base × height" },
-  { cat: "Geometry", name: "Area of a Rhombus", math: "A = ½ × d₁ × d₂" },
-  { cat: "Geometry", name: "Area of a Trapezium", math: "A = ½ × (a + b) × h" },
-  { cat: "Geometry", name: "Circumference of a Circle", math: "C = 2πr = πd" },
-  { cat: "Geometry", name: "Area of a Circle", math: "A = πr²" },
-  { cat: "Geometry", name: "Pythagoras Theorem", math: "a² + b² = c²" },
-  { cat: "Geometry", name: "Volume of a Cube", math: "V = side³" },
-  { cat: "Geometry", name: "Volume of a Cuboid", math: "V = l × b × h" },
-  { cat: "Geometry", name: "Sum of Interior Angles (n-gon)", math: "Sum = (n - 2) × 180°" },
-  { cat: "Geometry", name: "Surface Area of a Cube", math: "TSA = 6 × side²" },
-  { cat: "Geometry", name: "Surface Area of a Cuboid", math: "TSA = 2(lb + bh + hl)" },
-  { cat: "Geometry", name: "Curved Surface Area of Cylinder", math: "CSA = 2πrh" },
-  { cat: "Geometry", name: "Total Surface Area of Cylinder", math: "TSA = 2πr(r + h)" },
-  { cat: "Geometry", name: "Volume of a Cylinder", math: "V = πr²h" },
-  { cat: "Geometry", name: "Curved Surface Area of Cone", math: "CSA = πrl" },
-  { cat: "Geometry", name: "Total Surface Area of Cone", math: "TSA = πr(r + l)" },
-  { cat: "Geometry", name: "Volume of a Cone", math: "V = ⅓πr²h" },
-  { cat: "Geometry", name: "Surface Area of a Sphere", math: "SA = 4πr²" },
-  { cat: "Geometry", name: "Volume of a Sphere", math: "V = (4/3)πr³" },
-  { cat: "Geometry", name: "Volume of a Hemisphere", math: "V = (2/3)πr³" },
-  { cat: "Geometry", name: "Diagonal of a Square", math: "d = side × √2" },
-  { cat: "Geometry", name: "Diagonal of a Rectangle", math: "d = √(l² + b²)" },
-  { cat: "Geometry", name: "Diagonal of a Cube", math: "d = side × √3" },
-  { cat: "Geometry", name: "Area of a Semicircle", math: "A = ½πr²" },
-  { cat: "Geometry", name: "Area of a Circular Ring", math: "A = π(R² - r²)" },
-  { cat: "Geometry", name: "Area of a Sector", math: "A = (θ / 360°) × πr²" },
-  { cat: "Geometry", name: "Euler's Polyhedron Formula", math: "F + V - E = 2" },
-  { cat: "Algebra", name: "Square of a Sum", math: "(a + b)² = a² + 2ab + b²" },
-  { cat: "Algebra", name: "Square of a Difference", math: "(a - b)² = a² - 2ab + b²" },
-  { cat: "Algebra", name: "Difference of Two Squares", math: "a² - b² = (a + b)(a - b)" },
-  { cat: "Algebra", name: "Product of Two Binomials", math: "(x + a)(x + b) = x² + (a+b)x + ab" },
-  { cat: "Algebra", name: "Cube of a Sum", math: "(a + b)³ = a³ + 3a²b + 3ab² + b³" },
-  { cat: "Algebra", name: "Cube of a Difference", math: "(a - b)³ = a³ - 3a²b + 3ab² - b³" },
-  { cat: "Algebra", name: "Sum of Cubes", math: "a³ + b³ = (a + b)(a² - ab + b²)" },
-  { cat: "Algebra", name: "Difference of Cubes", math: "a³ - b³ = (a - b)(a² + ab + b²)" },
-  { cat: "Algebra", name: "Exponent Product Law", math: "aᵐ × aⁿ = aᵐ⁺ⁿ" },
-  { cat: "Algebra", name: "Exponent Quotient Law", math: "aᵐ ÷ aⁿ = aᵐ⁻ⁿ" },
-  { cat: "Algebra", name: "Power of a Power Law", math: "(aᵐ)ⁿ = aᵐⁿ" },
-  { cat: "Algebra", name: "Zero Exponent Rule", math: "a⁰ = 1 (where a ≠ 0)" },
-  { cat: "Algebra", name: "Negative Exponent Rule", math: "a⁻ⁿ = 1 / aⁿ" },
-  { cat: "Algebra", name: "Square of a Trinomial", math: "(a+b+c)² = a²+b²+c²+2(ab+bc+ca)" },
-  { cat: "Algebra", name: "Sum of Squares (from a+b)", math: "a² + b² = (a + b)² - 2ab" },
-  { cat: "Algebra", name: "Conditional Cube Identity", math: "If a+b+c = 0, then a³+b³+c³ = 3abc" },
-  { cat: "Algebra", name: "Quadratic Formula", math: "x = [-b ± √(b² - 4ac)] / 2a" },
-  { cat: "Algebra", name: "Discriminant of Quadratic", math: "D = b² - 4ac" },
-  { cat: "Algebra", name: "Sum of Roots (ax²+bx+c=0)", math: "α + β = -b / a" },
-  { cat: "Algebra", name: "Product of Roots (ax²+bx+c=0)", math: "α × β = c / a" },
-  { cat: "Algebra", name: "Slope of a Line", math: "m = (y₂ - y₁) / (x₂ - x₁)" },
-  { cat: "Algebra", name: "Midpoint Formula", math: "M = ((x₁+x₂)/2, (y₁+y₂)/2)" },
-  { cat: "Algebra", name: "Distance Between Two Points", math: "d = √[(x₂-x₁)² + (y₂-y₁)²]" },
-  { cat: "Algebra", name: "nth Term of Arithmetic Progression", math: "aₙ = a + (n - 1)d" },
-  { cat: "Algebra", name: "Sum of n Terms of AP", math: "Sₙ = (n/2) × [2a + (n - 1)d]" },
-  { cat: "Algebra", name: "nth Term of Geometric Progression", math: "aₙ = a × rⁿ⁻¹" },
-  { cat: "Algebra", name: "Logarithm Product Rule", math: "log(xy) = log(x) + log(y)" },
-  { cat: "Algebra", name: "Logarithm Quotient Rule", math: "log(x/y) = log(x) - log(y)" },
-  { cat: "Algebra", name: "Logarithm Power Rule", math: "log(xⁿ) = n × log(x)" },
-  { cat: "Arithmetic", name: "Simple Interest (SI)", math: "SI = (P × R × T) / 100" },
-  { cat: "Arithmetic", name: "Total Amount (SI)", math: "Amount = Principal + SI" },
-  { cat: "Arithmetic", name: "Compound Interest Amount", math: "A = P(1 + R/100)ⁿ" },
-  { cat: "Arithmetic", name: "Profit Formula", math: "Profit = SP - CP" },
-  { cat: "Arithmetic", name: "Loss Formula", math: "Loss = CP - SP" },
-  { cat: "Arithmetic", name: "Profit Percentage", math: "Profit % = (Profit / CP) × 100" },
-  { cat: "Arithmetic", name: "Loss Percentage", math: "Loss % = (Loss / CP) × 100" },
-  { cat: "Arithmetic", name: "Selling Price at Profit %", math: "SP = CP × (100 + Profit%) / 100" },
-  { cat: "Arithmetic", name: "Selling Price at Loss %", math: "SP = CP × (100 - Loss%) / 100" },
-  { cat: "Arithmetic", name: "Discount Formula", math: "Discount = Marked Price - SP" },
-  { cat: "Arithmetic", name: "Discount Percentage", math: "Discount % = (Discount / MP) × 100" },
-  { cat: "Arithmetic", name: "Percentage Change", math: "% Change = (Change / Original) × 100" },
-  { cat: "Arithmetic", name: "Successive % Change", math: "Net % = a + b + (ab / 100)" },
-  { cat: "Arithmetic", name: "Speed Formula", math: "Speed = Distance ÷ Time" },
-  { cat: "Arithmetic", name: "Distance Formula", math: "Distance = Speed × Time" },
-  { cat: "Arithmetic", name: "Average Speed (Equal Distances)", math: "Avg Speed = 2xy / (x + y)" },
-  { cat: "Arithmetic", name: "km/h to m/s Conversion", math: "Speed (m/s) = Speed (km/h) × (5/18)" },
-  { cat: "Arithmetic", name: "m/s to km/h Conversion", math: "Speed (km/h) = Speed (m/s) × (18/5)" },
-  { cat: "Arithmetic", name: "Mean (Average)", math: "Mean = Sum of Values ÷ Count" },
-  { cat: "Arithmetic", name: "Median (Odd Count n)", math: "Median = ((n + 1) / 2)th term" },
-  { cat: "Arithmetic", name: "Range of Data", math: "Range = Highest - Lowest" },
-  { cat: "Arithmetic", name: "Empirical Mode Formula", math: "Mode = 3(Median) - 2(Mean)" },
-  { cat: "Arithmetic", name: "Probability of an Event", math: "P(E) = Favorable ÷ Total Outcomes" },
-  { cat: "Arithmetic", name: "Ratio to Percentage", math: "a : b → [a / (a + b)] × 100%" },
-  { cat: "Arithmetic", name: "HCF × LCM Property", math: "HCF(a,b) × LCM(a,b) = a × b" },
-
-  { cat: "Ramanujan", name: "Hardy–Ramanujan Taxicab Number", math: "1729 = 10³ + 9³ = 12³ + 1³" },
-  { cat: "Ramanujan", name: "Sum of First n Natural Numbers", math: "1 + 2 + ... + n = n(n + 1) / 2" },
-  { cat: "Ramanujan", name: "Sum of First n Odd Numbers", math: "1 + 3 + 5 + ... + (2n - 1) = n²" },
-  { cat: "Ramanujan", name: "Sum of First n Even Numbers", math: "2 + 4 + 6 + ... + 2n = n(n + 1)" },
-  { cat: "Ramanujan", name: "Sum of Squares Identity", math: "1² + 2² + ... + n² = n(n+1)(2n+1)/6" },
-  { cat: "Ramanujan", name: "Sum of Cubes Identity", math: "1³ + 2³ + ... + n³ = [n(n + 1)/2]²" },
-  { cat: "Ramanujan", name: "Ramanujan Nested Radical", math: "√(1 + 2√(1 + 3√(1 + 4...))) = 3" },
-  { cat: "Ramanujan", name: "Infinite Series Summation", math: "1 + 2 + 3 + 4 + ... (ζ(-1)) = -1/12" },
-  { cat: "Ramanujan", name: "Ramanujan's Pi Approximation", math: "π ≈ (9² + 19² / 22)^(1/4) ≈ 3.14159265" },
-  { cat: "Ramanujan", name: "3×3 Magic Square Sum", math: "Magic Constant = 3 × Center Cell" },
-  { cat: "Ramanujan", name: "Partition Function p(4)", math: "p(4) = 5 (4, 3+1, 2+2, 2+1+1, 1+1+1+1)" },
-  { cat: "Ramanujan", name: "Partition Congruence (mod 5)", math: "p(5k + 4) ≡ 0 (mod 5)" },
-  { cat: "Ramanujan", name: "Golden Ratio Continued Fraction", math: "1 + 1/(1 + 1/(1 + ...)) = (1 + √5)/2" },
-  { cat: "Ramanujan", name: "Euler–Ramanujan Identity", math: "e^(iπ) + 1 = 0" },
-  { cat: "Ramanujan", name: "Triangular Number Formula", math: "Tₙ = n(n + 1) / 2" },
-  { cat: "Ramanujan", name: "Handshakes Among n People", math: "Handshakes = n(n - 1) / 2" },
-  { cat: "Ramanujan", name: "Diagonals in an n-Sided Polygon", math: "Diagonals = n(n - 3) / 2" },
-  { cat: "Ramanujan", name: "Number of Subsets of n Elements", math: "Subsets = 2ⁿ" },
-  { cat: "Ramanujan", name: "Sum of Geometric Series", math: "S = a / (1 - r) for |r| < 1" },
-  { cat: "Ramanujan", name: "Basel Problem (Sum of 1/n²)", math: "1 + 1/4 + 1/9 + 1/16 + ... = π² / 6" }
-];
-const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-function playTone(freq, type, duration, delay = 0) {
-  if (audioCtx.state === 'suspended') audioCtx.resume();
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  osc.type = type;
-  osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
-  gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay);
-  gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-  osc.start(audioCtx.currentTime + delay);
-  osc.stop(audioCtx.currentTime + delay + duration);
-}
-function playSound(kind) {
-  if (kind === 'click') playTone(520, 'sine', 0.08);
-  else if (kind === 'correct') { playTone(587.33, 'triangle', 0.14, 0); playTone(880, 'triangle', 0.22, 0.1); }
-  else if (kind === 'wrong') { playTone(220, 'sawtooth', 0.18, 0); playTone(165, 'sawtooth', 0.25, 0.12); }
-  else if (kind === 'win') { [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 'triangle', 0.25, i * 0.11)); }
-    else if (kind === 'sparkle') { const notes = new Array(528, 594, 660, 792); const f = notes[Math.floor(Math.random() * notes.length)]; playTone(f, 'sine', 0.55, 0); playTone(f * 1.5, 'sine', 0.65, 0.08); }
-
-}
-  
-function shuffle(arr) {
-  const copy = arr.slice();
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const temp = copy[i]; copy[i] = copy[j]; copy[j] = temp;
-  }
-  return copy;
-}
-
-function getFreshFormulas() {
-  let seen = JSON.parse(localStorage.getItem("pinujanSeenFormulas") || "null") || new Array();
-  let unseen = formulaVault.filter(f => !seen.includes(f.name));
-  if (unseen.length < 50) { seen = new Array(); unseen = formulaVault.slice(); }
-  const picked = shuffle(unseen).slice(0, 50);
-  localStorage.setItem("pinujanSeenFormulas", JSON.stringify(seen.concat(picked.map(f => f.name))));
-  return picked;
-}
-
-const formulas = getFreshFormulas();
-
-function renderLeaderboard() {
-  const box = document.getElementById("leaderboardList");
-  const saved = JSON.parse(localStorage.getItem("pinujanLeaderboard") || "null") || new Array();
-  if (saved.length === 0) {
-    box.innerHTML = `<p style="text-align:center; color:#64748b; padding:1rem;">No attempts yet! Enter your name in the quiz below to claim #1 on the Student Leaderboard.</p>`;
-    return;
-  }
-  saved.sort((a, b) => b.score - a.score);
-  box.innerHTML = saved.slice(0, 10).map((entry, idx) => `<div class="lb-row"><div><span class="lb-rank">${idx + 1}</span> ${entry.name} <span style="color:#64748b; font-size:0.82rem;">(Set #${entry.set})</span></div><div class="lb-score">${entry.score} / 35</div></div>`).join("");
-}
-renderLeaderboard();
-
-let currentCat = "All";
-let showAllFormulas = false;
-const INITIAL_VISIBLE = 8;
-
-const formulaGrid = document.getElementById("formulaGrid");
-const searchBox = document.getElementById("searchBox");
-const toggleBtn = document.getElementById("toggleFormulasBtn");
-const seeMoreWrap = document.getElementById("seeMoreWrap");
-function getFormulaExplanation(f) {
-  const catTips = {
-    Geometry: "Used to measure shapes, lengths, areas, or 3D volumes. Plug in the given side lengths, radius, or height in the same units.",
-    Algebra: "A symbolic identity that holds true for all numbers. Substitute known numbers for letters (variables) to simplify or solve equations quickly.",
-    Arithmetic: "Used in everyday calculations involving money, percentages, speed, averages, and probability.",
-    Ramanujan: "A classic number-theory pattern or infinite series identity explored by Srinivasa Ramanujan."
-  };
-  const custom = {
-    "Hardy–Ramanujan Taxicab Number": {
-      desc: "1729 is the smallest positive integer expressible as the sum of two positive cubes in two different ways.",
-      ex: "Example: 10³ + 9³ = 1000 + 729 = 1729, and 12³ + 1³ = 1728 + 1 = 1729."
-    },
-    "Pythagoras Theorem": {
-      desc: "In any right-angled triangle, the square of the longest side (hypotenuse c) equals the sum of the squares of the other two sides (a and b).",
-      ex: "Example: If a = 3 cm and b = 4 cm, then c² = 3² + 4² = 25 → c = 5 cm."
-    },
-    "Area of a Circle": {
-      desc: "Measures the total space inside a circle using its radius r (half the diameter) and π ≈ 22/7 or 3.14.",
-      ex: "Example: If radius r = 7 cm, Area = (22/7) × 7 × 7 = 154 cm²."
-    },
-    "Simple Interest (SI)": {
-      desc: "Calculates extra money earned or paid on a Principal (P) at Rate (R% per year) over Time (T years).",
-      ex: "Example: P = ₹1,000, R = 5%, T = 2 yrs → SI = (1000 × 5 × 2) / 100 = ₹100."
-    },
-    "Quadratic Formula": {
-      desc: "Finds the exact roots (solutions) of any quadratic equation in the form ax² + bx + c = 0.",
-      ex: "Example: For x² - 5x + 6 = 0 (a=1, b=-5, c=6), x = [5 ± √(25 - 24)] / 2 → x = 3 or 2."
-    },
-    "Sum of First n Natural Numbers": {
-      desc: "Adds all whole numbers from 1 up to n without adding them one by one.",
-      ex: "Example: Sum from 1 to 100 = 100 × 101 / 2 = 5,050."
-    },
-    "Ramanujan Nested Radical": {
-      desc: "An infinitely nested square-root expression discovered by Ramanujan that simplifies to the exact whole number 3.",
-      ex: "Proof idea: 3 = √9 = √(1 + 2×4) = √(1 + 2√16) = √(1 + 2√(1 + 3×5))..."
-    }
-  };
-  if (custom[f.name]) return custom[f.name];
-  return {
-    desc: `${f.name}: ${catTips[f.cat] || "A foundational mathematical relation."}`,
-    ex: `Formula Rule: ${f.math} — substitute your given values into the right-hand side to compute the answer.`
-  };
-}
-
-let currentVisibleFormulas = new Array();
-
-function openFormulaModal(f) {
-  if (!f) return;
-  const info = getFormulaExplanation(f);
-  document.getElementById("mCat").textContent = f.cat;
-  document.getElementById("mTitle").textContent = f.name;
-  document.getElementById("mMath").textContent = f.math;
-  document.getElementById("mDesc").textContent = info.desc;
-  document.getElementById("mExample").innerHTML = `<strong>How it works:</strong> ${info.ex}`;
-  document.getElementById("formulaModal").classList.remove("hidden");
-  if (typeof playSound === "function") playSound("click");
-}
-
-document.getElementById("closeModalBtn").addEventListener("click", () => {
-  document.getElementById("formulaModal").classList.add("hidden");
-});
-document.getElementById("formulaModal").addEventListener("click", (e) => {
-  if (e.target.id === "formulaModal") e.target.classList.add("hidden");
-});
-
-formulaGrid.addEventListener("click", (e) => {
-  const card = e.target.closest(".f-card");
-  if (!card) return;
-  const idx = parseInt(card.getAttribute("data-fidx"), 10);
-  if (!isNaN(idx) && currentVisibleFormulas[idx]) {
-    openFormulaModal(currentVisibleFormulas[idx]);
-  }
-});
-
-function renderFormulas() {
-  const q = searchBox.value.toLowerCase().trim();
-  const filtered = formulas.filter(f => {
-    const matchCat = currentCat === "All" || f.cat === currentCat;
-    const matchText = f.name.toLowerCase().includes(q) || f.math.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q);
-    return matchCat && matchText;
-  });
-
-  const isSearching = q.length > 0;
-  currentVisibleFormulas = (showAllFormulas || isSearching) ? filtered : filtered.slice(0, INITIAL_VISIBLE);
-
-  formulaGrid.innerHTML = currentVisibleFormulas.map((f, idx) => `
-    <div class="f-card" data-fidx="${idx}">
-      <span class="f-tag">${f.cat}</span>
-      <div class="f-name">${f.name}</div>
-      <div class="f-math">${f.math}</div>
-      <div class="f-hint">Tap to explain &rarr;</div>
-    </div>
-  `).join("");
-  if (filtered.length <= INITIAL_VISIBLE || isSearching) {
-    seeMoreWrap.classList.add("hidden");
-  } else {
-    seeMoreWrap.classList.remove("hidden");
-    toggleBtn.textContent = showAllFormulas
-      ? "See Less ▲"
-      : `See More (Show All ${filtered.length}) ▼`;
-  }
-}
-
-toggleBtn.addEventListener("click", () => {
-
-  showAllFormulas = !showAllFormulas;
-  renderFormulas();
-});
-
-searchBox.addEventListener("input", renderFormulas);
-
-document.querySelectorAll(".f-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    currentCat = btn.dataset.cat;
-    showAllFormulas = false;
-    renderFormulas();
-  });
-});
-
-renderFormulas();
-
-const bioPool = [
-  { diff: "Easy", q: "Where was Srinivasa Ramanujan born on December 22, 1887?", opts: ["Erode, Tamil Nadu", "Chennai, Tamil Nadu", "Bengaluru, Karnataka", "Madurai, Tamil Nadu"], ans: 0 },
-  { diff: "Easy", q: "Which book did Ramanujan master at age 15?", opts: ["G.S. Carr's Synopsis", "Euclid's Elements", "Newton's Principia", "Hardy's Pure Math"], ans: 0 },
-  { diff: "Easy", q: "Where did Ramanujan work as a clerk before going to England?", opts: ["Madras Port Trust", "Indian Railways", "Reserve Bank of India", "Post Office"], ans: 0 },
-  { diff: "Easy", q: "Which British mathematician invited Ramanujan to Cambridge University in 1913?", opts: ["G.H. Hardy", "Isaac Newton", "Alan Turing", "Bertrand Russell"], ans: 0 },
-  { diff: "Easy", q: "When is National Mathematics Day celebrated in India?", opts: ["December 22", "April 26", "January 26", "October 2"], ans: 0 },
-  { diff: "Easy", q: "In which town was Srinivasa Ramanujan raised?", opts: ["Kumbakonam", "Coimbatore", "Tiruchirappalli", "Vellore"], ans: 0 },
-  { diff: "Easy", q: "Whom did Srinivasa Ramanujan marry in 1909?", opts: ["Janakiammal", "Savitribai", "Kamala", "Anandi"], ans: 0 },
-  { diff: "Medium", q: "What prestigious honor did Ramanujan receive in 1918?", opts: ["Fellow of the Royal Society (FRS)", "Nobel Prize", "Fields Medal", "Knighthood"], ans: 0 },
-  { diff: "Medium", q: "What famous mathematical functions did Ramanujan discover in his final year (1919–1920)?", opts: ["Mock theta functions", "Bessel functions", "Gamma waves", "Logarithmic spirals"], ans: 0 },
-  { diff: "Easy", q: "At what age did Srinivasa Ramanujan pass away on April 26, 1920?", opts: ["32", "28", "40", "35"], ans: 0 }
-];
-
-function openFormulaModal(f) {
-  if (!f) return;
-  const info = getFormulaExplanation(f);
-  document.getElementById("mCat").textContent = f.cat;
-  document.getElementById("mTitle").textContent = f.name;
-  document.getElementById("mMath").textContent = f.math;
-  document.getElementById("mDesc").textContent = info.desc;
-  document.getElementById("mExample").innerHTML = `<strong>How it works:</strong> ${info.ex}`;
-  document.getElementById("formulaModal").classList.remove("hidden");
-  if (typeof playSound === "function") playSound("click");
-}
-
-document.getElementById("closeModalBtn").addEventListener("click", () => {
-  document.getElementById("formulaModal").classList.add("hidden");
-});
-document.getElementById("formulaModal").addEventListener("click", (e) => {
-  if (e.target.id === "formulaModal") e.target.classList.add("hidden");
-});
-
-formulaGrid.addEventListener("click", (e) => {
-  const card = e.target.closest(".f-card");
-  if (!card) return;
-  const idx = parseInt(card.getAttribute("data-fidx"), 10);
-  if (!isNaN(idx) && currentVisibleFormulas[idx]) {
-    openFormulaModal(currentVisibleFormulas[idx]);
-  }
-});
-
-function renderFormulas() {
-  const q = searchBox.value.toLowerCase().trim();
-  const filtered = formulas.filter(f => {
-    const matchCat = currentCat === "All" || f.cat === currentCat;
-    const matchText = f.name.toLowerCase().includes(q) || f.math.toLowerCase().includes(q) || f.cat.toLowerCase().includes(q);
-    return matchCat && matchText;
-  });
-
-  const isSearching = q.length > 0;
-  currentVisibleFormulas = (showAllFormulas || isSearching) ? filtered : filtered.slice(0, INITIAL_VISIBLE);
-
-  formulaGrid.innerHTML = currentVisibleFormulas.map((f, idx) => `
-    <div class="f-card" data-fidx="${idx}">
-      <span class="f-tag">${f.cat}</span>
-      <div class="f-name">${f.name}</div>
-      <div class="f-math">${f.math}</div>
-      <div class="f-hint">Tap to explain &rarr;</div>
-    </div>
-  `).join("");
-
-  if (filtered.length <= INITIAL_VISIBLE || isSearching) {
-    seeMoreWrap.classList.add("hidden");
-  } else {
-    seeMoreWrap.classList.remove("hidden");
-    toggleBtn.textContent = showAllFormulas
-      ? "See Less ▲"
-      : `See More (Show All ${filtered.length}) ▼`;
-  }
-}
-
-const mathPool = [
-  { diff: "Easy", q: "1729 is the smallest number expressible as the sum of two cubes in two ways. One way is 12³ + 1³. What is the other?", opts: ["10³ + 9³", "11³ + 8³", "9³ + 8³", "12³ + 2³"], ans: 0 },
-  { diff: "Easy", q: "What is the perimeter of a square whose area is 64 cm²?", opts: ["32 cm", "16 cm", "64 cm", "24 cm"], ans: 0 },
-  { diff: "Easy", q: "Find the value of (-5) × (-4) × (-2).", opts: ["-40", "40", "-20", "20"], ans: 0 },
-  { diff: "Easy", q: "If 3x + 7 = 22, what is the value of x?", opts: ["5", "4", "6", "3"], ans: 0 },
-  { diff: "Easy", q: "What is the sum of the first 10 natural numbers (1 + 2 + ... + 10)?", opts: ["55", "45", "50", "60"], ans: 0 },
-  { diff: "Easy", q: "Which angle is complementary to 35°?", opts: ["55°", "145°", "65°", "90°"], ans: 0 },
-  { diff: "Easy", q: "What is 25% of 240?", opts: ["60", "48", "80", "50"], ans: 0 },
-  { diff: "Easy", q: "Evaluate: 7⁰ + 5⁰ + 3⁰", opts: ["3", "15", "0", "1"], ans: 0 },
-  { diff: "Medium", q: "What is the sum of the first 12 odd numbers?", opts: ["144", "121", "132", "169"], ans: 0 },
-  { diff: "Medium", q: "A triangle has sides 6 cm, 8 cm, and 10 cm. What type of triangle is it?", opts: ["Right-angled triangle", "Equilateral triangle", "Obtuse triangle", "Isosceles triangle"], ans: 0 },
-  { diff: "Medium", q: "Find the Simple Interest on ₹2,000 at 5% per annum for 3 years.", opts: ["₹300", "₹250", "₹150", "₹400"], ans: 0 },
-  { diff: "Medium", q: "If a : b = 2 : 3 and b : c = 3 : 5, what is a : c?", opts: ["2 : 5", "3 : 5", "2 : 3", "6 : 15"], ans: 0 },
-  { diff: "Medium", q: "The circumference of a circle is 44 cm. Find its radius (use π = 22/7).", opts: ["7 cm", "14 cm", "3.5 cm", "22 cm"], ans: 0 },
-  { diff: "Medium", q: "Simplify: (2³)² ÷ 2⁴", opts: ["4", "8", "2", "16"], ans: 0 },
-  { diff: "Medium", q: "What is the median of the data: 12, 5, 19, 8, 15?", opts: ["12", "19", "8", "15"], ans: 0 },
-  { diff: "Medium", q: "A shopkeeper buys a book for ₹200 and sells it for ₹250. Find the profit percentage.", opts: ["25%", "20%", "50%", "15%"], ans: 0 },
-  { diff: "Medium", q: "If two angles of a triangle are 48° and 62°, find the third angle.", opts: ["70°", "80°", "60°", "110°"], ans: 0 },
-  { diff: "Medium", q: "What is the area of a rhombus whose diagonals are 10 cm and 14 cm?", opts: ["70 cm²", "140 cm²", "24 cm²", "48 cm²"], ans: 0 },
-  { diff: "Medium", q: "A train travels 180 km in 3 hours. What is its speed in m/s?", opts: ["16.67 m/s", "60 m/s", "20 m/s", "15 m/s"], ans: 0 },
-  { diff: "Medium", q: "Expand: (x - 6)(x + 6)", opts: ["x² - 36", "x² + 36", "x² - 12x + 36", "x² - 6"], ans: 0 },
-  { diff: "Hard", q: "What is the value of Ramanujan's famous nested radical: √(1 + 2√(1 + 3√(1 + 4√...)))?", opts: ["3", "2", "4", "1"], ans: 0 },
-  { diff: "Hard", q: "Find the value of (1³ + 2³ + 3³ + 4³).", opts: ["100", "64", "81", "120"], ans: 0 },
-  { diff: "Hard", q: "If x + 1/x = 4, what is the value of x² + 1/x²?", opts: ["14", "16", "18", "12"], ans: 0 },
-  { diff: "Hard", q: "The sum of three consecutive multiples of 3 is 72. What is the largest number?", opts: ["27", "24", "21", "30"], ans: 0 },
-  { diff: "Hard", q: "A 3×3 magic square has a center number of 15. What is the sum of each row?", opts: ["45", "30", "60", "35"], ans: 0 },
-  { diff: "Hard", q: "If the side of a square is doubled, by how many times does its area increase?", opts: ["4 times", "2 times", "8 times", "3 times"], ans: 0 },
-  { diff: "Hard", q: "What is the smallest number divisible by 12, 15, and 20?", opts: ["60", "120", "30", "180"], ans: 0 },
-  { diff: "Hard", q: "Find the area of a circular ring with outer radius 10 cm and inner radius 7 cm (π = 22/7).", opts: ["160.29 cm²", "154 cm²", "314 cm²", "94.2 cm²"], ans: 0 },
-  { diff: "Hard", q: "In Ramanujan's taxi number 1729, what is the sum of its digits?", opts: ["19", "17", "20", "18"], ans: 0 },
-  { diff: "Hard", q: "If 2^(x+1) = 32, what is the value of x?", opts: ["4", "5", "3", "6"], ans: 0 },
-
-  { diff: "Easy", q: "What is the sum of interior angles of a pentagon (5-sided polygon)?", opts: ["540°", "360°", "720°", "180°"], ans: 0 },
-  { diff: "Easy", q: "Find the value of 15² - 14² using a² - b² = (a+b)(a-b).", opts: ["29", "1", "31", "27"], ans: 0 },
-  { diff: "Easy", q: "What is the probability of getting an even number when rolling a standard 6-sided die?", opts: ["1/2", "1/3", "1/6", "2/3"], ans: 0 },
-  { diff: "Easy", q: "Convert 3/8 into a percentage.", opts: ["37.5%", "38%", "35%", "42.5%"], ans: 0 },
-  { diff: "Easy", q: "What is the additive inverse of -1729?", opts: ["1729", "0", "-1729", "1/1729"], ans: 0 },
-  { diff: "Easy", q: "Find the perimeter of a rectangle with length 14 cm and breadth 9 cm.", opts: ["46 cm", "126 cm", "23 cm", "52 cm"], ans: 0 },
-  { diff: "Easy", q: "Solve for y: 5y - 9 = 26", opts: ["7", "5", "6", "8"], ans: 0 },
-  { diff: "Easy", q: "Which angle is supplementary to 112°?", opts: ["68°", "78°", "180°", "22°"], ans: 0 },
-  { diff: "Medium", q: "Find the area of a circle whose diameter is 14 cm (use π = 22/7).", opts: ["154 cm²", "44 cm²", "616 cm²", "308 cm²"], ans: 0 },
-  { diff: "Medium", q: "What is the sum of the first 20 natural numbers?", opts: ["210", "200", "190", "220"], ans: 0 },
-  { diff: "Medium", q: "A bag has 4 red and 6 blue balls. What is the probability of picking a red ball?", opts: ["2/5", "3/5", "4/6", "1/4"], ans: 0 },
-  { diff: "Medium", q: "If the HCF of two numbers is 6 and their LCM is 72, and one number is 18, find the other.", opts: ["24", "12", "36", "48"], ans: 0 },
-  { diff: "Medium", q: "What is the volume of a cube of edge 5 cm?", opts: ["125 cm³", "25 cm³", "150 cm³", "75 cm³"], ans: 0 },
-  { diff: "Medium", q: "Find the mean of: 14, 18, 22, 26, 30.", opts: ["22", "20", "24", "25"], ans: 0 },
-  { diff: "Medium", q: "A shirt marked at ₹800 is sold at a 15% discount. What is the selling price?", opts: ["₹680", "₹720", "₹650", "₹785"], ans: 0 },
-  { diff: "Medium", q: "Simplify: (3⁴ × 3⁵) ÷ 3⁷", opts: ["9", "27", "3", "81"], ans: 0 },
-  { diff: "Medium", q: "In a right-angled triangle, if the two legs are 5 cm and 12 cm, find the hypotenuse.", opts: ["13 cm", "17 cm", "15 cm", "14 cm"], ans: 0 },
-  { diff: "Medium", q: "Find the area of a trapezium with parallel sides 8 cm and 12 cm, and height 5 cm.", opts: ["50 cm²", "100 cm²", "40 cm²", "60 cm²"], ans: 0 },
-  { diff: "Medium", q: "Divide ₹450 between A and B in the ratio 4 : 5. How much does B get?", opts: ["₹250", "₹200", "₹225", "₹300"], ans: 0 },
-  { diff: "Medium", q: "Expand: (2a + 3)²", opts: ["4a² + 12a + 9", "4a² + 9", "2a² + 6a + 9", "4a² + 6a + 9"], ans: 0 },
-  { diff: "Hard", q: "1729 is divisible by which prime number?", opts: ["19", "11", "17", "23"], ans: 0 },
-  { diff: "Hard", q: "What is the sum of the first 15 odd numbers?", opts: ["225", "196", "256", "210"], ans: 0 },
-  { diff: "Hard", q: "If 3x - 2y = 10 and x = 4, find the value of y.", opts: ["1", "2", "-1", "3"], ans: 0 },
-  { diff: "Hard", q: "A car covers 240 km at 60 km/h and returns the same distance at 40 km/h. What is the average speed?", opts: ["48 km/h", "50 km/h", "45 km/h", "52 km/h"], ans: 0 },
-  { diff: "Hard", q: "If a - b = 5 and ab = 14, find the value of a² + b².", opts: ["53", "25", "39", "45"], ans: 0 },
-  { diff: "Hard", q: "What is the units digit of 7⁴ × 3²?", opts: ["9", "1", "3", "7"], ans: 0 },
-  { diff: "Hard", q: "A cylinder has radius 7 cm and height 10 cm. Find its volume (π = 22/7).", opts: ["1540 cm³", "440 cm³", "770 cm³", "1400 cm³"], ans: 0 },
-  { diff: "Hard", q: "If 40% of a number is 96, what is 75% of that same number?", opts: ["180", "240", "160", "192"], ans: 0 },
-  { diff: "Hard", q: "Find the value of: 1³ + 2³ + 3³ + 4³ + 5³", opts: ["225", "150", "200", "250"], ans: 0 },
-  { diff: "Hard", q: "In Ramanujan's work on partitions p(n), how many ways can the number 4 be partitioned?", opts: ["5", "4", "6", "3"], ans: 0 }
-];
-
-let attemptNumber = 0;
-const activeQuestions = new Array();
-let currentIdx = 0;
-let score = 0;
-
-const quizStart = document.getElementById("quizStart");
-const quizPlay = document.getElementById("quizPlay");
-const quizEnd = document.getElementById("quizEnd");
-const startBtn = document.getElementById("startBtn");
-const nextBtn = document.getElementById("nextBtn");
-const restartBtn = document.getElementById("restartBtn");
-
-function shuffle(arr) {
-  const copy = arr.slice();
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    const temp = copy[i];
-    copy[i] = copy[j];
-    copy[j] = temp;
-  }
-  return copy;
-}
-
-function buildQuestionSet(attempt) {
-  let selectedBio, selectedMath;
-  if (attempt === 1) {
-    selectedBio = bioPool.slice(0, 5);
-    selectedMath = mathPool.slice(0, 30);
-  } else if (attempt === 2) {
-    selectedBio = bioPool.slice(5, 10);
-    selectedMath = mathPool.slice(30, 60);
-  } else {
-    selectedBio = shuffle(bioPool).slice(0, 5);
-    selectedMath = shuffle(mathPool).slice(0, 30);
-  }
-  activeQuestions.length = 0;
-  selectedBio.forEach(item => activeQuestions.push(item));
-  selectedMath.forEach(item => activeQuestions.push(item));
-}
-
-function updateDifficultyBar(diff) {
-  const easyEl = document.getElementById("diffEasy");
-  const medEl = document.getElementById("diffMedium");
-  const hardEl = document.getElementById("diffHard");
-
-  easyEl.className = "diff-pill";
-  medEl.className = "diff-pill";
-  hardEl.className = "diff-pill";
-
-  if (diff === "Easy") easyEl.classList.add("active-easy");
-  else if (diff === "Medium") medEl.classList.add("active-medium");
-  else if (diff === "Hard") hardEl.classList.add("active-hard");
-}
-
-let studentName = "Student";
-let currentEntryId=null;
-function startQuiz() {
-  const nameInput = document.getElementById("studentNameInput");
-  const nameError = document.getElementById("nameError");
-
-  if (attemptNumber === 0) {
-    if (!nameInput.value.trim()) {
-      nameError.classList.remove("hidden");
-      nameInput.focus();
-      return;
-    }
-    nameError.classList.add("hidden");
-    studentName = nameInput.value.trim();
-  }
-
-  attemptNumber++;
-  buildQuestionSet(attemptNumber);
-  currentIdx = 0;
-  score = 0;
-
-  document.querySelector(".q-top span").innerHTML = `${studentName} &bull; Q <span id="qNum">1</span> of 35`;
-  document.getElementById("activeSetBadge").textContent = attemptNumber;
-  document.getElementById("scoreVal").textContent = "0";
-  quizStart.classList.add("hidden");
-  quizEnd.classList.add("hidden");
-  quizPlay.classList.remove("hidden");
-  loadQuestion();
-    currentEntryId = null; syncLiveLeaderboard();
-}
-
-function syncLiveLeaderboard() {
-  const saved = JSON.parse(localStorage.getItem("pinujanLeaderboard") || "null") || new Array();
-  if (!currentEntryId) {
-    currentEntryId = Date.now();
-    saved.push({ id: currentEntryId, name: studentName, score: score, set: attemptNumber });
-  } else {
-    const item = saved.find(x => x.id === currentEntryId);
-    if (item) item.score = score;
-  }
-  localStorage.setItem("pinujanLeaderboard", JSON.stringify(saved));
-  renderLeaderboard();
-}
-
-
-function loadQuestion() {
-  const qObj = activeQuestions[currentIdx];
-  document.getElementById("qNum").textContent = currentIdx + 1;
-  document.getElementById("pFill").style.width = `${(currentIdx / activeQuestions.length) * 100}%`;
-  document.getElementById("qText").textContent = `${currentIdx + 1}. ${qObj.q}`;
-  updateDifficultyBar(qObj.diff);
-
-  const optsBox = document.getElementById("optsBox");
-  optsBox.innerHTML = "";
-  nextBtn.classList.add("hidden");
-
-  const indexedOpts = qObj.opts.map((text, idx) => ({ text, isCorrect: idx === qObj.ans }));
-  const shuffledOpts = shuffle(indexedOpts);
-
-  shuffledOpts.forEach(opt => {
-    const btn = document.createElement("button");
-    btn.className = "opt-btn";
-    btn.textContent = opt.text;
-    btn.addEventListener("click", () => selectAnswer(btn, opt.isCorrect, shuffledOpts));
-    optsBox.appendChild(btn);
-  });
-}
-
-function selectAnswer(selectedBtn, isCorrect, shuffledOpts) {
-  const buttons = document.querySelectorAll(".opt-btn");
-  buttons.forEach((b, idx) => {
-    b.disabled = true;
-    if (shuffledOpts[idx].isCorrect) {
-      b.classList.add("correct");
-    }
-  });
-
-  if (isCorrect) {
-    score++;
-    document.getElementById("scoreVal").textContent = score;
-    syncLiveLeaderboard();
-
-  } else {
-    selectedBtn.classList.add("wrong");
-  }
-
-  nextBtn.classList.remove("hidden");
-}
-
-nextBtn.addEventListener("click", () => {
-  currentIdx++;
-  if (currentIdx < activeQuestions.length) {
-    loadQuestion();
-  } else {
-    finishQuiz();
-  }
-});
-
-function finishQuiz() {
-  quizPlay.classList.add("hidden");
-  quizEnd.classList.remove("hidden");
-  document.getElementById("pFill").style.width = "100%";
-  const pct = Math.round((score / activeQuestions.length) * 100);
-  document.getElementById("finalMsg").textContent = `You scored ${score} out of 35 (${pct}%) on Set #${attemptNumber}!`;
-  launchConfetti();
-}
-
-function launchConfetti() {
-  const canvas = document.getElementById("confetti");
-  const ctx = canvas.getContext("2d");
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-  const pieces = Array.from({ length: 90 }, () => ({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height - canvas.height,
-    r: 5 + Math.random() * 6,
-    c: ["#4f46e5", "#ec4899", "#f59e0b", "#10b981"][Math.floor(Math.random() * 4)],
-    vy: 2 + Math.random() * 4
-  }));
-  let frames = 0;
-  function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    pieces.forEach(p => {
-      p.y += p.vy;
-      ctx.fillStyle = p.c;
-      ctx.fillRect(p.x, p.y, p.r, p.r);
-    });
-    frames++;
-    if (frames < 140) requestAnimationFrame(draw);
-    else ctx.clearRect(0, 0, canvas.width, canvas.height);
-  }
-  draw();
-}
-
-startBtn.addEventListener("click", startQuiz);
-restartBtn.addEventListener("click", startQuiz);
-(function welcomeVoice() {
-  let spoken = false;
-
-  function pickSweetVoice() {
-    const voices = window.speechSynthesis.getVoices();
-    const preferred = [
-      "Google UK English Female",
-      "Google US English",
-      "Microsoft Neerja Online (Natural)",
-      "Microsoft Aria Online (Natural)",
-      "Microsoft Jenny Online (Natural)",
-      "Microsoft Zira",
-      "Samantha"
-    ];
-    for (const name of preferred) {
-      const match = voices.find(v => v.name.includes(name));
-      if (match) return match;
-    }
-    return voices.find(v => v.lang.startsWith("en") && /female|woman|zira|aria|jenny|neerja|google/i.test(v.name))
-        || voices.find(v => v.lang.startsWith("en"))
-        || null;
-  }
-
-  function speakWelcome() {
-    if (spoken || !('speechSynthesis' in window)) return;
-    const msg = new SpeechSynthesisUtterance("Welcome to Pi Nujan!");
-    const sweetVoice = pickSweetVoice();
-    if (sweetVoice) msg.voice = sweetVoice;
-    msg.rate = 0.96;
-    msg.pitch = 1.12;
-    msg.volume = 1;
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(msg);
-    spoken = true;
-  }
-  
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.onvoiceschanged = () => {
-      if (!spoken) speakWelcome();
-    };
-  }
-
-  window.addEventListener('load', () => {
-    setTimeout(() => {
-      speakWelcome();
-      setTimeout(() => {
-        if (!window.speechSynthesis.speaking) spoken = false;
-      }, 450);
-    }, 250);
-  });
-
-  window.addEventListener('pointerdown', speakWelcome, { once: true });
-})();
-(function initMagicSquare() {
-  const solution = new Array(
-    22, 12, 18, 87,
-    88, 17,  9, 25,
-    10, 24, 89, 16,
-    19, 86, 23, 11
-  );
-  const gridEl = document.getElementById("magicGrid");
-  const msgEl = document.getElementById("magicMsg");
-  let hiddenIndices = new Array();
-
-  function buildMagic() {
-    msgEl.textContent = "";
-    const candidates = new Array(4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15);
-    hiddenIndices = shuffle(candidates).slice(0, 4);
-    gridEl.innerHTML = solution.map((val, idx) => {
-      if (hiddenIndices.includes(idx)) {
-        return `<input type="number" class="m-input" data-ans="${val}" placeholder="?">`;
-      }
-      const isBday = idx < 4 ? "bday" : "";
-      return `<div class="m-cell ${isBday}">${val}</div>`;
-    }).join("");
-  }
-
-  document.getElementById("checkMagicBtn").addEventListener("click", () => {
-    const inputs = gridEl.querySelectorAll(".m-input");
-    let allRight = true;
-    inputs.forEach(inp => {
-      const userVal = parseInt(inp.value, 10);
-      const ans = parseInt(inp.dataset.ans, 10);
-      if (userVal === ans) {
-        inp.classList.remove("bad");
-        inp.classList.add("ok");
-      } else {
-        inp.classList.remove("ok");
-        inp.classList.add("bad");
-        allRight = false;
-      }
-    });
-    if (allRight) {
-      msgEl.style.color = "#065f46";
-      msgEl.textContent = "Brilliant! Every row, column & diagonal adds up to 139!";
-      if (typeof playSound === "function") playSound("win");
-      if (typeof launchConfetti === "function") launchConfetti();
-    } else {
-      msgEl.style.color = "#991b1b";
-      msgEl.textContent = "Not quite—remember every row and column must add up to 139!";
-      if (typeof playSound === "function") playSound("wrong");
-    }
-  });
-
-  document.getElementById("newMagicBtn").addEventListener("click", () => {
-    if (typeof playSound === "function") playSound("click");
-    buildMagic();
-  });
-  
-  buildMagic();
-})();
-
-</script>
-</body>
-</html>
+    font-size: 0.82rem;
