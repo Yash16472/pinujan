@@ -1321,4 +1321,144 @@ function launchConfetti() {
   canvas.height = window.innerHeight;
   const pieces = Array.from({ length: 90 }, () => ({
     x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height - canvas.height,
+    r: 5 + Math.random() * 6,
+    c: new Array("#4f46e5", "#ec4899", "#f59e0b", "#10b981")[Math.floor(Math.random() * 4)],
+    vy: 2 + Math.random() * 4
+  }));
+  let frames = 0;
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.y += p.vy;
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.r, p.r);
+    });
+    frames++;
+    if (frames < 140) requestAnimationFrame(draw);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  draw();
+}
+
+document.getElementById("startFullBtn").addEventListener("click", () => startQuiz("full"));
+document.getElementById("startQuickBtn").addEventListener("click", () => startQuiz("quick"));
+document.getElementById("restartFullBtn").addEventListener("click", () => startQuiz("full"));
+document.getElementById("restartQuickBtn").addEventListener("click", () => startQuiz("quick"));
+
+(function welcomeVoice() {
+  let spoken = false;
+
+  function pickSweetVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    const preferred = new Array(
+      "Google UK English Female",
+      "Google US English",
+      "Microsoft Neerja Online (Natural)",
+      "Microsoft Aria Online (Natural)",
+      "Microsoft Jenny Online (Natural)",
+      "Microsoft Zira",
+      "Samantha"
+    );
+    for (const name of preferred) {
+      const match = voices.find(v => v.name.includes(name));
+      if (match) return match;
+    }
+    return voices.find(v => v.lang.startsWith("en") && /female|woman|zira|aria|jenny|neerja|google/i.test(v.name))
+        || voices.find(v => v.lang.startsWith("en"))
+        || null;
+  }
+
+  function speakWelcome() {
+    if (spoken || !('speechSynthesis' in window)) return;
+    const msg = new SpeechSynthesisUtterance("Welcome to Pi Nujan!");
+    const sweetVoice = pickSweetVoice();
+    if (sweetVoice) msg.voice = sweetVoice;
+    msg.rate = 0.96;
+    msg.pitch = 1.15;
+    msg.volume = 1;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(msg);
+    spoken = true;
+  }
+  
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => {
+      if (!spoken) speakWelcome();
+    };
+  }
+
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      speakWelcome();
+      setTimeout(() => {
+        if (!window.speechSynthesis.speaking) spoken = false;
+      }, 450);
+    }, 250);
+  });
+
+  window.addEventListener('pointerdown', speakWelcome, { once: true });
+})();
+
+(function initMagicSquare() {
+  const solution = new Array(
+    22, 12, 18, 87,
+    88, 17,  9, 25,
+    10, 24, 89, 16,
+    19, 86, 23, 11
+  );
+  const gridEl = document.getElementById("magicGrid");
+  const msgEl = document.getElementById("magicMsg");
+  let hiddenIndices = new Array();
+
+  function buildMagic() {
+    msgEl.textContent = "";
+    const candidates = new Array(4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15);
+    hiddenIndices = shuffle(candidates).slice(0, 4);
+    gridEl.innerHTML = solution.map((val, idx) => {
+      if (hiddenIndices.includes(idx)) {
+        return `<input type="number" class="m-input" data-ans="${val}" placeholder="?">`;
+      }
+      const isBday = idx < 4 ? "bday" : "";
+      return `<div class="m-cell ${isBday}">${val}</div>`;
+    }).join("");
+  }
+
+  document.getElementById("checkMagicBtn").addEventListener("click", () => {
+    const inputs = gridEl.querySelectorAll(".m-input");
+    let allRight = true;
+    inputs.forEach(inp => {
+      const userVal = parseInt(inp.value, 10);
+      const ans = parseInt(inp.dataset.ans, 10);
+      if (userVal === ans) {
+        inp.classList.remove("bad");
+        inp.classList.add("ok");
+      } else {
+        inp.classList.remove("ok");
+        inp.classList.add("bad");
+        allRight = false;
+      }
+    });
+    if (allRight) {
+      msgEl.style.color = "#065f46";
+      msgEl.textContent = "Brilliant! Every row, column & diagonal adds up to 139!";
+      playSound("win");
+      launchConfetti();
+    } else {
+      msgEl.style.color = "#991b1b";
+      msgEl.textContent = "Not quite—remember every row and column must add up to 139!";
+      playSound("wrong");
+    }
+  });
+
+  document.getElementById("newMagicBtn").addEventListener("click", () => {
+    playSound("click");
+    buildMagic();
+  });
+  
+  buildMagic();
+})();
+</script>
+</body>
+</html>
 
