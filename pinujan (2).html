@@ -1712,5 +1712,204 @@ restartBtn.addEventListener("click", startQuiz);
   }
 })();
 </script>
+ <style>
+  body.dark-mode {
+    --bg: #0b0f19;
+    --card: #151c2f;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  body.dark-mode .sec-title,
+  body.dark-mode .q-center h3,
+  body.dark-mode #finalMsg,
+  body.dark-mode #magicMsg,
+  body.dark-mode .modal-box h3 { color: #f8fafc !important; }
+  body.dark-mode .bio-item,
+  body.dark-mode .f-math,
+  body.dark-mode .diff-bar,
+  body.dark-mode .ex-box { background: #1e293b !important; color: #e2e8f0 !important; border-color: #334155 !important; }
+  body.dark-mode .bio-item p,
+  body.dark-mode .q-center p,
+  body.dark-mode .modal-box p { color: #cbd5e1 !important; }
+  body.dark-mode .f-card,
+  body.dark-mode .opt-btn,
+  body.dark-mode .student-input,
+  body.dark-mode #searchBox,
+  body.dark-mode .modal-box { background: #151c2f !important; color: #f1f5f9 !important; border-color: #334155 !important; }
+  body.dark-mode .f-btn { background: #1e293b; color: #cbd5e1; }
+  body.dark-mode .f-btn.active,
+  body.dark-mode .f-btn:hover { background: var(--primary); color: #fff; }
+  body.dark-mode .btn-toggle { background: #151c2f; color: #a5b4fc; border-color: #6366f1; }
+  body.dark-mode .m-cell { background: #1e293b; color: #e0e7ff; border-color: #4338ca; }
+  body.dark-mode .m-cell.bday { background: #451a03; color: #fde68a; border-color: #f59e0b; }
+  body.dark-mode .m-input { background: #0f172a; color: #a5b4fc; }
+  body.dark-mode .lb-row { border-bottom-color: #1e293b; }
+
+  .refresh-fact-card {
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(236, 72, 153, 0.1));
+    border: 1px solid rgba(99, 102, 241, 0.35);
+    border-left: 5px solid #f59e0b;
+    border-radius: 14px;
+    padding: 1rem 1.3rem;
+    margin-bottom: 2.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: 0.96rem;
+  }
+  .dark-toggle-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    padding: 3px 11px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .dark-toggle-btn:hover { background: rgba(255, 255, 255, 0.25); }
+</style>
+
+<script>
+(function initFestiveAndDarkUpgrades() {
+  // 1. Dark Mode Toggle in Navbar
+  const nav = document.querySelector(".nav-links");
+  if (nav && !document.getElementById("darkModeBtn")) {
+    const dmBtn = document.createElement("button");
+    dmBtn.id = "darkModeBtn";
+    dmBtn.type = "button";
+    dmBtn.className = "dark-toggle-btn";
+
+    function syncTheme(isDark) {
+      document.body.classList.toggle("dark-mode", isDark);
+      dmBtn.textContent = isDark ? "☀️ Light" : "🌙 Dark";
+      localStorage.setItem("pinujanDarkMode", isDark ? "1" : "0");
+    }
+
+    syncTheme(localStorage.getItem("pinujanDarkMode") === "1");
+    dmBtn.addEventListener("click", () => {
+      syncTheme(!document.body.classList.contains("dark-mode"));
+    });
+    nav.appendChild(dmBtn);
+  }
+
+  // 2. Fresh Ramanujan Fact on Every Page Refresh
+  const ramanujanFacts = new Array(
+    "Ramanujan compiled nearly 3,900 mathematical identities and equations—many without formal proofs—and mathematicians are still proving them today!",
+    "In 1914, Ramanujan discovered a formula for π (Pi) that computes 8 new decimal places with every single term—still used in modern computer algorithms!",
+    "Ramanujan taught himself trigonometry at age 12 and discovered Euler's formula for sine and cosine on his own before learning it already existed.",
+    "At age 16, Ramanujan solved every problem in G.S. Carr's 'Synopsis of Elementary Results' and went far beyond it using only a slate and chalk.",
+    "Ramanujan's famous Lost Notebook—filled with over 600 formulas written in his final year—was accidentally found in a box at Trinity College in 1976.",
+    "1729 isn't Ramanujan's only taxicab discovery: he also studied near-misses to Fermat's Last Theorem like 6³ + 8³ = 9³ - 1.",
+    "Ramanujan was the first Indian to be elected a Fellow of Trinity College, Cambridge, and one of the youngest Fellows of the Royal Society (FRS) in 1918."
+  );
+
+  const wrap = document.querySelector(".wrap");
+  if (wrap && !document.getElementById("refreshFactBox")) {
+    let lastIdx = parseInt(localStorage.getItem("pinujanLastFactIdx") || "-1", 10);
+    let nextIdx = Math.floor(Math.random() * ramanujanFacts.length);
+    if (nextIdx === lastIdx) nextIdx = (nextIdx + 1) % ramanujanFacts.length;
+    localStorage.setItem("pinujanLastFactIdx", String(nextIdx));
+
+    const factCard = document.createElement("div");
+    factCard.id = "refreshFactBox";
+    factCard.className = "refresh-fact-card";
+    factCard.innerHTML = `<span style="font-size:1.5rem;">💡</span><div><strong style="color:#f59e0b;">Did You Know?</strong> ${ramanujanFacts[nextIdx]}</div>`;
+    wrap.insertBefore(factCard, wrap.firstChild);
+  }
+
+  // 3. Live Countdown to National Mathematics Day (December 22)
+  const heroBadge = document.querySelector(".hero .badge");
+  function updateMathDayCountdown() {
+    if (!heroBadge) return;
+    const now = new Date();
+    const isMathDay = now.getMonth() === 11 && now.getDate() === 22;
+
+    if (isMathDay) {
+      heroBadge.textContent = "🎉 TODAY IS DECEMBER 22 • HAPPY NATIONAL MATHEMATICS DAY! 🎉";
+      heroBadge.style.background = "rgba(245, 158, 11, 0.35)";
+      heroBadge.style.border = "1px solid #f59e0b";
+      return;
+    }
+
+    let targetYear = now.getFullYear();
+    let target = new Date(targetYear, 11, 22, 0, 0, 0);
+    if (now > target) {
+      target = new Date(targetYear + 1, 11, 22, 0, 0, 0);
+    }
+
+    const diff = target - now;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+
+    heroBadge.textContent = `⏳ ${days}d ${hrs}h ${mins}m ${secs}s UNTIL NATIONAL MATHEMATICS DAY (DEC 22)`;
+  }
+  updateMathDayCountdown();
+  setInterval(updateMathDayCountdown, 1000);
+
+  // 4. Automatic Party Popper Blast on Every Refresh on December 22
+  function blastPartyPoppers() {
+    if (typeof launchConfetti === "function") {
+      launchConfetti();
+      setTimeout(launchConfetti, 650);
+    }
+    const canvas = document.getElementById("confetti");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = new Array("#f59e0b", "#ec4899", "#4f46e5", "#10b981", "#38bdf8", "#f43f5e");
+    const poppers = new Array();
+
+    for (let i = 0; i < 110; i++) {
+      const fromLeft = i % 2 === 0;
+      const angle = fromLeft
+        ? (-Math.PI / 4) + (Math.random() - 0.5) * 0.65
+        : (-3 * Math.PI / 4) + (Math.random() - 0.5) * 0.65;
+      const speed = 9 + Math.random() * 11;
+      poppers.push({
+        x: fromLeft ? 20 : canvas.width - 20,
+        y: canvas.height - 20,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        size: 6 + Math.random() * 6,
+        rot: Math.random() * 6.28,
+        vrot: (Math.random() - 0.5) * 0.25,
+        color: colors[i % colors.length]
+      });
+    }
+
+    let tick = 0;
+    function renderPoppers() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      poppers.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.32;
+        p.vx *= 0.99;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+      tick++;
+      if (tick < 150) requestAnimationFrame(renderPoppers);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    renderPoppers();
+  }
+
+  const today = new Date();
+  if (today.getMonth() === 11 && today.getDate() === 22) {
+    window.addEventListener("load", () => setTimeout(blastPartyPoppers, 350));
+  }
+})();
+</script>
 </body>
 </html>
