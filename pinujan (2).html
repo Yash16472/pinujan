@@ -1913,8 +1913,7 @@ restartBtn.addEventListener("click", startQuiz);
  <script>
 (function setupAutoGlobalLeaderboardAndVoice() {
   const BIN_ID = "2b663463aad749477eef";
-  const SHARED_DB_URL = "https://npoint.io" + BIN_ID;
-
+ const SHARED_DB_URL = ["https", "://", "api.", "npoint", ".io/", BIN_ID].join("");
   // 1. Mobile-Friendly Welcome Voice (Android Chrome & iPhone Safari)
   let mobileSpoken = false;
   function speakMobile() {
