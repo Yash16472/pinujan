@@ -1910,5 +1910,93 @@ restartBtn.addEventListener("click", startQuiz);
   }
 })();
 </script>
+ <script>
+(function setupAutoGlobalLeaderboardAndVoice() {
+  const BIN_ID = "2b663463aad749477eef";
+  const SHARED_DB_URL = "https://npoint.io" + BIN_ID;
+
+  // 1. Mobile-Friendly Welcome Voice (Android Chrome & iPhone Safari)
+  let mobileSpoken = false;
+  function speakMobile() {
+    if (mobileSpoken || !('speechSynthesis' in window)) return;
+    const msg = new SpeechSynthesisUtterance("Welcome to Pi Nujan!");
+    const voices = window.speechSynthesis.getVoices();
+    const sweet = voices.find(v => /Google UK English Female|Neerja|Aria|Jenny|Zira|Samantha/i.test(v.name))
+               || voices.find(v => v.lang && v.lang.startsWith("en"));
+    if (sweet) msg.voice = sweet;
+    msg.pitch = 1.15;
+    msg.rate = 0.95;
+    window.speechSynthesis.speak(msg);
+    mobileSpoken = true;
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+  document.addEventListener("touchstart", speakMobile, { once: true });
+  document.addEventListener("click", speakMobile, { once: true });
+
+  // 2. Automatic Cross-Device Leaderboard for Every Student
+  window.renderLeaderboard = async function () {
+    const box = document.getElementById("leaderboardList");
+    if (!box) return;
+    try {
+      const res = await fetch(SHARED_DB_URL + "?t=" + Date.now());
+      const entries = await res.json();
+      if (!Array.isArray(entries) || entries.length === 0) {
+        box.innerHTML = `<p style="text-align:center; color:#64748b; padding:1rem;">No attempts yet! Enter your name below to claim #1 on the Student Leaderboard.</p>`;
+        return;
+      }
+      entries.sort((a, b) => (b.score / (b.total || 35)) - (a.score / (a.total || 35)) || b.score - a.score);
+      box.innerHTML = entries.slice(0, 10).map((entry, idx) => {
+        const tot = entry.total || 35;
+        const tag = tot === 10 ? "Quick Quiz" : `Set #${entry.set || 1}`;
+        return `<div class="lb-row"><div><span class="lb-rank">${idx + 1}</span> ${entry.name} <span style="color:#64748b; font-size:0.82rem;">(${tag})</span></div><div class="lb-score">${entry.score} / ${tot}</div></div>`;
+      }).join("");
+    } catch (err) {
+      console.warn("Leaderboard load error:", err);
+    }
+  };
+
+  window.syncLiveLeaderboard = async function () {
+    if (!currentEntryId) {
+      currentEntryId = "entry_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    }
+    const totalQ = (typeof activeQuestions !== "undefined" && activeQuestions.length) ? activeQuestions.length : 35;
+    const record = {
+      id: currentEntryId,
+      name: studentName || "Student",
+      score: score || 0,
+      total: totalQ,
+      set: attemptNumber || 1
+    };
+
+    try {
+      const getRes = await fetch(SHARED_DB_URL + "?t=" + Date.now());
+      let entries = await getRes.json();
+      if (!Array.isArray(entries)) entries = new Array();
+
+      const existingIdx = entries.findIndex(x => x.id === currentEntryId);
+      if (existingIdx >= 0) entries[existingIdx] = record;
+      else entries.push(record);
+
+      entries.sort((a, b) => (b.score / (b.total || 35)) - (a.score / (a.total || 35)) || b.score - a.score);
+      entries = entries.slice(0, 30);
+
+      await fetch(SHARED_DB_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(entries)
+      });
+    } catch (err) {
+      console.warn("Leaderboard save error:", err);
+    }
+    window.renderLeaderboard();
+  };
+
+  window.renderLeaderboard();
+  setInterval(window.renderLeaderboard, 15000);
+})();
+</script>
 </body>
 </html>
