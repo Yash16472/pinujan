@@ -2423,48 +2423,39 @@ restartBtn.addEventListener("click", startQuiz);
 </script>
  <style>
   #leaderboardList .lb-row:nth-child(1) {
-    background: linear-gradient(90deg, rgba(245, 158, 11, 0.14), transparent);
+    background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), transparent);
     border-left: 4px solid #f59e0b;
     border-radius: 10px;
   }
   #leaderboardList .lb-row:nth-child(2) {
-    background: linear-gradient(90deg, rgba(148, 163, 184, 0.14), transparent);
+    background: linear-gradient(90deg, rgba(148, 163, 184, 0.16), transparent);
     border-left: 4px solid #94a3b8;
     border-radius: 10px;
   }
   #leaderboardList .lb-row:nth-child(3) {
-    background: linear-gradient(90deg, rgba(217, 119, 6, 0.12), transparent);
+    background: linear-gradient(90deg, rgba(217, 119, 6, 0.14), transparent);
     border-left: 4px solid #d97706;
     border-radius: 10px;
   }
   #leaderboardList .lb-rank {
+    font-size: 0 !important;
     background: transparent !important;
-    font-size: 1.25rem !important;
-    width: auto !important;
+    width: 28px !important;
     height: auto !important;
     line-height: 1 !important;
   }
-</style>
-
-<script>
-(function addPodiumMedals() {
-  const box = document.getElementById("leaderboardList");
-  if (!box) return;
-
-  const medals = new Array("🥇", "🥈", "🥉");
-
-  function applyMedals() {
-    const ranks = box.querySelectorAll(".lb-rank");
-    ranks.forEach((el, index) => {
-      if (medals[index] && el.textContent.trim() !== medals[index]) {
-        el.textContent = medals[index];
-      }
-    });
+  #leaderboardList .lb-row:nth-child(1) .lb-rank::before {
+    content: "🥇";
+    font-size: 1.3rem;
   }
-
-  applyMedals();
-  new MutationObserver(applyMedals).observe(box, { childList: true, subtree: true });
-})();
-</script>
+  #leaderboardList .lb-row:nth-child(2) .lb-rank::before {
+    content: "🥈";
+    font-size: 1.3rem;
+  }
+  #leaderboardList .lb-row:nth-child(3) .lb-rank::before {
+    content: "🥉";
+    font-size: 1.3rem;
+  }
+</style>
 </body>
 </html>
