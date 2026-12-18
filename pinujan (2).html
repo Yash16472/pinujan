@@ -2401,9 +2401,25 @@ restartBtn.addEventListener("click", startQuiz);
 })();
 </script>
  <style>
-  #leaderboardList .lb-row:nth-child(n+4) {
+  #leaderboardList > *:nth-child(n+4) {
     display: none !important;
   }
 </style>
+
+<script>
+(function enforceTopThreeLeaderboard() {
+  const box = document.getElementById("leaderboardList");
+  if (!box) return;
+
+  function trimToTopThree() {
+    while (box.children.length > 3) {
+      box.removeChild(box.lastElementChild);
+    }
+  }
+
+  trimToTopThree();
+  new MutationObserver(trimToTopThree).observe(box, { childList: true });
+})();
+</script>
 </body>
 </html>
