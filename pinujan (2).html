@@ -2214,8 +2214,191 @@ restartBtn.addEventListener("click", startQuiz);
     transform: translateY(0);
   }
 </style>
-
 <button id="scrollTopBtn" type="button" title="Back to top">&uarr;</button>
+<script>
+(function addMuteSolverAndScrollUpgrades() {
+  // 1. Sound Effects Mute / Unmute Toggle in Navbar
+  let isMuted = localStorage.getItem("pinujanMuted") === "1";
+  const nav = document.querySelector(".nav-links");
 
+  if (nav && !document.getElementById("muteSoundBtn")) {
+    const mBtn = document.createElement("button");
+    mBtn.id = "muteSoundBtn";
+    mBtn.type = "button";
+    mBtn.className = "mute-toggle-btn";
+
+    function updateMuteUI() {
+      mBtn.textContent = isMuted ? "🔕 Muted" : "🔔 Sound";
+      localStorage.setItem("pinujanMuted", isMuted ? "1" : "0");
+      if (isMuted && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    updateMuteUI();
+    mBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      isMuted = !isMuted;
+      updateMuteUI();
+    });
+    nav.appendChild(mBtn);
+  }
+
+  if (typeof window.playTone === "function") {
+    const origPlayTone = window.playTone;
+    window.playTone = function (...args) {
+      if (isMuted) return;
+      return origPlayTone.apply(this, args);
+    };
+  }
+  if (typeof window.playSound === "function") {
+    const origPlaySound = window.playSound;
+    window.playSound = function (...args) {
+      if (isMuted) return;
+      return origPlaySound.apply(this, args);
+    };
+  }
+
+  // 2. Interactive Formula Solver Scratchpad
+  const formulasSec = document.getElementById("formulas");
+  if (formulasSec && !document.getElementById("solverSec")) {
+    const sec = document.createElement("section");
+    sec.id = "solverSec";
+    sec.className = "sec";
+    sec.innerHTML = `
+      <h2 class="sec-title">Interactive Formula Solver Scratchpad</h2>
+      <p class="sec-sub">Pick a formula below and enter your numbers to see the <strong>step-by-step solution</strong></p>
+      <div class="solver-card">
+        <select id="solverSelect" class="solver-select">
+          <option value="circle">Circle: Area &amp; Circumference (πr² &amp; 2πr)</option>
+          <option value="pythagoras">Pythagoras Theorem (a² + b² = c²)</option>
+          <option value="si">Simple Interest (SI = P × R × T / 100)</option>
+          <option value="natural">Ramanujan Sum: First n Natural Numbers</option>
+          <option value="quadratic">Quadratic Equation Roots (ax² + bx + c = 0)</option>
+        </select>
+        <div class="solver-inputs" id="solverInputs"></div>
+        <div class="solver-steps" id="solverOutput"></div>
+      </div>
+    `;
+    formulasSec.parentElement.insertBefore(sec, formulasSec.nextSibling);
+
+    const sel = document.getElementById("solverSelect");
+    const inBox = document.getElementById("solverInputs");
+    const outBox = document.getElementById("solverOutput");
+
+    const configs = {
+      circle: {
+        fields: new Array({ id: "s_r", label: "Radius (r)", val: 7 }),
+        calc: () => {
+          const r = parseFloat(document.getElementById("s_r")?.value) || 0;
+          const area = (Math.PI * r * r).toFixed(2);
+          const circ = (2 * Math.PI * r).toFixed(2);
+          return `<strong>Step 1:</strong> Area = &pi; &times; r&sup2; = 3.1416 &times; ${r}&sup2; = <strong>${area}</strong><br>
+                  <strong>Step 2:</strong> Circumference = 2 &times; &pi; &times; r = 2 &times; 3.1416 &times; ${r} = <strong>${circ}</strong>`;
+        }
+      },
+      pythagoras: {
+        fields: new Array(
+          { id: "s_a", label: "Side a", val: 3 },
+          { id: "s_b", label: "Side b", val: 4 }
+        ),
+        calc: () => {
+          const a = parseFloat(document.getElementById("s_a")?.value) || 0;
+          const b = parseFloat(document.getElementById("s_b")?.value) || 0;
+          const c2 = a * a + b * b;
+          const c = Math.sqrt(c2).toFixed(3).replace(/\.?0+$/, "");
+          return `<strong>Step 1:</strong> c&sup2; = a&sup2; + b&sup2; = ${a}&sup2; + ${b}&sup2; = ${a * a} + ${b * b} = <strong>${c2}</strong><br>
+                  <strong>Step 2:</strong> Hypotenuse c = &radic;${c2} = <strong>${c}</strong>`;
+        }
+      },
+      si: {
+        fields: new Array(
+          { id: "s_p", label: "Principal (₹)", val: 2000 },
+          { id: "s_rate", label: "Rate (%)", val: 5 },
+          { id: "s_t", label: "Time (Years)", val: 3 }
+        ),
+        calc: () => {
+          const p = parseFloat(document.getElementById("s_p")?.value) || 0;
+          const r = parseFloat(document.getElementById("s_rate")?.value) || 0;
+          const t = parseFloat(document.getElementById("s_t")?.value) || 0;
+          const si = (p * r * t) / 100;
+          return `<strong>Step 1:</strong> SI = (${p} &times; ${r} &times; ${t}) &divide; 100 = <strong>₹${si.toFixed(2)}</strong><br>
+                  <strong>Step 2:</strong> Total Amount = Principal + SI = ₹${p} + ₹${si.toFixed(2)} = <strong>₹${(p + si).toFixed(2)}</strong>`;
+        }
+      },
+      natural: {
+        fields: new Array({ id: "s_n", label: "Number (n)", val: 100 }),
+        calc: () => {
+          const n = Math.max(0, Math.floor(parseFloat(document.getElementById("s_n")?.value) || 0));
+          const sum = (n * (n + 1)) / 2;
+          return `<strong>Formula:</strong> Sum = n(n + 1) &divide; 2<br>
+                  <strong>Calculation:</strong> ${n} &times; ${n + 1} &divide; 2 = <strong>${sum.toLocaleString()}</strong>`;
+        }
+      },
+      quadratic: {
+        fields: new Array(
+          { id: "s_qa", label: "a (x² coeff)", val: 1 },
+          { id: "s_qb", label: "b (x coeff)", val: -5 },
+          { id: "s_qc", label: "c (constant)", val: 6 }
+        ),
+        calc: () => {
+          const a = parseFloat(document.getElementById("s_qa")?.value) || 0;
+          const b = parseFloat(document.getElementById("s_qb")?.value) || 0;
+          const c = parseFloat(document.getElementById("s_qc")?.value) || 0;
+          if (a === 0) return "<strong>Note:</strong> Coefficient <em>a</em> cannot be 0 for a quadratic equation.";
+          const d = b * b - 4 * a * c;
+          if (d < 0) return `<strong>Discriminant D:</strong> ${d} (&lt; 0) &rarr; No real roots (complex roots).`;
+          const r1 = ((-b + Math.sqrt(d)) / (2 * a)).toFixed(3).replace(/\.?0+$/, "");
+          const r2 = ((-b - Math.sqrt(d)) / (2 * a)).toFixed(3).replace(/\.?0+$/, "");
+          return `<strong>Step 1:</strong> Discriminant D = b&sup2; - 4ac = <strong>${d}</strong><br>
+                  <strong>Step 2:</strong> Roots x = (-b &plusmn; &radic;D) &divide; 2a &rarr; <strong>x = ${r1}</strong> and <strong>x = ${r2}</strong>`;
+        }
+      }
+    };
+
+    function renderSolver() {
+      const cfg = configs[sel.value];
+      inBox.innerHTML = cfg.fields.map(f => `<div class="solver-field"><label for="${f.id}">${f.label}</label><input type="number" id="${f.id}" value="${f.val}" step="any"></div>`).join("");
+      outBox.innerHTML = cfg.calc();
+      inBox.querySelectorAll("input").forEach(inp => {
+        inp.addEventListener("input", () => { outBox.innerHTML = cfg.calc(); });
+      });
+    }
+
+    sel.addEventListener("change", renderSolver);
+    renderSolver();
+  }
+
+  // 3. Scroll-to-Top Button & Smooth Section Reveal Animations
+  const topBtn = document.getElementById("scrollTopBtn");
+  if (topBtn) {
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 320) topBtn.classList.add("show");
+      else topBtn.classList.remove("show");
+    }, { passive: true });
+
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  const sections = document.querySelectorAll(".sec");
+  if ("IntersectionObserver" in window && sections.length > 0) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    sections.forEach(sec => {
+      sec.classList.add("sec-reveal");
+      observer.observe(sec);
+    });
+  }
+})();
+</script>
 </body>
 </html>
