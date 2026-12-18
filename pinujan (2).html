@@ -2071,41 +2071,63 @@ restartBtn.addEventListener("click", startQuiz);
   setInterval(refreshGlobalLeaderboard, 8000);
 })();
 </script>
- <script>
-(function mobileWelcomeVoiceFix() {
-  let greeted = false;
+<script>
+(function universalMobileWelcomeVoice() {
+  let played = false;
 
-  function playGreeting() {
-    if (greeted || !('speechSynthesis' in window)) return;
+  // Fallback MP3 audio stream for phones/WhatsApp browsers where speechSynthesis is disabled
+  const ttsAudio = new Audio(
+    "https://google.com" +
+    encodeURIComponent("Welcome to Pi Nujan!")
+  );
+  ttsAudio.preload = "auto";
 
-    try {
-      window.speechSynthesis.resume();
-      const msg = new SpeechSynthesisUtterance("Welcome to Pi Nujan!");
-      msg.lang = "en-US";
-      msg.pitch = 1.15;
-      msg.rate = 0.95;
-      msg.volume = 1;
+  function triggerWelcome() {
+    if (played) return;
+    played = true;
 
-      const voices = window.speechSynthesis.getVoices();
-      const sweet = voices.find(v => /Google UK English Female|Neerja|Aria|Jenny|Zira|Samantha/i.test(v.name))
-                 || voices.find(v => v.lang && v.lang.startsWith("en"));
-      if (sweet) msg.voice = sweet;
+    // 1. Try native sweet browser voice first
+    if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.resume();
+        const msg = new SpeechSynthesisUtterance("Welcome to Pi Nujan!");
+        msg.lang = "en-IN";
+        msg.pitch = 1.15;
+        msg.rate = 0.95;
+        msg.volume = 1;
 
-      msg.onstart = () => { greeted = true; };
-      window.speechSynthesis.speak(msg);
-      greeted = true;
-    } catch (e) {
-      console.warn("Speech error:", e);
+        const voices = window.speechSynthesis.getVoices();
+        const sweet = voices.find(v => /Google UK English Female|Neerja|Aria|Jenny|Zira|Samantha/i.test(v.name))
+                   || voices.find(v => v.lang && v.lang.startsWith("en"));
+        if (sweet) msg.voice = sweet;
+
+        let started = false;
+        msg.onstart = () => { started = true; };
+        msg.onerror = () => { ttsAudio.play().catch(() => {}); };
+
+        window.speechSynthesis.speak(msg);
+
+        // If native speech hasn't started within 350ms (e.g., WhatsApp in-app browser), play MP3 audio
+        setTimeout(() => {
+          if (!started && !window.speechSynthesis.speaking) {
+            ttsAudio.play().catch(() => {});
+          }
+        }, 350);
+        return;
+      } catch (e) {}
     }
+
+    // 2. Direct MP3 fallback
+    ttsAudio.play().catch(() => {});
   }
 
   if ('speechSynthesis' in window) {
     window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
   }
 
-  // Android Chrome & iPhone Safari require 'touchend' or 'click' (not 'touchstart')
-  document.addEventListener("touchend", playGreeting, { once: true });
-  document.addEventListener("click", playGreeting, { once: true });
+  // Fires on the very first tap or button click anywhere on the phone screen
+  document.addEventListener("touchend", triggerWelcome, { once: true });
+  document.addEventListener("click", triggerWelcome, { once: true });
 })();
 </script>
 </body>
