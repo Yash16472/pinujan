@@ -2098,5 +2098,124 @@ restartBtn.addEventListener("click", startQuiz);
   document.addEventListener("click", playSoftGreeting, { once: true });
 })();
 </script>
+ <style>
+  .mute-toggle-btn {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .mute-toggle-btn:hover { background: rgba(255, 255, 255, 0.25); }
+
+  .solver-card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 1.6rem;
+    max-width: 680px;
+    width: 100%;
+    margin: 0 auto;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    border-top: 6px solid var(--success);
+  }
+  .solver-select {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--bg);
+    margin-bottom: 1.1rem;
+    cursor: pointer;
+  }
+  .solver-inputs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1.1rem;
+  }
+  .solver-field { flex: 1 1 140px; }
+  .solver-field label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .solver-field input {
+    width: 100%;
+    padding: 0.7rem 0.9rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 700;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .solver-steps {
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    font-size: 0.96rem;
+    line-height: 1.65;
+  }
+  body.dark-mode .solver-select,
+  body.dark-mode .solver-field input {
+    background: #0f172a !important;
+    color: #f1f5f9 !important;
+    border-color: #334155 !important;
+  }
+  body.dark-mode .solver-steps {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+  }
+
+  #scrollTopBtn {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    font-size: 1.25rem;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+    z-index: 950;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity 0.25s, transform 0.25s, background 0.2s;
+  }
+  #scrollTopBtn.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  #scrollTopBtn:hover { background: var(--secondary); }
+
+  .sec-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .sec-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+
+<button id="scrollTopBtn" type="button" title="Back to top">&uarr;</button>
+
 </body>
 </html>
