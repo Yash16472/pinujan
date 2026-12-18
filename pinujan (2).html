@@ -2071,63 +2071,46 @@ restartBtn.addEventListener("click", startQuiz);
   setInterval(refreshGlobalLeaderboard, 8000);
 })();
 </script>
-<script>
-(function universalMobileWelcomeVoice() {
-  let played = false;
+ <script>
+(function cleanMobileWelcomeVoice() {
+  let spoken = false;
 
-  // Fallback MP3 audio stream for phones/WhatsApp browsers where speechSynthesis is disabled
-  const ttsAudio = new Audio(
-    "https://google.com" +
-    encodeURIComponent("Welcome to Pi Nujan!")
-  );
-  ttsAudio.preload = "auto";
+  function speakWelcome() {
+    if (spoken || !("speechSynthesis" in window)) return;
+    try {
+      // Unlock audio context if suspended on mobile
+      if (typeof audioCtx !== "undefined" && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      window.speechSynthesis.resume();
 
-  function triggerWelcome() {
-    if (played) return;
-    played = true;
+      const msg = new SpeechSynthesisUtterance("Welcome to Pi Nujan!");
+      msg.lang = "en-IN";
+      msg.rate = 0.95;
+      msg.pitch = 1.15;
+      msg.volume = 1;
 
-    // 1. Try native sweet browser voice first
-    if ('speechSynthesis' in window) {
-      try {
-        window.speechSynthesis.resume();
-        const msg = new SpeechSynthesisUtterance("Welcome to Pi Nujan!");
-        msg.lang = "en-IN";
-        msg.pitch = 1.15;
-        msg.rate = 0.95;
-        msg.volume = 1;
+      const voices = window.speechSynthesis.getVoices();
+      const sweet = voices.find(v => /Neerja|Google UK English Female|Aria|Jenny|Zira|Samantha/i.test(v.name))
+                 || voices.find(v => v.lang && v.lang.startsWith("en"));
+      if (sweet) msg.voice = sweet;
 
-        const voices = window.speechSynthesis.getVoices();
-        const sweet = voices.find(v => /Google UK English Female|Neerja|Aria|Jenny|Zira|Samantha/i.test(v.name))
-                   || voices.find(v => v.lang && v.lang.startsWith("en"));
-        if (sweet) msg.voice = sweet;
-
-        let started = false;
-        msg.onstart = () => { started = true; };
-        msg.onerror = () => { ttsAudio.play().catch(() => {}); };
-
-        window.speechSynthesis.speak(msg);
-
-        // If native speech hasn't started within 350ms (e.g., WhatsApp in-app browser), play MP3 audio
-        setTimeout(() => {
-          if (!started && !window.speechSynthesis.speaking) {
-            ttsAudio.play().catch(() => {});
-          }
-        }, 350);
-        return;
-      } catch (e) {}
+      msg.onstart = () => { spoken = true; };
+      window.speechSynthesis.speak(msg);
+      spoken = true;
+    } catch (e) {
+      console.warn("Voice error:", e);
     }
-
-    // 2. Direct MP3 fallback
-    ttsAudio.play().catch(() => {});
   }
 
-  if ('speechSynthesis' in window) {
+  if ("speechSynthesis" in window) {
     window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
   }
 
-  // Fires on the very first tap or button click anywhere on the phone screen
-  document.addEventListener("touchend", triggerWelcome, { once: true });
-  document.addEventListener("click", triggerWelcome, { once: true });
+  // Trigger on first tap, click, or scroll on mobile & desktop
+  ["touchend", "click", "keydown"].forEach(evt => {
+    window.addEventListener(evt, speakWelcome, { once: true, capture: true });
+  });
 })();
 </script>
 </body>
