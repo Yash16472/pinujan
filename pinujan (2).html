@@ -2070,6 +2070,43 @@ restartBtn.addEventListener("click", startQuiz);
   refreshGlobalLeaderboard();
   setInterval(refreshGlobalLeaderboard, 8000);
 })();
-</script> 
+</script>
+ <script>
+(function mobileWelcomeVoiceFix() {
+  let greeted = false;
+
+  function playGreeting() {
+    if (greeted || !('speechSynthesis' in window)) return;
+
+    try {
+      window.speechSynthesis.resume();
+      const msg = new SpeechSynthesisUtterance("Welcome to Pi Nujan!");
+      msg.lang = "en-US";
+      msg.pitch = 1.15;
+      msg.rate = 0.95;
+      msg.volume = 1;
+
+      const voices = window.speechSynthesis.getVoices();
+      const sweet = voices.find(v => /Google UK English Female|Neerja|Aria|Jenny|Zira|Samantha/i.test(v.name))
+                 || voices.find(v => v.lang && v.lang.startsWith("en"));
+      if (sweet) msg.voice = sweet;
+
+      msg.onstart = () => { greeted = true; };
+      window.speechSynthesis.speak(msg);
+      greeted = true;
+    } catch (e) {
+      console.warn("Speech error:", e);
+    }
+  }
+
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  }
+
+  // Android Chrome & iPhone Safari require 'touchend' or 'click' (not 'touchstart')
+  document.addEventListener("touchend", playGreeting, { once: true });
+  document.addEventListener("click", playGreeting, { once: true });
+})();
+</script>
 </body>
 </html>
