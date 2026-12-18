@@ -2071,46 +2071,31 @@ restartBtn.addEventListener("click", startQuiz);
   setInterval(refreshGlobalLeaderboard, 8000);
 })();
 </script>
- <script>
-(function cleanMobileWelcomeVoice() {
+<script>
+(function singleSoftWelcomeVoice() {
   let spoken = false;
 
-  function speakWelcome() {
+  function playSoftGreeting() {
     if (spoken || !("speechSynthesis" in window)) return;
+    spoken = true;
+
     try {
-      // Unlock audio context if suspended on mobile
-      if (typeof audioCtx !== "undefined" && audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
+      window.speechSynthesis.cancel();
       window.speechSynthesis.resume();
 
-      const msg = new SpeechSynthesisUtterance("Welcome to Pi Nujan!");
-      msg.lang = "en-IN";
-      msg.rate = 0.95;
-      msg.pitch = 1.15;
-      msg.volume = 1;
+      // Gentle pause and calm pacing make any default phone voice sound soft
+      const msg = new SpeechSynthesisUtterance("Welcome... to Pi Nujan.");
+      msg.lang = "en-GB";
+      msg.pitch = 0.94;   // Slightly lower pitch removes sharpness
+      msg.rate = 0.88;    // Calm, unhurried Google Assistant pace
+      msg.volume = 0.85;  // Soft volume so it never sounds loud or harsh
 
-      const voices = window.speechSynthesis.getVoices();
-      const sweet = voices.find(v => /Neerja|Google UK English Female|Aria|Jenny|Zira|Samantha/i.test(v.name))
-                 || voices.find(v => v.lang && v.lang.startsWith("en"));
-      if (sweet) msg.voice = sweet;
-
-      msg.onstart = () => { spoken = true; };
       window.speechSynthesis.speak(msg);
-      spoken = true;
-    } catch (e) {
-      console.warn("Voice error:", e);
-    }
+    } catch (e) {}
   }
 
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-  }
-
-  // Trigger on first tap, click, or scroll on mobile & desktop
-  ["touchend", "click", "keydown"].forEach(evt => {
-    window.addEventListener(evt, speakWelcome, { once: true, capture: true });
-  });
+  document.addEventListener("touchend", playSoftGreeting, { once: true });
+  document.addEventListener("click", playSoftGreeting, { once: true });
 })();
 </script>
 </body>
