@@ -1910,11 +1910,12 @@ restartBtn.addEventListener("click", startQuiz);
   }
 })();
 </script>
- <script>
-(function setupAutoGlobalLeaderboardAndVoice() {
+<script>
+(function setupPrincipalDemoLeaderboardAndVoice() {
   const BIN_ID = "2b663463aad749477eef";
- const SHARED_DB_URL = ["https", "://", "api.", "npoint", ".io/", BIN_ID].join("");
-  // 1. Mobile-Friendly Welcome Voice (Android Chrome & iPhone Safari)
+  const SHARED_DB_URL = ["https", "://", "api.", "npoint", ".io/", BIN_ID].join("");
+
+  // 1. Mobile-Friendly Welcome Voice (Works on Android Chrome & iPhone Safari)
   let mobileSpoken = false;
   function speakMobile() {
     if (mobileSpoken || !('speechSynthesis' in window)) return;
@@ -1935,67 +1936,140 @@ restartBtn.addEventListener("click", startQuiz);
   document.addEventListener("touchstart", speakMobile, { once: true });
   document.addEventListener("click", speakMobile, { once: true });
 
-  // 2. Automatic Cross-Device Leaderboard for Every Student
-  window.renderLeaderboard = async function () {
+  // 2. Merge & Deduplicate Cloud + Local Scores
+  function mergeScores(cloudList, localList) {
+    const all = [
+      ...(Array.isArray(cloudList) ? cloudList : []),
+      ...(Array.isArray(localList) ? localList : [])
+    ];
+    const map = new Map();
+    for (const item of all) {
+      if (!item || !item.name) continue;
+      const cleanName = String(item.name).trim();
+      if (!cleanName) continue;
+      const key = item.id ? String(item.id) : `${cleanName.toLowerCase()}_${item.total || 35}_${item.set || 1}`;
+      const prev = map.get(key);
+      if (!prev || (item.score || 0) >= (prev.score || 0)) {
+        map.set(key, {
+          id: key,
+          name: cleanName,
+          score: Number(item.score) || 0,
+          total: Number(item.total) || 35,
+          set: Number(item.set) || 1
+        });
+      }
+    }
+    return Array.from(map.values())
+      .sort((a, b) => (b.score / b.total) - (a.score / a.total) || b.score - a.score)
+      .slice(0, 25);
+  }
+
+  // 3. Render Live Leaderboard on Every Device
+  async function refreshGlobalLeaderboard() {
     const box = document.getElementById("leaderboardList");
     if (!box) return;
+
+    const localEntries = JSON.parse(localStorage.getItem("pinujanLeaderboard") || "[]");
+    let cloudEntries = [];
+
     try {
       const res = await fetch(SHARED_DB_URL + "?t=" + Date.now());
-      const entries = await res.json();
-      if (!Array.isArray(entries) || entries.length === 0) {
-        box.innerHTML = `<p style="text-align:center; color:#64748b; padding:1rem;">No attempts yet! Enter your name below to claim #1 on the Student Leaderboard.</p>`;
-        return;
-      }
-      entries.sort((a, b) => (b.score / (b.total || 35)) - (a.score / (a.total || 35)) || b.score - a.score);
-      box.innerHTML = entries.slice(0, 10).map((entry, idx) => {
-        const tot = entry.total || 35;
-        const tag = tot === 10 ? "Quick Quiz" : `Set #${entry.set || 1}`;
-        return `<div class="lb-row"><div><span class="lb-rank">${idx + 1}</span> ${entry.name} <span style="color:#64748b; font-size:0.82rem;">(${tag})</span></div><div class="lb-score">${entry.score} / ${tot}</div></div>`;
-      }).join("");
-    } catch (err) {
-      console.warn("Leaderboard load error:", err);
+      if (res.ok) cloudEntries = await res.json();
+    } catch (e) {
+      console.warn("Cloud fetch skipped:", e);
     }
-  };
 
-  window.syncLiveLeaderboard = async function () {
-    if (!currentEntryId) {
-      currentEntryId = "entry_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    const merged = mergeScores(cloudEntries, localEntries);
+
+    // Sync any local-only entries up to cloud automatically
+    if (localEntries.length > 0 && Array.isArray(cloudEntries) && merged.length > cloudEntries.length) {
+      fetch(SHARED_DB_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(merged)
+      }).catch(() => {});
     }
+
+    if (merged.length === 0) {
+      box.innerHTML = `<p style="text-align:center; color:#64748b; padding:1rem;">No attempts yet! Enter your name below to claim #1 on the Student Leaderboard.</p>`;
+      return;
+    }
+
+    box.innerHTML = merged.slice(0, 10).map((entry, idx) => {
+      const tag = entry.total === 10 ? "Quick Quiz" : `Set #${entry.set}`;
+      return `<div class="lb-row"><div><span class="lb-rank">${idx + 1}</span> ${entry.name} <span style="color:#64748b; font-size:0.82rem;">(${tag})</span></div><div class="lb-score">${entry.score} / ${entry.total}</div></div>`;
+    }).join("");
+  }
+
+  // 4. Push Current Student (e.g. Aniket) Immediately When Quiz Starts or Score Changes
+  let sessionEntryId = null;
+  let lastPushedScore = -1;
+
+  async function pushCurrentAttemptToCloud() {
+    const rawName = document.getElementById("studentNameInput")?.value.trim();
+    if (!rawName) return;
+
+    const curScore = parseInt(document.getElementById("scoreVal")?.textContent || "0", 10);
+    const setNum = parseInt(document.getElementById("activeSetBadge")?.textContent || "1", 10);
     const totalQ = (typeof activeQuestions !== "undefined" && activeQuestions.length) ? activeQuestions.length : 35;
+
+    if (!sessionEntryId) {
+      sessionEntryId = "student_" + rawName.toLowerCase().replace(/[^a-z0-9]/g, "") + "_" + Date.now();
+    }
+    if (curScore === lastPushedScore && document.getElementById("quizPlay")?.classList.contains("hidden")) return;
+    lastPushedScore = curScore;
+
     const record = {
-      id: currentEntryId,
-      name: studentName || "Student",
-      score: score || 0,
+      id: sessionEntryId,
+      name: rawName,
+      score: curScore,
       total: totalQ,
-      set: attemptNumber || 1
+      set: setNum
     };
+
+    const localSaved = JSON.parse(localStorage.getItem("pinujanLeaderboard") || "[]");
+    const idx = localSaved.findIndex(x => x.id === sessionEntryId);
+    if (idx >= 0) localSaved[idx] = record;
+    else localSaved.push(record);
+    localStorage.setItem("pinujanLeaderboard", JSON.stringify(localSaved));
 
     try {
       const getRes = await fetch(SHARED_DB_URL + "?t=" + Date.now());
-      let entries = await getRes.json();
-      if (!Array.isArray(entries)) entries = new Array();
-
-      const existingIdx = entries.findIndex(x => x.id === currentEntryId);
-      if (existingIdx >= 0) entries[existingIdx] = record;
-      else entries.push(record);
-
-      entries.sort((a, b) => (b.score / (b.total || 35)) - (a.score / (a.total || 35)) || b.score - a.score);
-      entries = entries.slice(0, 30);
+      const cloudList = getRes.ok ? await getRes.json() : [];
+      const updated = mergeScores(cloudList, localSaved);
 
       await fetch(SHARED_DB_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(entries)
+        body: JSON.stringify(updated)
       });
     } catch (err) {
-      console.warn("Leaderboard save error:", err);
+      console.warn("Cloud save error:", err);
     }
-    window.renderLeaderboard();
-  };
 
-  window.renderLeaderboard();
-  setInterval(window.renderLeaderboard, 15000);
+    refreshGlobalLeaderboard();
+  }
+
+  // Watch for quiz start & score increments automatically
+  const quizPlayEl = document.getElementById("quizPlay");
+  if (quizPlayEl) {
+    new MutationObserver(() => {
+      if (!quizPlayEl.classList.contains("hidden")) {
+        pushCurrentAttemptToCloud();
+      }
+    }).observe(quizPlayEl, { attributes: true, subtree: true, childList: true, characterData: true });
+  }
+
+  // Reset session ID when starting a brand new attempt
+  ["startBtn", "restartBtn"].forEach(id => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener("click", () => { sessionEntryId = null; lastPushedScore = -1; }, true);
+  });
+
+  // Initial load + live refresh every 8 seconds so Principal sees updates fast
+  refreshGlobalLeaderboard();
+  setInterval(refreshGlobalLeaderboard, 8000);
 })();
-</script>
+</script> 
 </body>
 </html>
